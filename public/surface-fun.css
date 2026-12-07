@@ -1,0 +1,766 @@
+/* One shared perspective plane: marks remain at the reported rink coordinates.
+   Upright captions/callouts stay outside it. SVG primitives only, no new media. */
+.dashboard-wall .rink-surface .hockey-rink-scene{position:relative;display:flex;align-items:center;justify-content:center;min-height:280px;flex:1;perspective:650px;perspective-origin:50% 35%;isolation:isolate}
+.dashboard-wall .rink-surface .hockey-rink-plane{display:block;width:100%;height:auto;min-height:0;max-height:350px;flex:none;overflow:visible;transform:rotateX(42deg) scale(.86);transform-origin:50% 55%;backface-visibility:hidden}
+.dashboard-wall.has-playlist-ticker .surface-game-center .hockey-rink-scene{height:270px;min-height:250px;flex-basis:270px}
+.surface-break-label{position:absolute;top:20px;left:0;right:0;text-align:center;pointer-events:none;font-size:15px;font-weight:800;letter-spacing:3px;color:#d9e7df}
+.rink-goal-light{pointer-events:none;opacity:0}
+.replay-running .rink-goal-light{animation:rink-goal-light 1.6s ease-out both}
+@keyframes rink-goal-light{0%{opacity:0}22%,44%{opacity:.9}100%{opacity:0}}
+.hockey-ice-spray,.hockey-impact,.hockey-faceoff-cross,.hockey-drop{opacity:0;transform-box:fill-box;transform-origin:center}
+.animate-hockey-event .hockey-ice-spray{animation:ice-spray 1.2s ease-out both}
+.animate-hockey-event .hockey-impact{animation:rink-impact .8s ease-out both}
+.animate-hockey-event .hockey-faceoff-cross{animation:faceoff-ring 1.1s ease-out both}
+.animate-hockey-event .hockey-drop{animation:puck-drop .75s ease-out both}
+.animate-hockey-event .hockey-puck{transform-box:fill-box;transform-origin:center;animation:puck-pulse .8s ease-out both}
+@keyframes ice-spray{0%{transform:scale(.7);opacity:0}20%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes rink-impact{0%{transform:scale(.7);opacity:0}25%{transform:scale(1.12);opacity:1}100%{transform:scale(1.3);opacity:0}}
+@keyframes faceoff-ring{0%{transform:scale(1.3);opacity:0}35%{opacity:1}100%{transform:scale(.95);opacity:0}}
+@keyframes puck-drop{0%{transform:translateY(-15px) scale(1.2);opacity:0}40%{opacity:1}70%{transform:translateY(0) scale(1)}100%{opacity:0}}
+@keyframes puck-pulse{0%,100%{transform:scale(1)}35%{transform:scale(1.3)}}
+/* Repeat while the displayed snapshot confirms a break; no JS frame loop. */
+.surface-break-decoration{visibility:hidden;pointer-events:none}
+.surface-break-decoration.break-running{visibility:visible}
+.break-running .cheerleader{animation:cheer-bounce .8s steps(2,end) infinite;animation-delay:calc(var(--break-elapsed,0ms) + var(--dance-phase,0ms));transform-box:fill-box;transform-origin:50% 100%}
+.break-running .cheer-arms{animation:cheer-arms .8s steps(2,end) infinite;animation-delay:calc(var(--break-elapsed,0ms) + var(--dance-phase,0ms));transform-box:fill-box;transform-origin:50% 100%}
+@keyframes cheer-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes cheer-arms{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.surface-break-decoration,.rink-goal-light,.hockey-ice-spray,.hockey-impact,.hockey-faceoff-cross,.hockey-drop{display:none!important}.animate-hockey-event .hockey-puck{animation:none!important}}
+
+/* Intermission placeholder only. Share the existing confirmed-break motion
+   gate so menus, stale data, hidden screens and reduced motion stop sweeping. */
+.latest-play-banner .latest-ice-sweeper{display:flex;align-items:center;justify-content:center;width:108px;height:112px;flex:0 0 108px;overflow:hidden;pointer-events:none}
+.latest-ice-sweeper svg{display:block;width:108px;height:108px;max-width:none;image-rendering:pixelated}
+.surface-game-center:has(.surface-break-decoration.break-running) .latest-ice-sweeper .ice-sweeper-sweep{animation:latest-ice-sweep 1.8s steps(4,end) infinite}
+.surface-game-center:has(.surface-break-decoration.break-running) .latest-ice-sweeper .ice-sweeper-upper{animation:latest-ice-lean 1.8s steps(2,end) infinite}
+.surface-game-center:has(.surface-break-decoration.break-running) .latest-ice-sweeper .ice-sweeper-shavings{animation:latest-ice-shavings 1.8s steps(4,end) infinite}
+@keyframes latest-ice-sweep{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+@keyframes latest-ice-lean{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}
+@keyframes latest-ice-shavings{0%,100%{transform:translateX(-2px);opacity:.25}50%{transform:translateX(3px);opacity:.8}}
+@media(prefers-reduced-motion:reduce){.latest-ice-sweeper .ice-sweeper-sweep,.latest-ice-sweeper .ice-sweeper-upper,.latest-ice-sweeper .ice-sweeper-shavings{animation:none!important;transform:none!important}.latest-ice-sweeper .ice-sweeper-shavings{opacity:.5}}
+
+/* Final-only generic NHL artwork. A separate lifecycle gates every motion. */
+.latest-play-banner .latest-hockey-skater{display:flex;align-items:center;justify-content:center;width:108px;height:112px;flex:0 0 108px;overflow:hidden;pointer-events:none}
+.latest-hockey-skater svg{display:block;width:108px;height:108px;max-width:none;image-rendering:pixelated}
+.latest-hockey-skater .hockey-banner-second{opacity:0}
+.skater-running .hockey-banner-first{animation:hockey-banner-stride .8s step-end infinite;animation-delay:var(--skater-elapsed,0ms)}
+.skater-running .hockey-banner-second{animation:hockey-banner-other-stride .8s step-end infinite;animation-delay:var(--skater-elapsed,0ms)}
+@keyframes hockey-banner-stride{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes hockey-banner-other-stride{0%{opacity:0}50%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.latest-hockey-skater .hockey-banner-stride{animation:none!important}.latest-hockey-skater .hockey-banner-second{opacity:0}}
+.surface-team-final{pointer-events:none;animation:surface-final-hold 6400ms linear both;animation-delay:var(--final-elapsed,0ms)}
+.surface-team-final .pixel-arrival{animation:surface-final-arrive 1100ms steps(7,end) both;animation-delay:calc(var(--final-elapsed,0ms) + var(--arrive,0ms))}
+.surface-team-final .pixel-player{animation:surface-final-hop 700ms steps(4,end) both;animation-delay:calc(var(--final-elapsed,0ms) + 1200ms)}
+.rink-surface .surface-team-final .pixel-player{animation:none}
+@keyframes surface-final-arrive{from{transform:translateX(var(--from)) translateY(7px)}to{transform:translate(0,0)}}
+@keyframes surface-final-hop{0%,100%{transform:translateY(0)}40%,65%{transform:translateY(var(--hop))}}
+@keyframes surface-final-hold{0%,92%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.surface-team-final,.surface-team-final *{animation:none!important;transition:none!important}}
+
+/* One-shot, original 16-bit hat-trick caps on the actual rink. */
+.surface-hat-trick{pointer-events:none}
+.pixel-hat-flight{animation:hat-toss 1400ms cubic-bezier(.2,.65,.28,1) both;animation-delay:calc(var(--hat-delay) + var(--hat-elapsed,0ms));transform-box:fill-box;transform-origin:center}
+.hat-shadow{animation:hat-shadow-in 1400ms linear both;animation-delay:var(--hat-elapsed,0ms)}
+@keyframes hat-toss{0%{opacity:0;transform:translate(var(--hat-x),var(--hat-y)) rotate(var(--hat-spin)) scale(.7)}8%{opacity:1}75%{transform:translate(0,-8px) rotate(-8deg) scale(1)}88%{transform:translate(0,2px) rotate(4deg)}100%{opacity:1;transform:translate(0,0) rotate(0)}}
+@keyframes hat-shadow-in{0%,55%{opacity:0}100%{opacity:.24}}
+@media(prefers-reduced-motion:reduce){.pixel-hat-flight,.hat-shadow{animation:none!important;transform:none!important}}
+
+/* Original football sprites: existing slot dimensions, no text/field reflow. */
+.latest-play-banner .football-retro-icon{display:flex;align-items:center;justify-content:center;width:108px;height:112px;min-width:108px;flex:0 0 108px;overflow:hidden;pointer-events:none;border-radius:6px;background:#17221d}
+.latest-play-banner .football-retro-icon.football-participant-slot{width:132px;height:132px;min-width:132px;flex-basis:132px;background:transparent;border-radius:0}
+.football-retro-icon svg{display:block;width:100%;height:100%;image-rendering:pixelated}
+.kick-banner-kicker .retro-cleat{transform-origin:0 0;transform:rotate(28deg)}
+.football-kick-running .kick-banner-kicker,.football-kick-running .kick-banner-kicker .retro-cleat,.football-kick-running .kick-banner-ball{animation-duration:1600ms;animation-delay:var(--kick-elapsed,0ms);animation-fill-mode:both}
+.football-kick-running .kick-banner-kicker{animation-name:kick-banner-step;animation-timing-function:steps(3,end)}
+.football-kick-running .kick-banner-kicker .retro-cleat{animation-name:kick-banner-leg;animation-timing-function:steps(3,end)}
+.football-kick-running .kick-banner-ball{animation-name:kick-banner-flight;animation-timing-function:steps(4,end)}
+[data-kick-banner-kind=punt] .kick-banner-ball{transform:translate(-11px,-15px)}
+[data-kick-banner-kind=punt].football-kick-running .kick-banner-ball{animation-name:kick-banner-drop}
+@keyframes kick-banner-step{0%,10%{transform:translateX(-6px)}37%,65%{transform:translateX(5px)}100%{transform:translateX(0)}}
+@keyframes kick-banner-leg{0%{transform:rotate(30deg)}24%{transform:rotate(74deg)}39%{transform:rotate(12deg)}58%{transform:rotate(-40deg)}100%{transform:rotate(28deg)}}
+@keyframes kick-banner-flight{0%,39%{transform:translate(0,0);opacity:1}69%{transform:translate(15px,-20px);opacity:1}100%{transform:translate(29px,-31px);opacity:0}}
+@keyframes kick-banner-drop{0%,12%{transform:translate(-11px,-15px);opacity:1}39%{transform:translate(0,0);opacity:1}69%{transform:translate(15px,-25px);opacity:1}100%{transform:translate(29px,-37px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.football-retro-icon .kick-banner-kicker,.football-retro-icon .kick-banner-ball{animation:none!important}}
+@keyframes retro-kick-arc{0%,25%{transform:translate(-4px,28px)}38%{transform:translate(2px,22px)}50%{transform:translate(4px,8px)}62%{transform:translate(6px,-4px)}78%,100%{transform:translate(0,0)}}
+.football-break-scene.break-still{visibility:visible}
+.surface-retro-layer{pointer-events:none}
+.surface-retro-layer svg{min-height:0!important;max-height:none!important;overflow:visible;image-rendering:pixelated}
+.surface-retro-note{fill:#f3f6df;stroke:#12252a;stroke-width:3px;paint-order:stroke;font:700 9px system-ui;letter-spacing:.6px}
+.surface-retro-action{transform-box:view-box;transform-origin:0 0}
+.surface-retro-running .retro-moving{animation:surface-retro-travel 1000ms steps(6,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-run .retro-stride-a,.surface-retro-running .retro-catch-run .retro-stride-a{animation:surface-retro-stride 160ms steps(2,end) 6;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-run .retro-stride-b,.surface-retro-running .retro-catch-run .retro-stride-b{animation:surface-retro-stride 160ms steps(2,end) 6 reverse;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-pass .retro-action-arm,.surface-retro-running .retro-incomplete .retro-action-arm{animation:surface-retro-throw 1000ms steps(3,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.retro-local-throw,.retro-pass-flight{opacity:0}
+.surface-retro-running .retro-local-throw{animation:surface-retro-local-ball 1000ms steps(4,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-catch-run{animation:surface-retro-catch-run 1000ms steps(6,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-pass-flight{animation:surface-retro-catch-ball 1000ms steps(6,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-sack .retro-athlete,.surface-retro-running .retro-check .retro-athlete,.surface-retro-running .retro-blocked .retro-athlete{animation:surface-retro-brace 1000ms steps(3,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-shot .retro-action-arm,.surface-retro-running .retro-missed .retro-action-arm,.surface-retro-running .retro-faceoff .retro-action-arm{animation:surface-retro-stick 1000ms steps(4,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-cleat{animation:retro-cleat-kick 1000ms steps(1,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-kick-ball{animation:retro-kick-arc 1000ms steps(1,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+@keyframes surface-retro-travel{from{transform:translateX(var(--retro-from))}to{transform:translateX(0)}}
+.surface-sketch-blocked .surface-retro-layer{visibility:hidden}
+.surface-retro-running .retro-interception .retro-action-arm{animation:surface-retro-secure 1000ms steps(3,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-fumble .retro-athlete{animation:surface-retro-recover 1000ms steps(3,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-save .retro-action-arm{animation:surface-retro-glove 1000ms steps(3,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-giveaway .retro-action-arm,.surface-retro-running .retro-takeaway .retro-action-arm{animation:surface-retro-stick 1000ms steps(4,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+@keyframes surface-retro-secure{0%{transform:translate(4px,-6px)}45%{transform:translate(1px,-2px)}75%,100%{transform:none}}
+@keyframes surface-retro-recover{0%,100%{transform:none}35%{transform:translate(0,5px)}65%{transform:translate(0,2px)}}
+@keyframes surface-retro-glove{0%{transform:translate(-3px,-4px)}40%{transform:translate(1px,3px)}75%,100%{transform:none}}
+@keyframes surface-retro-stride{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-4px)}}
+@keyframes surface-retro-throw{0%{transform:translate(-3px,-5px)}40%{transform:translate(7px,-10px)}75%,100%{transform:none}}
+@keyframes surface-retro-local-ball{0%{transform:none;opacity:0}20%{transform:none;opacity:1}45%{transform:translate(12px,-14px);opacity:1}70%,100%{transform:translate(18px,-6px);opacity:0}}
+@keyframes surface-retro-catch-run{0%,40%{transform:translateX(var(--retro-from));opacity:0}45%{transform:translateX(var(--retro-from));opacity:1}100%{transform:translateX(0);opacity:1}}
+@keyframes surface-retro-catch-ball{0%{transform:translate(var(--ball-start),0);opacity:1}20%{transform:translate(var(--ball-catch),-12px);opacity:1}44%{transform:translate(var(--ball-catch),0);opacity:1}45%,100%{transform:translate(var(--ball-catch),0);opacity:0}}
+@keyframes surface-retro-brace{0%,100%{transform:none}35%{transform:translate(-4px,4px)}65%{transform:translate(2px,3px)}}
+@keyframes surface-retro-stick{0%{transform:translate(-3px,-5px)}35%{transform:translate(4px,-3px)}60%{transform:translate(3px,3px)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.surface-retro-layer *{animation:none!important}.retro-local-throw,.retro-pass-flight{display:none}.retro-catch-run{opacity:1}}
+.break-still .cheerleader,.break-still .cheer-arms{animation:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.football-break-scene.break-still{display:inline!important}.football-retro-icon .retro-cleat,.football-retro-icon .retro-kick-ball,.football-retro-icon .cheerleader,.football-retro-icon .cheer-arms{animation:none!important;transition:none!important;transform:none!important}}
+
+/* One-shot original hockey actions; all use the existing delayed play clock. */
+.surface-retro-running .retro-shot .retro-action-arm{animation:surface-retro-shot-swing 1000ms steps(5,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-faceoff-pair .retro-action-arm{animation:surface-retro-faceoff-sticks 1000ms steps(4,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.retro-shot-puck,.retro-goal-entry{opacity:0}
+.surface-retro-running .retro-goal-entry{animation:retro-goal-entry 1900ms ease-out both;animation-delay:var(--surface-retro-elapsed,0ms)}
+@keyframes retro-goal-entry{0%,66%{opacity:0}70%{opacity:.75}100%{opacity:0}}
+.surface-retro-running .retro-shot-puck{animation:surface-retro-shot-flight 1600ms linear both;animation-delay:var(--surface-retro-elapsed,0ms)}
+@keyframes surface-retro-shot-swing{0%{transform:rotate(-10deg) translate(-2px,-2px)}22%{transform:rotate(-38deg) translate(-3px,-5px)}44%{transform:rotate(18deg) translate(3px,2px)}68%{transform:rotate(32deg) translate(3px,2px)}100%{transform:none}}
+@keyframes surface-retro-faceoff-sticks{0%,100%{transform:none}30%{transform:translate(3px,1px)}58%{transform:translate(1px,3px)}78%{transform:translate(-1px,1px)}}
+@keyframes surface-retro-shot-flight{0%,39.9%{transform:translate(0,0);opacity:0}40%{transform:translate(0,0);opacity:1}80%,88%{transform:translate(var(--puck-dx),var(--puck-dy));opacity:1}96%,100%{transform:translate(var(--puck-dx),var(--puck-dy));opacity:0}}
+
+/* Referee approach and release settle once. Whistle uses its own original
+   sub-second window, so a reattached frame in the tail cannot flash it again. */
+.surface-retro-running .retro-stoppage{animation:retro-ref-skate 1700ms steps(1,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.retro-ref-whistle-cue{opacity:0}
+.surface-retro-running .retro-ref-whistle-cue{animation:retro-ref-cue 1000ms linear both;animation-delay:var(--surface-retro-elapsed,0ms)}
+@keyframes retro-ref-skate{0%{transform:translate(-54px,-8px)}6%{transform:translate(-40px,-6px)}12%{transform:translate(-26px,-4px)}18%{transform:translate(-14px,-2px)}24%{transform:translate(-6px,0)}30%,100%{transform:none}}
+@keyframes retro-ref-cue{0%,65%{opacity:0}72%,79%{opacity:.9}90%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.retro-stoppage,.retro-stoppage *{animation:none!important;transform:none!important}}
+
+/* Authored hockey pose swaps: stepped art, unchanged event/arrival clocks. */
+.hockey-sprite .hockey-pose-frame{opacity:0}
+.surface-retro-running .hockey-sprite .hockey-pose-rest,.surface-team-final .hockey-sprite .hockey-pose-rest{opacity:0}
+.surface-retro-running .hockey-pose-frame{animation:hockey-pose-step var(--pose-duration) steps(1,end) forwards;animation-delay:calc(var(--surface-retro-elapsed,0ms) + var(--pose-at))}
+.surface-team-final .hockey-pose-frame{animation:hockey-pose-step var(--pose-duration) steps(1,end) forwards;animation-delay:calc(var(--final-elapsed,0ms) + var(--arrive,0ms) + var(--pose-at))}
+.surface-retro-running .hockey-pose-last,.surface-team-final .hockey-pose-last{animation-name:hockey-pose-hold}
+.surface-team-final .hockey-pose-first{animation-fill-mode:both}
+/* Hockey limbs are separate authored frames, not the old whole-box wobble. */
+.surface-retro-running .retro-check .hockey-sprite,.surface-retro-running .retro-blocked .hockey-sprite{animation:none}
+@keyframes hockey-pose-step{0%{opacity:1}100%{opacity:0}}
+@keyframes hockey-pose-hold{0%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hockey-sprite .hockey-pose-frame{animation:none!important;opacity:0!important}.hockey-sprite .hockey-pose-rest{opacity:1!important}}
+
+
+/* A single puck drop follows the existing faceoff action clock. */
+.surface-retro-running .retro-faceoff-puck{animation:retro-faceoff-drop 1000ms linear both;animation-delay:var(--surface-retro-elapsed,0ms)}
+@keyframes retro-faceoff-drop{0%{transform:translateY(-19px);opacity:0}12%{transform:translateY(-19px);opacity:1}42%,100%{transform:none;opacity:1}}
+
+/* Football miniatures use the existing one-shot event clock. Their ball is
+   decorative; the independently rendered field marker stays at the source spot. */
+.football-outcome-scene{--fb-length:1900ms}
+.football-outcome-scene :is(.fb-qb-rest,.fb-qb-release,.fb-receiver-ready,.fb-receiver-catch,.fb-flight,.fb-impact){opacity:0}
+.football-outcome-scene .fb-receiver-tuck{transform:translateX(var(--fb-receiver-travel,0px))}
+.football-outcome-scene[data-football-location=schematic] .fb-receiver-tuck{opacity:0}
+.football-outcome-scene.surface-retro-running :is(.fb-qb-rest,.fb-qb-release,.fb-qb-follow,.fb-receiver-ready,.fb-receiver-catch,.fb-receiver-tuck,.fb-flight,.fb-impact,.fb-kicker .retro-cleat,.fb-uprights-ink,.fb-blocker){
+ animation-duration:var(--fb-length);animation-delay:var(--surface-retro-elapsed,0ms);animation-fill-mode:both;
+}
+.football-outcome-scene.surface-retro-running .fb-qb-rest{animation-name:fb-qb-rest;animation-timing-function:step-end}
+.football-outcome-scene.surface-retro-running .fb-qb-release{animation-name:fb-qb-release;animation-timing-function:step-end}
+.football-outcome-scene.surface-retro-running .fb-qb-follow{animation-name:fb-qb-follow;animation-timing-function:step-end}
+.football-outcome-scene.surface-retro-running .fb-receiver-ready{animation-name:fb-receiver-ready;animation-timing-function:step-end}
+.football-outcome-scene.surface-retro-running .fb-receiver-catch{animation-name:fb-receiver-catch;animation-timing-function:step-end}
+.football-outcome-scene.surface-retro-running .fb-receiver-tuck{animation-name:fb-receiver-tuck;animation-timing-function:steps(6,end)}
+.football-outcome-scene.surface-retro-running .fb-receiver-yac .retro-stride-a{animation:surface-retro-stride 165ms steps(2,end) 3;animation-delay:calc(var(--surface-retro-elapsed,0ms) + 1370ms)}
+.football-outcome-scene.surface-retro-running .fb-receiver-yac .retro-stride-b{animation:surface-retro-stride 165ms steps(2,end) 3 reverse;animation-delay:calc(var(--surface-retro-elapsed,0ms) + 1370ms)}
+.football-outcome-scene.surface-retro-running .fb-flight-catch{animation-name:fb-flight-catch;animation-timing-function:linear}
+.football-outcome-scene.surface-retro-running .fb-flight-drop{animation-name:fb-flight-drop;animation-timing-function:linear}
+.football-outcome-scene.surface-retro-running :is(.fb-flight-good,.fb-flight-missed){animation-name:fb-flight-kick;animation-timing-function:linear}
+.football-outcome-scene.surface-retro-running .fb-flight-blocked{animation-name:fb-flight-blocked;animation-timing-function:linear}
+.football-outcome-scene.surface-retro-running .fb-impact-drop{animation-name:fb-impact-late;animation-timing-function:steps(2,end)}
+.football-outcome-scene.surface-retro-running .fb-impact-blocked{animation-name:fb-impact-block;animation-timing-function:steps(3,end)}
+.football-outcome-scene.surface-retro-running .fb-impact-good{animation-name:fb-impact-good;animation-timing-function:steps(3,end)}
+.football-outcome-scene.surface-retro-running[data-football-ending=good] .fb-uprights-ink{animation-name:fb-post-good;animation-timing-function:step-end}
+.football-outcome-scene.surface-retro-running .fb-kicker .retro-cleat{animation-name:fb-kick-leg;animation-timing-function:step-end;transform-box:fill-box;transform-origin:left center}
+.football-outcome-scene .fb-blocker{opacity:0}
+.football-outcome-scene.surface-retro-running .fb-blocker{animation-name:fb-blocker;animation-timing-function:step-end}
+@keyframes fb-blocker{0%{opacity:0}33%{opacity:1;transform:none}49%{opacity:1;transform:translateY(-11px)}60%{opacity:1;transform:none}73%,100%{opacity:0}}
+.football-outcome-scene .fb-ball-tail{opacity:0}
+.football-outcome-scene.surface-retro-running .fb-flight:not(.fb-flight-blocked) .fb-ball-tail{opacity:.55}
+@keyframes fb-qb-rest{0%{opacity:1}25%,100%{opacity:0}}
+@keyframes fb-qb-release{0%{opacity:0}25%{opacity:1}34%,100%{opacity:0}}
+@keyframes fb-qb-follow{0%{opacity:0}34%{opacity:1}100%{opacity:1}}
+@keyframes fb-receiver-ready{0%{opacity:1}59%,100%{opacity:0}}
+@keyframes fb-receiver-catch{0%{opacity:0}59%{opacity:1}71%,100%{opacity:0}}
+@keyframes fb-receiver-tuck{0%,70.99%{opacity:0;transform:translateX(0)}71%{opacity:1;transform:translateX(0)}98%,100%{opacity:1;transform:translateX(var(--fb-receiver-travel))}}
+@keyframes fb-flight-catch{
+ 0%,25%{transform:translate(0,0);opacity:0}25.01%{opacity:1;transform:translate(0,0)}
+ 44%{transform:translate(var(--fb-mid-x),var(--fb-mid-y));opacity:1}
+ 58.99%{transform:translate(var(--fb-end-x),var(--fb-end-y));opacity:1}59%,100%{transform:translate(var(--fb-end-x),var(--fb-end-y));opacity:0}
+}
+@keyframes fb-flight-drop{
+ 0%,25%{transform:translate(0,0);opacity:0}25.01%{opacity:1;transform:translate(0,0)}
+ 45%{transform:translate(var(--fb-mid-x),var(--fb-mid-y));opacity:1}
+ 64%{transform:translate(var(--fb-end-x),var(--fb-end-y));opacity:1}
+ 75%{transform:translate(calc(var(--fb-end-x) + var(--fb-bounce-x)),calc(var(--fb-end-y) - 9px));opacity:1}
+ 84%,100%{transform:translate(calc(var(--fb-end-x) + var(--fb-bounce-x)),var(--fb-end-y));opacity:0}
+}
+@keyframes fb-kick-leg{0%{transform:none}12%{transform:rotate(27deg) translate(-5px,2px)}32%{transform:rotate(-31deg) translate(3px,-3px)}53%{transform:rotate(-15deg)}78%,100%{transform:none}}
+@keyframes fb-flight-kick{
+ 0%,32%{transform:translate(0,0);opacity:1}
+ 55%{transform:translate(var(--fb-mid-x),var(--fb-mid-y));opacity:1}
+ 81%{transform:translate(var(--fb-end-x),var(--fb-end-y));opacity:1}
+ 96%,100%{transform:translate(var(--fb-end-x),var(--fb-end-y));opacity:0}
+}
+@keyframes fb-flight-blocked{
+ 0%,32%{transform:translate(0,0);opacity:1}
+ 42%{transform:translate(var(--fb-mid-x),var(--fb-mid-y));opacity:1}
+ 50%{transform:translate(var(--fb-end-x),var(--fb-end-y));opacity:1}
+ 64%{transform:translate(calc(var(--fb-end-x) - var(--fb-bounce-x)),calc(var(--fb-end-y) + 19px));opacity:1}
+ 80%,100%{transform:translate(calc(var(--fb-end-x) - var(--fb-bounce-x) * 2),calc(var(--fb-end-y) + 24px));opacity:0}
+}
+@keyframes fb-impact-late{0%,63%{opacity:0}66%{opacity:.72}82%,100%{opacity:0}}
+@keyframes fb-impact-block{0%,48%{opacity:0}51%{opacity:1}66%,100%{opacity:0}}
+@keyframes fb-impact-good{0%,79%{opacity:0}82%{opacity:1}100%{opacity:0}}
+@keyframes fb-post-good{0%{stroke:#f4d66e}81%{stroke:#fff6ae}96%,100%{stroke:#f4d66e}}
+@media(prefers-reduced-motion:reduce){.football-outcome-scene *{animation:none!important}}
+
+/* NHL schematic contact and possession beats. All run on the same delayed
+   three-second event clock; the independently rendered source pin never moves. */
+.retro-contact-spray{opacity:0}
+.retro-contact-scene.surface-retro-running :is(.retro-contact-first,.retro-contact-second,.retro-contact-puck,.retro-contact-spray){
+ animation-duration:3000ms;animation-delay:var(--surface-retro-elapsed,0ms);animation-fill-mode:both;
+}
+.retro-contact-scene.surface-retro-running :is(.retro-contact-first,.retro-contact-second){animation-timing-function:steps(5,end)}
+.retro-contact-scene.surface-retro-running .retro-contact-puck{animation-timing-function:linear}
+.retro-contact-scene.surface-retro-running .retro-contact-spray{animation-timing-function:linear}
+.retro-contact-scene.surface-retro-running[data-retro-kind=check] .retro-contact-first{animation-name:nhl-check-in}
+.retro-contact-scene.surface-retro-running[data-retro-kind=check] .retro-contact-second{animation-name:nhl-check-out}
+.retro-contact-scene.surface-retro-running[data-retro-kind=check] .retro-contact-spray{animation-name:nhl-check-spray}
+.retro-contact-scene.surface-retro-running[data-retro-kind=blocked] .retro-contact-second{animation-name:nhl-block-brace}
+.retro-contact-scene.surface-retro-running[data-retro-kind=blocked] .retro-contact-puck{animation-name:nhl-block-puck}
+.retro-contact-scene.surface-retro-running[data-retro-kind=blocked] .retro-contact-spray{animation-name:nhl-block-spray}
+.retro-contact-scene.surface-retro-running[data-retro-kind=giveaway] .retro-contact-first{animation-name:nhl-giveaway-glide}
+.retro-contact-scene.surface-retro-running[data-retro-kind=giveaway] .retro-contact-puck{animation-name:nhl-giveaway-puck}
+.retro-contact-scene.surface-retro-running[data-retro-kind=giveaway][data-contact-claim=reported] .retro-contact-second{animation-name:nhl-recover-glide}
+.retro-contact-scene.surface-retro-running[data-retro-kind=giveaway][data-contact-claim=reported] .retro-contact-puck{animation-name:nhl-recover-puck}
+.retro-contact-scene.surface-retro-running[data-retro-kind=giveaway][data-contact-claim=reported] .retro-contact-spray{animation-name:nhl-takeaway-spray}
+.retro-contact-scene.surface-retro-running[data-retro-kind=takeaway] .retro-contact-first{animation-name:nhl-takeaway-poke}
+.retro-contact-scene.surface-retro-running[data-retro-kind=takeaway] .retro-contact-second{animation-name:nhl-takeaway-retreat}
+.retro-contact-scene.surface-retro-running[data-retro-kind=takeaway] .retro-contact-puck{animation-name:nhl-takeaway-puck}
+.retro-contact-scene.surface-retro-running[data-retro-kind=takeaway] .retro-contact-spray{animation-name:nhl-takeaway-spray}
+@keyframes nhl-check-in{0%{transform:translate(-40px,6px)}12%{transform:translate(-17px,3px)}18%{transform:translate(31px,0)}26%{transform:translate(20px,2px)}47%{transform:translate(12px,6px)}94%,100%{transform:none}}
+@keyframes nhl-check-out{0%{transform:translate(17px,-4px)}18%{transform:translate(-30px,0)}26%{transform:translate(2px,-3px)}49%{transform:translate(23px,-13px)}94%,100%{transform:translate(30px,-15px)}}
+@keyframes nhl-check-spray{0%,17%{opacity:0}18%,24%{opacity:1}39%{opacity:0;transform:translate(9px,-6px) scale(1.35)}100%{opacity:0}}
+@keyframes nhl-block-brace{0%{transform:translate(18px,-8px)}29%{transform:none}34%{transform:translate(5px,-4px)}43%,100%{transform:none}}
+@keyframes nhl-block-puck{0%,22%{transform:none;opacity:1}32%{transform:translate(87px,0);opacity:1}41%{transform:translate(39px,20px);opacity:1}61%,100%{transform:translate(3px,31px);opacity:1}}
+@keyframes nhl-block-spray{0%,31%{opacity:0}32%,37%{opacity:1}51%,100%{opacity:0;transform:translate(-10px,7px) scale(1.25)}}
+@keyframes nhl-giveaway-glide{0%{transform:translate(-9px,0)}11%{transform:none}29%{transform:translate(0,-5px)}53%,100%{transform:translate(-18px,-10px)}}
+@keyframes nhl-giveaway-puck{0%,12%{transform:none}34%{transform:translate(52px,11px)}58%,100%{transform:translate(77px,23px)}}
+@keyframes nhl-recover-glide{0%{transform:translate(16px,0)}38%{transform:none}75%,100%{transform:translate(17px,-12px)}}
+@keyframes nhl-recover-puck{0%,12%{transform:none}38%{transform:translate(67px,0)}75%,100%{transform:translate(84px,-13px)}}
+@keyframes nhl-takeaway-poke{0%{transform:translate(-16px,4px)}23%{transform:translate(20px,0)}37%{transform:none}74%,100%{transform:translate(-36px,9px)}}
+@keyframes nhl-takeaway-retreat{0%,22%{transform:none}46%,100%{transform:translate(26px,-12px)}}
+@keyframes nhl-takeaway-puck{0%,22%{transform:none}37%{transform:translate(-43px,0)}74%,100%{transform:translate(-80px,8px)}}
+@keyframes nhl-takeaway-spray{0%,21%{opacity:0}24%,32%{opacity:.88}45%,100%{opacity:0;transform:translate(-7px,4px)}}
+@media(prefers-reduced-motion:reduce){
+ .retro-contact-scene *, .retro-contact-scene.surface-retro-running *{animation:none!important;transition:none!important}
+ .retro-contact-scene .retro-contact-spray{opacity:0!important}
+}
+/* Let the puck leave the illustration before the one-shot clock resets, and
+   keep settled skaters in place when the running class is removed. */
+.retro-contact-puck-anchor{opacity:0}
+.retro-contact-scene[data-retro-kind=check] .retro-contact-second{transform:translate(30px,-15px)}
+.retro-contact-scene[data-retro-kind=giveaway] .retro-contact-first{transform:translate(-18px,-10px)}
+.retro-contact-scene[data-retro-kind=giveaway] .retro-contact-second{transform:translate(17px,-12px)}
+.retro-contact-scene[data-retro-kind=takeaway] .retro-contact-first{transform:translate(-36px,9px)}
+.retro-contact-scene[data-retro-kind=takeaway] .retro-contact-second{transform:translate(26px,-12px)}
+.retro-contact-scene.surface-retro-running .retro-contact-puck-anchor{
+ animation:nhl-contact-puck-cue 3000ms linear both;animation-delay:var(--surface-retro-elapsed,0ms)
+}
+@keyframes nhl-contact-puck-cue{0%,85%{opacity:1}95%,100%{opacity:0}}
+
+/* Football run/sack miniatures. Visual contact is schematic; field markers
+   are untouched. Base transforms equal final keyframes to avoid snap-back. */
+.football-contact-scene .fb-contact-carrier,.football-contact-scene .fb-contact-carrier-pose,.football-contact-scene .fb-contact-defender,.football-contact-scene .fb-contact-defender-pose{transform-origin:0 0}
+.football-contact-scene .fb-contact-carrier{transform:translateY(var(--fb-contact-drop))}
+.football-contact-scene .fb-contact-carrier-pose{transform:rotate(var(--fb-contact-lean))}
+.football-contact-scene .fb-contact-defender{transform:translate(var(--fb-contact-rest),8px)}
+.football-contact-scene .fb-contact-defender-pose{transform:rotate(calc(var(--fb-contact-side) * -12deg))}
+.football-contact-scene .fb-contact-dust{opacity:0}
+.football-contact-scene.surface-retro-running :is(.fb-contact-carrier,.fb-contact-carrier-pose,.fb-contact-defender,.fb-contact-defender-pose,.fb-contact-dust){animation-duration:1900ms;animation-delay:var(--surface-retro-elapsed,0ms);animation-fill-mode:both}
+.football-contact-scene.surface-retro-running .fb-contact-carrier{animation-name:fb-contact-carry;animation-timing-function:steps(2,end)}
+.football-contact-scene.surface-retro-running[data-football-contact=no-gain] .fb-contact-carrier{animation-name:fb-contact-stuffed}
+.football-contact-scene.surface-retro-running[data-football-contact=long-gain] .fb-contact-carrier{animation-timing-function:steps(3,end)}
+.football-contact-scene.surface-retro-running .fb-contact-carrier-pose{animation-name:fb-contact-down;animation-timing-function:steps(1,end)}
+.football-contact-scene.surface-retro-running .fb-contact-defender{animation-name:fb-contact-approach}
+.football-contact-scene.surface-retro-running .fb-contact-defender-pose{animation-name:fb-contact-tackle;animation-timing-function:steps(1,end)}
+.football-contact-scene.surface-retro-running .fb-contact-dust{animation-name:fb-contact-dust}
+.football-contact-scene.surface-retro-running:not([data-football-contact=sack]) .retro-stride-a{animation:surface-retro-stride 180ms steps(2,end) 6 both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.football-contact-scene.surface-retro-running:not([data-football-contact=sack]) .retro-stride-b{animation:surface-retro-stride 180ms steps(2,end) 6 reverse both;animation-delay:var(--surface-retro-elapsed,0ms)}
+@keyframes fb-contact-carry{
+ 0%,9%{transform:translate(var(--retro-from),0)}
+ 10%{transform:translate(calc(var(--retro-from) * .89),-3px)}
+ 22%{transform:translate(calc(var(--retro-from) * .68),1px)}
+ 30%{transform:translate(calc(var(--retro-from) * .49),-4px)}
+ 37%{transform:translate(calc(var(--retro-from) * .32),1px)}
+ 46%{transform:translate(calc(var(--retro-from) * .13),-2px)}
+ 55%{transform:translate(0,0)}
+ 64%{transform:translate(0,6px)}
+ 75%,100%{transform:translateY(var(--fb-contact-drop))}
+}
+@keyframes fb-contact-stuffed{0%,35%{transform:translateY(0)}48%,61%{transform:translateY(4px)}75%,100%{transform:translateY(var(--fb-contact-drop))}}
+@keyframes fb-contact-down{0%,55%{transform:rotate(0deg)}63%{transform:rotate(calc(var(--fb-contact-lean) * .48))}75%,100%{transform:rotate(var(--fb-contact-lean))}}
+@keyframes fb-contact-approach{0%,22%{transform:translate(var(--fb-contact-rush),-11px)}55%,63%{transform:translate(var(--fb-contact-impact),1px)}76%,100%{transform:translate(var(--fb-contact-rest),8px)}}
+@keyframes fb-contact-tackle{0%,40%{transform:rotate(0deg)}50%,66%{transform:rotate(calc(var(--fb-contact-side) * -28deg))}76%,100%{transform:rotate(calc(var(--fb-contact-side) * -12deg))}}
+@keyframes fb-contact-dust{0%,53%,100%{opacity:0}58%,64%{opacity:.9}74%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .football-contact-scene,.football-contact-scene *{animation:none!important;transition:none!important}
+ .football-contact-scene .fb-contact-dust{opacity:0!important}
+}
+
+/* Hockey ending marks resolve with the puck on the existing delayed clock.
+   The static reduced-motion view gets the result without flight or a pulse. */
+.retro-illustrative-shot .retro-shot-result{opacity:0}
+.surface-retro-running .retro-illustrative-shot .retro-shot-result{
+ animation:retro-hockey-shot-result 3000ms linear both;
+ animation-delay:var(--surface-retro-elapsed,0ms)
+}
+@keyframes retro-hockey-shot-result{0%,41%{opacity:0}45%,62%{opacity:1}73%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .retro-illustrative-shot .retro-shot-result{animation:none!important;opacity:1!important}
+ .retro-illustrative-shot .retro-shot-puck{animation:none!important;opacity:0!important}
+}
+
+/* Keep the dot/drop; a modest arcade sweep is toward the credited winner only. */
+[data-faceoff-finish]{transform:translate(var(--faceoff-x),7px)}
+.surface-retro-running [data-faceoff-finish]{
+ animation:retro-faceoff-result 1660ms linear both;
+ animation-delay:var(--surface-retro-elapsed,0ms)
+}
+@keyframes retro-faceoff-result{
+ 0%,7%{transform:translateY(-19px);opacity:0}
+ 8%{transform:translateY(-19px);opacity:1}
+ 25%,32%{transform:none;opacity:1}
+ 62%,100%{transform:translate(var(--faceoff-x),7px);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-faceoff-finish]{animation:none!important}
+}
+
+/* Live intermission: overlapping rounded passes at 14.5 rink units/sec.
+   Generated from the same brush track as the SVG path. */
+.break-running .full-ice-driver{animation:full-ice-driver var(--zamboni-cycle,271798ms) linear infinite;animation-delay:var(--break-elapsed,0ms)}
+.break-running .full-ice-facing{animation:full-ice-facing var(--zamboni-cycle,271798ms) step-end infinite;animation-delay:var(--break-elapsed,0ms)}
+.break-running .full-ice-strip{animation:full-ice-strip var(--zamboni-cycle,271798ms) linear infinite;animation-delay:var(--break-elapsed,0ms)}
+.break-running .full-ice-cast{animation:full-ice-cast var(--zamboni-cycle,271798ms) linear infinite;animation-delay:var(--break-elapsed,0ms)}
+.full-ice-cast .zamboni-wake{display:none}
+.full-ice-strip{fill:none;stroke:#f3fdff;stroke-width:62;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+@keyframes full-ice-driver{
+ 0.00000%{transform:translate(135px,220px)}
+ 13.44813%{transform:translate(665.0px,220.0px)}
+ 13.84556%{transform:translate(680.529px,217.956px)}
+ 14.24300%{transform:translate(695.0px,211.962px)}
+ 14.64043%{transform:translate(707.426px,202.426px)}
+ 15.03787%{transform:translate(716.962px,190.0px)}
+ 15.43531%{transform:translate(722.956px,175.529px)}
+ 15.83274%{transform:translate(725.0px,160.0px)}
+ 16.94919%{transform:translate(725.0px,116.0px)}
+ 17.34662%{transform:translate(722.956px,100.471px)}
+ 17.74405%{transform:translate(716.962px,86.0px)}
+ 18.14149%{transform:translate(707.426px,73.574px)}
+ 18.53893%{transform:translate(695.0px,64.038px)}
+ 18.93637%{transform:translate(680.529px,58.044px)}
+ 19.33380%{transform:translate(665.0px,56.0px)}
+ 32.78193%{transform:translate(135.0px,56.0px)}
+ 33.17936%{transform:translate(119.471px,58.044px)}
+ 33.57679%{transform:translate(105.0px,64.038px)}
+ 33.97423%{transform:translate(92.574px,73.574px)}
+ 34.37167%{transform:translate(83.038px,86.0px)}
+ 34.76911%{transform:translate(77.044px,100.471px)}
+ 35.16654%{transform:translate(75.0px,116.0px)}
+ 36.28299%{transform:translate(75.0px,160.0px)}
+ 36.68042%{transform:translate(77.044px,175.529px)}
+ 37.07785%{transform:translate(83.038px,190.0px)}
+ 37.47529%{transform:translate(92.574px,202.426px)}
+ 37.87273%{transform:translate(105.0px,211.962px)}
+ 38.27017%{transform:translate(119.471px,217.956px)}
+ 38.66760%{transform:translate(135.0px,220.0px)}
+ 39.88554%{transform:translate(135px,172px)}
+ 53.33367%{transform:translate(665.0px,172.0px)}
+ 53.41316%{transform:translate(668.106px,171.591px)}
+ 53.49265%{transform:translate(671.0px,170.392px)}
+ 53.57213%{transform:translate(673.485px,168.485px)}
+ 53.65161%{transform:translate(675.392px,166.0px)}
+ 53.73109%{transform:translate(676.591px,163.106px)}
+ 53.81059%{transform:translate(677.0px,160.0px)}
+ 54.92703%{transform:translate(677.0px,116.0px)}
+ 55.00653%{transform:translate(676.591px,112.894px)}
+ 55.08601%{transform:translate(675.392px,110.0px)}
+ 55.16549%{transform:translate(673.485px,107.515px)}
+ 55.24497%{transform:translate(671.0px,105.608px)}
+ 55.32446%{transform:translate(668.106px,104.409px)}
+ 55.40395%{transform:translate(665.0px,104.0px)}
+ 68.85208%{transform:translate(135.0px,104.0px)}
+ 68.93157%{transform:translate(131.894px,104.409px)}
+ 69.01105%{transform:translate(129.0px,105.608px)}
+ 69.09053%{transform:translate(126.515px,107.515px)}
+ 69.17002%{transform:translate(124.608px,110.0px)}
+ 69.24950%{transform:translate(123.409px,112.894px)}
+ 69.32899%{transform:translate(123.0px,116.0px)}
+ 70.44544%{transform:translate(123.0px,160.0px)}
+ 70.52493%{transform:translate(123.409px,163.106px)}
+ 70.60442%{transform:translate(124.608px,166.0px)}
+ 70.68390%{transform:translate(126.515px,168.485px)}
+ 70.76338%{transform:translate(129.0px,170.392px)}
+ 70.84286%{transform:translate(131.894px,171.591px)}
+ 70.92235%{transform:translate(135.0px,172.0px)}
+ 71.79545%{transform:translate(155px,144px)}
+ 84.22863%{transform:translate(645.0px,144.0px)}
+ 84.25511%{transform:translate(646.035px,143.864px)}
+ 84.28162%{transform:translate(647.0px,143.464px)}
+ 84.30811%{transform:translate(647.828px,142.828px)}
+ 84.33460%{transform:translate(648.464px,142.0px)}
+ 84.36111%{transform:translate(648.864px,141.035px)}
+ 84.38760%{transform:translate(649.0px,140.0px)}
+ 84.48909%{transform:translate(649.0px,136.0px)}
+ 84.51558%{transform:translate(648.864px,134.965px)}
+ 84.54209%{transform:translate(648.464px,134.0px)}
+ 84.56858%{transform:translate(647.828px,133.172px)}
+ 84.59507%{transform:translate(647.0px,132.536px)}
+ 84.62158%{transform:translate(646.035px,132.136px)}
+ 84.64806%{transform:translate(645.0px,132.0px)}
+ 97.08124%{transform:translate(155.0px,132.0px)}
+ 97.10773%{transform:translate(153.965px,132.136px)}
+ 97.13423%{transform:translate(153.0px,132.536px)}
+ 97.16073%{transform:translate(152.172px,133.172px)}
+ 97.18722%{transform:translate(151.536px,134.0px)}
+ 97.21372%{transform:translate(151.136px,134.965px)}
+ 97.24021%{transform:translate(151.0px,136.0px)}
+ 97.34171%{transform:translate(151.0px,140.0px)}
+ 97.36819%{transform:translate(151.136px,141.035px)}
+ 97.39470%{transform:translate(151.536px,142.0px)}
+ 97.42119%{transform:translate(152.172px,142.828px)}
+ 97.44768%{transform:translate(153.0px,143.464px)}
+ 97.47419%{transform:translate(153.965px,143.864px)}
+ 97.50068%{transform:translate(155.0px,144.0px)}
+ 100%{transform:translate(155.0px,144.0px)}
+}
+@keyframes full-ice-facing{0%{transform:scaleX(1)}16.94919%{transform:scaleX(-1)}36.28299%{transform:scaleX(1)}54.92703%{transform:scaleX(-1)}70.44544%{transform:scaleX(1)}84.48909%{transform:scaleX(-1)}97.34171%{transform:scaleX(1)}}
+@keyframes full-ice-strip{0%,0.65972%{stroke-dashoffset:1;opacity:0}
+ 0.95406%{stroke-dashoffset:0.996981;opacity:.38}
+ 98.16040%,99%{stroke-dashoffset:0;opacity:.38}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes full-ice-cast{0%,96.76484%{opacity:1}97.50068%,100%{opacity:0}}
+
+
+/* The lone skater advances from center and carries the puck before release. */
+.retro-shootout-carry{opacity:0}
+.surface-retro-running .retro-shootout-approach{
+ animation:retro-shootout-approach 640ms steps(12,end) both;
+ animation-delay:var(--surface-retro-elapsed,0ms);
+}
+.surface-retro-running .retro-shootout-carry{
+ animation:retro-shootout-carry 640ms step-end both;
+ animation-delay:var(--surface-retro-elapsed,0ms);
+}
+@keyframes retro-shootout-approach{from{transform:translateX(-145px)}to{transform:none}}
+@keyframes retro-shootout-carry{0%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .retro-shootout-approach,.retro-shootout-carry{animation:none!important}
+}
+
+/* Untracked mini-replay, visually distinct from the actual yard-line markers. */
+.football-turnover-scene :is(.fb-turn-origin-initial,.fb-turn-claimant-initial,.fb-turn-flight,.fb-turn-cue){opacity:0}
+.football-turnover-scene .fb-turn-claimant-settled{transform:translate(-2px,2px)}
+.football-turnover-scene.surface-retro-running :is(.fb-turn-origin-initial,.fb-turn-origin-settled,.fb-turn-claimant-initial,.fb-turn-claimant-settled,.fb-turn-flight,.fb-turn-cue){
+ animation-duration:2050ms;animation-timing-function:step-end;animation-fill-mode:both;animation-delay:var(--surface-retro-elapsed,0ms)
+}
+.football-turnover-scene.surface-retro-running .fb-turn-origin-initial{animation-name:fb-turn-release-before}
+.football-turnover-scene.surface-retro-running .fb-turn-origin-settled{animation-name:fb-turn-release-after}
+.football-turnover-scene.surface-retro-running .fb-turn-claimant-initial{animation-name:fb-turn-claim-before}
+.football-turnover-scene.surface-retro-running .fb-turn-claimant-settled{animation-name:fb-turn-claim-after}
+.football-turnover-scene.surface-retro-running .fb-turn-cue{animation-name:fb-turn-mark}
+.football-turnover-scene.surface-retro-running .fb-turn-flight{animation-name:fb-turn-loose;animation-timing-function:steps(2,end)}
+.football-turnover-scene.surface-retro-running[data-football-turnover=interception] .fb-turn-flight{animation-name:fb-turn-picked}
+@keyframes fb-turn-release-before{0%{opacity:1;transform:translate(-8px,0)}15%{transform:none}23%,100%{opacity:0;transform:none}}
+@keyframes fb-turn-release-after{0%{opacity:0}23%{opacity:1}42%{transform:translate(0,2px)}50%,100%{transform:none}}
+@keyframes fb-turn-claim-before{0%{opacity:1;transform:translate(13px,0)}49%{transform:translate(3px,-3px)}55%{transform:none}62%,100%{opacity:0;transform:none}}
+@keyframes fb-turn-claim-after{0%{opacity:0;transform:none}62%{opacity:1;transform:translate(0,-5px)}71%{transform:translate(-3px,0)}79%,100%{opacity:1;transform:translate(-2px,2px)}}
+@keyframes fb-turn-mark{0%,59%,73%,100%{opacity:0}62%,70%{opacity:.85}}
+@keyframes fb-turn-loose{
+ 0%,22%{opacity:0;transform:none}23%{opacity:1;transform:none}
+ 34%{opacity:1;transform:translate(19px,30px) rotate(60deg)}
+ 47%{opacity:1;transform:translate(39px,18px) rotate(150deg)}
+ 61%{opacity:1;transform:translate(58px,30px) rotate(245deg)}
+ 62%,100%{opacity:0;transform:translate(58px,30px) rotate(245deg)}
+}
+@keyframes fb-turn-picked{
+ 0%,22%{opacity:0;transform:none}23%{opacity:1;transform:none}
+ 39%{opacity:1;transform:translate(44px,-30px) rotate(20deg)}
+ 61%{opacity:1;transform:translate(100px,2px) rotate(55deg)}
+ 62%,100%{opacity:0;transform:translate(100px,2px) rotate(55deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .football-turnover-scene,.football-turnover-scene *{animation:none!important;transition:none!important}
+}
+
+/* Reported kick outcome, schematic ball flight and receiver motion. */
+.football-kick-story :is(.fb-story-await,.fb-story-flight){opacity:0}
+.football-kick-story[data-football-kick-ending=return] .fb-story-held{transform:translate(-24px,4px)}
+.football-kick-story.surface-retro-running :is(.fb-story-kicker .retro-cleat,.fb-story-await,.fb-story-held,.fb-story-flight,.fb-story-zone){
+ animation-duration:2100ms;animation-delay:var(--surface-retro-elapsed,0ms);animation-fill-mode:both
+}
+.football-kick-story.surface-retro-running .fb-story-kicker .retro-cleat{animation-name:fb-story-kick;animation-timing-function:step-end;transform-origin:0 0}
+.football-kick-story.surface-retro-running .fb-story-await{animation-name:fb-story-await;animation-timing-function:step-end}
+.football-kick-story.surface-retro-running .fb-story-held{animation-name:fb-story-hold;animation-timing-function:step-end}
+.football-kick-story.surface-retro-running[data-football-kick-ending=return] .fb-story-held{animation-name:fb-story-return;animation-timing-function:steps(3,end)}
+.football-kick-story.surface-retro-running .fb-story-flight{animation-name:fb-story-flight;animation-timing-function:steps(4,end)}
+.football-kick-story.surface-retro-running[data-football-kick-kind=punt] .fb-story-flight{animation-name:fb-story-punt}
+.football-kick-story.surface-retro-running[data-football-kick-ending=touchback] .fb-story-flight{animation-name:fb-story-dead}
+.football-kick-story.surface-retro-running .fb-story-zone{animation-name:fb-story-zone}
+@keyframes fb-story-kick{0%,15%{transform:rotate(14deg)}22%{transform:rotate(-26deg)}40%,100%{transform:none}}
+@keyframes fb-story-await{0%,60%{opacity:1}61%,100%{opacity:0}}
+@keyframes fb-story-hold{0%,60%{opacity:0}61%,100%{opacity:1}}
+@keyframes fb-story-return{0%,60%{opacity:0;transform:none}61%{opacity:1;transform:none}75%{transform:translate(-13px,-3px)}86%,100%{opacity:1;transform:translate(-24px,4px)}}
+@keyframes fb-story-flight{0%,20%{opacity:0;transform:none}21%{opacity:1;transform:none}38%{opacity:1;transform:translate(65px,-62px) rotate(45deg)}60%{opacity:1;transform:translate(122px,-16px) rotate(120deg)}61%,100%{opacity:0;transform:translate(122px,-16px)}}
+@keyframes fb-story-punt{0%,20%{opacity:0;transform:none}21%{opacity:1;transform:none}42%{opacity:1;transform:translate(56px,-76px) rotate(60deg)}60%{opacity:1;transform:translate(122px,-16px) rotate(135deg)}61%,100%{opacity:0;transform:translate(122px,-16px)}}
+@keyframes fb-story-dead{0%,20%{opacity:0;transform:none}21%{opacity:1;transform:none}43%{opacity:1;transform:translate(77px,-62px) rotate(45deg)}68%{opacity:1;transform:translate(144px,16px) rotate(170deg)}79%{opacity:.8;transform:translate(152px,12px) rotate(195deg)}90%,100%{opacity:0;transform:translate(157px,16px)}}
+@keyframes fb-story-zone{0%,64%{opacity:.65}75%{opacity:1}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .football-kick-story,.football-kick-story *{animation:none!important;transition:none!important}
+}
+
+/* Score lead-ins are mounted only as part of a verified live cue. */
+.football-score-beat :is(.fb-score-ball,.fb-score-receiver-await){opacity:0}
+.football-score-beat[data-football-score-outcome=good] .fb-score-runner{transform:translateX(35px)}
+.football-score-beat[data-football-score-outcome=failed][data-football-score-method=rush] .fb-score-runner{transform:translateX(13px)}
+.football-score-beat.is-playing :is(.fb-score-runner,.fb-score-ball,.fb-score-glow,.fb-score-receiver-await,.fb-score-receiver-hold){
+ animation-duration:var(--fb-score-ms);animation-timing-function:steps(6,end);animation-fill-mode:both;animation-delay:var(--fb-score-elapsed,0ms)
+}
+.football-score-beat.is-playing[data-football-score-outcome=good] .fb-score-runner{animation-name:fb-score-cross}
+.football-score-beat.is-playing[data-football-score-outcome=good][data-football-score-method=pass] .fb-score-runner{animation-name:fb-score-catch-cross}
+.football-score-beat.is-playing[data-football-score-outcome=failed][data-football-score-method=rush] .fb-score-runner{animation-name:fb-score-stop}
+.football-score-beat.is-playing .fb-score-ball{animation-name:fb-score-pass}
+.football-score-beat.is-playing[data-football-score-outcome=failed] .fb-score-ball{animation-name:fb-score-incomplete}
+.football-score-beat.is-playing .fb-score-glow{animation-name:fb-score-glow}
+.football-score-beat.is-playing .fb-score-receiver-await{animation-name:fb-score-wait;animation-timing-function:step-end}
+.football-score-beat.is-playing .fb-score-receiver-hold{animation-name:fb-score-hold;animation-timing-function:step-end}
+@keyframes fb-score-wait{0%{opacity:1}49%,100%{opacity:0}}
+@keyframes fb-score-hold{0%{opacity:0}49%,100%{opacity:1}}
+@keyframes fb-score-cross{0%{transform:translate(-17px,0)}28%{transform:translate(3px,-2px)}67%,100%{transform:translateX(35px)}}
+@keyframes fb-score-catch-cross{0%,48%{transform:none}63%{transform:translate(16px,-2px)}84%,100%{transform:translateX(35px)}}
+@keyframes fb-score-stop{0%{transform:translate(-18px,0)}49%,100%{transform:translateX(13px)}}
+@keyframes fb-score-pass{
+ 0%,8%{opacity:0;transform:none}10%{opacity:1}20%{opacity:1;transform:translate(22px,-17px)}
+ 45%{opacity:1;transform:translate(65px,-10px)}
+ 48%{opacity:1;transform:translate(77px,-4px)}49%,100%{opacity:0;transform:translate(77px,-4px)}
+}
+@keyframes fb-score-incomplete{
+ 0%,8%{opacity:0;transform:none}10%{opacity:1}25%{opacity:1;transform:translate(25px,-17px)}
+ 56%{opacity:1;transform:translate(57px,36px) rotate(90deg)}72%{opacity:1;transform:translate(74px,24px) rotate(170deg)}
+ 92%,100%{opacity:0;transform:translate(87px,36px) rotate(240deg)}
+}
+@keyframes fb-score-glow{0%,47%{opacity:0}69%{opacity:1}86%,100%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.football-score-beat *{animation:none!important}.football-score-beat .fb-score-ball{opacity:0!important}}
+
+/* Football timeout: an illustrative sideline entrance and real crossed-hands
+   signal. Official timeouts finish with the cap tap, no team attribution. */
+.football-timeout-scene:not(.surface-retro-running):not(.surface-retro-holding){display:none}
+.football-timeout-scene :is(.football-timeout-cross,.football-timeout-tap,.football-timeout-badge){opacity:0}
+.football-timeout-scene.surface-retro-running :is(.football-timeout-ref,.football-timeout-rest,.football-timeout-cross,.football-timeout-tap,.football-timeout-badge){
+ animation-duration:2100ms;animation-fill-mode:both;animation-delay:var(--surface-retro-elapsed,0ms)
+}
+.football-timeout-scene.surface-retro-running .football-timeout-ref{animation-name:football-timeout-arrival;animation-timing-function:steps(6,end)}
+.football-timeout-scene.surface-retro-running .football-timeout-rest{animation-name:football-timeout-arms-down;animation-timing-function:step-end}
+.football-timeout-scene.surface-retro-running .football-timeout-cross{animation-name:football-timeout-arms-up;animation-timing-function:step-end}
+.football-timeout-scene[data-timeout-kind=official].surface-retro-running .football-timeout-cross{animation-name:football-timeout-official-cross}
+.football-timeout-scene.surface-retro-running .football-timeout-tap{animation-name:football-timeout-cap;animation-timing-function:step-end}
+.football-timeout-scene.surface-retro-running .football-timeout-badge{animation-name:football-timeout-caller}
+@keyframes football-timeout-arrival{0%{opacity:.75;transform:translateY(79px)}22%{opacity:1;transform:translateY(31px)}35%,100%{opacity:1;transform:none}}
+@keyframes football-timeout-arms-down{0%{opacity:1}32%,100%{opacity:0}}
+@keyframes football-timeout-arms-up{0%{opacity:0}32%,100%{opacity:1}}
+@keyframes football-timeout-official-cross{0%{opacity:0}32%{opacity:1}63%,100%{opacity:0}}
+@keyframes football-timeout-cap{0%{opacity:0}63%,100%{opacity:1}}
+@keyframes football-timeout-caller{0%,31%{opacity:0}43%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.football-timeout-scene{display:none!important}}
+
+/* Preserve the readable end pose without replaying the motion or the ball.
+   Only the latest verified football play may enter this between-play hold. */
+.football-outcome-scene.surface-retro-holding[data-football-location=schematic] .fb-receiver-tuck{opacity:1}
+.football-timeout-scene.surface-retro-holding .football-timeout-rest{opacity:0}
+.football-timeout-scene.surface-retro-holding .football-timeout-badge,
+.football-timeout-scene.surface-retro-holding:not([data-timeout-kind=official]) .football-timeout-cross,
+.football-timeout-scene.surface-retro-holding[data-timeout-kind=official] .football-timeout-tap{opacity:1}
+.surface-retro-holding .retro-football-player,
+.football-timeout-scene.surface-retro-holding .football-timeout-ref,
+.surface-retro-kick.football-kick-holding{
+ animation:football-field-settle 2200ms steps(1,end) infinite;
+}
+@keyframes football-field-settle{
+ 0%,49%,73%,100%{transform:translateY(0)}
+ 50%,72%{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .surface-retro-holding .retro-football-player,
+ .football-timeout-scene.surface-retro-holding .football-timeout-ref,
+ .surface-retro-kick.football-kick-holding{animation:none!important}
+}
+
+.fb-td-party{opacity:0;pointer-events:none}
+.football-score-beat.is-playing[data-football-score-kind=touchdown] .fb-score-runner{animation-name:fb-td-rush;animation-timing-function:linear}
+.football-score-beat.is-playing[data-football-score-kind=touchdown][data-football-score-method=pass] .fb-score-runner{animation-name:fb-td-catch-run}
+.football-score-beat.is-playing[data-football-score-kind=touchdown] .fb-score-ball{animation-name:fb-td-pass}
+.football-score-beat.is-playing[data-football-score-kind=touchdown] .fb-score-receiver-await{animation-name:fb-td-await}
+.football-score-beat.is-playing[data-football-score-kind=touchdown] .fb-score-receiver-hold{animation-name:fb-td-tuck}
+.football-score-beat.is-playing .fb-td-party,
+.football-score-beat.is-playing .fb-td-cheer .retro-action-arm,
+.football-score-beat.is-playing .fb-td-sparks{
+ animation-duration:var(--fb-score-ms);animation-delay:var(--fb-score-elapsed,0ms);animation-timing-function:step-end;animation-fill-mode:both;
+}
+.football-score-beat.is-playing .fb-td-party{animation-name:fb-td-party}
+.football-score-beat.is-playing .fb-td-cheer .retro-action-arm{animation-name:fb-td-pump}
+.football-score-beat.is-playing .fb-td-sparks{animation-name:fb-td-spark}
+@keyframes fb-td-rush{0%{opacity:1;transform:translateX(-17px)}46%{opacity:1;transform:translateX(61px)}48%,100%{opacity:0;transform:translateX(61px)}}
+@keyframes fb-td-catch-run{0%,27%{opacity:1;transform:none}46%{opacity:1;transform:translateX(54px)}48%,100%{opacity:0;transform:translateX(54px)}}
+@keyframes fb-td-pass{0%,5%{opacity:0;transform:none}6%{opacity:1;transform:none}16%{opacity:1;transform:translate(32px,-19px)}26%{opacity:1;transform:translate(80px,-1px)}27%,100%{opacity:0;transform:translate(80px,-1px)}}
+@keyframes fb-td-await{0%{opacity:1}27%,100%{opacity:0}}
+@keyframes fb-td-tuck{0%{opacity:0}27%,100%{opacity:1}}
+@keyframes fb-td-party{0%{opacity:0}48%,100%{opacity:1}}
+@keyframes fb-td-pump{0%,53%,72%,91%,100%{transform:none}63%,82%{transform:translateY(-5px)}}
+@keyframes fb-td-spark{0%,55%,73%,91%,100%{opacity:0}62%,81%{opacity:.9}}
+.football-score-beat.is-playing[data-football-score-kind=touchdown] .fb-score-passer{
+ animation:fb-td-passer var(--fb-score-ms) linear both;animation-delay:var(--fb-score-elapsed,0ms)
+}
+@keyframes fb-td-passer{0%,41%{opacity:1}48%,100%{opacity:0}}
+
+/* Football call vignettes use the existing one-shot play lifecycle. */
+.football-call-scene:not(.surface-retro-running):not(.surface-retro-holding){display:none}
+.football-call-scene.surface-retro-running :is(.fb-call-ref,.fb-call-flag,.fb-call-clock,.fb-call-screen,.fb-call-whistle,.fb-call-kicker,.fb-call-actor,.fb-call-other,.fb-call-ball,.fb-call-spark,.fb-call-tick){
+ animation-duration:1900ms;animation-delay:var(--surface-retro-elapsed,0ms);animation-timing-function:steps(6,end);animation-fill-mode:both
+}
+.football-call-scene.surface-retro-running .fb-call-ref{animation-name:fb-call-official-in}
+.football-call-scene.surface-retro-running .fb-call-flag{animation-name:fb-call-flag}
+.football-call-scene.surface-retro-running .fb-call-flag.second{animation-name:fb-call-flag-second}
+.football-call-scene.surface-retro-running :is(.fb-call-clock,.fb-call-screen,.fb-call-tick){animation-name:fb-call-prop}
+.football-call-scene.surface-retro-running :is(.fb-call-whistle,.fb-call-spark){animation-name:fb-call-burst}
+.football-call-scene.surface-retro-running .fb-call-kicker{animation-name:fb-call-kicker}
+.football-call-scene.surface-retro-running .fb-call-ball{animation-name:fb-call-kick}
+.football-call-scene.surface-retro-running[data-football-call^=blocked] .fb-call-ball{animation-name:fb-call-blocked}
+.football-call-scene.surface-retro-running[data-football-call=onside] .fb-call-ball{animation-name:fb-call-onside}
+.football-call-scene.surface-retro-running[data-football-call=touchback] .fb-call-ball{animation-name:fb-call-touchback}
+.football-call-scene.surface-retro-running[data-football-call=out-of-bounds] .fb-call-ball{animation-name:fb-call-out}
+.football-call-scene.surface-retro-running[data-football-call=muff] .fb-call-ball{animation-name:fb-call-muff}
+.football-call-scene.surface-retro-running[data-football-call=downed] .fb-call-ball{animation-name:fb-call-downed}
+.football-call-scene.surface-retro-running[data-football-call=spike] .fb-call-ball{animation-name:fb-call-spike}
+.football-call-scene.surface-retro-running[data-football-call=fumble] .fb-call-ball{animation-name:fb-call-fumble}
+.football-call-scene.surface-retro-running[data-football-call=interception] .fb-call-ball{animation-name:fb-call-pick}
+.football-call-scene.surface-retro-running[data-football-call=interception] .fb-call-other{animation-name:fb-call-secure}
+.football-call-scene.surface-retro-running[data-football-call=try-run] .fb-call-actor{animation-name:fb-call-try-run}
+.football-call-scene.surface-retro-running[data-football-call=try-pass] .fb-call-ball{animation-name:fb-call-try-pass}
+.football-call-scene.surface-retro-running[data-football-call=return] .fb-call-other{animation-name:fb-call-return}
+.football-call-scene.surface-retro-holding :is(.fb-call-ball,.fb-call-spark,.fb-call-whistle){opacity:0}
+.football-call-scene.surface-retro-holding .retro-action-arm{animation:football-idle-shift 2800ms step-end infinite}
+@keyframes fb-call-official-in{from{opacity:0;transform:translateY(35px)}27%,100%{opacity:1;transform:none}}
+@keyframes fb-call-flag{0%,17%{opacity:0;transform:translate(-8px,10px)}20%{opacity:1}36%{transform:translate(15px,-22px)}62%,100%{opacity:1;transform:translate(45px,49px)}}
+@keyframes fb-call-flag-second{0%,22%{opacity:0;transform:translateX(12px)}23%{opacity:1}40%{transform:translate(-20px,-24px)}64%,100%{opacity:1;transform:translate(-44px,48px)}}
+@keyframes fb-call-prop{0%,17%{opacity:0}28%{opacity:1}38%{opacity:.4}52%,100%{opacity:1}}
+@keyframes fb-call-burst{0%,24%,52%,100%{opacity:0}31%,46%{opacity:1}}
+@keyframes fb-call-kicker{0%{transform:translateX(-10px)}21%{transform:translateX(8px)}43%,100%{transform:none}}
+@keyframes fb-call-kick{0%,17%{transform:none;opacity:1}38%{transform:translate(77px,-43px) rotate(23deg)}61%{transform:translate(160px,0) rotate(65deg);opacity:1}64%,100%{transform:translate(160px,0) rotate(65deg);opacity:0}}
+@keyframes fb-call-blocked{0%,16%{transform:none;opacity:1}29%{transform:translate(34px,-19px)}47%{transform:translate(17px,-7px) rotate(-70deg)}66%,100%{transform:translate(-11px,17px) rotate(-125deg);opacity:1}}
+@keyframes fb-call-onside{0%,17%{transform:none}25%{transform:translate(30px,13px) rotate(70deg)}39%{transform:translate(56px,0) rotate(125deg)}52%{transform:translate(82px,18px) rotate(190deg)}65%,100%{transform:translate(98px,10px) rotate(210deg)}}
+@keyframes fb-call-touchback{0%,17%{transform:none;opacity:1}38%{transform:translate(88px,-48px)}65%{transform:translate(175px,-7px);opacity:1}74%,100%{transform:translate(191px,9px);opacity:0}}
+@keyframes fb-call-out{0%,17%{transform:none;opacity:1}36%{transform:translate(77px,-39px)}59%{transform:translate(158px,92px);opacity:1}73%,100%{transform:translate(185px,123px);opacity:0}}
+@keyframes fb-call-muff{0%,17%{transform:none}37%{transform:translate(64px,-44px)}57%{transform:translate(136px,-9px)}69%{transform:translate(147px,13px)}78%{transform:translate(158px,5px)}89%,100%{transform:translate(163px,17px)}}
+@keyframes fb-call-downed{0%,17%{transform:none}39%{transform:translate(82px,-45px)}63%{transform:translate(151px,19px)}73%{transform:translate(157px,8px)}81%,100%{transform:translate(163px,17px)}}
+@keyframes fb-call-spike{0%,17%{transform:translate(-4px,-9px)}32%{transform:translate(8px,32px) rotate(82deg)}48%{transform:translate(16px,14px) rotate(143deg)}65%,100%{transform:translate(24px,33px) rotate(228deg)}}
+@keyframes fb-call-fumble{0%,14%{transform:none;opacity:0}15%{opacity:1}36%{transform:translate(16px,30px) rotate(72deg)}50%{transform:translate(26px,18px) rotate(146deg)}68%,100%{transform:translate(42px,29px) rotate(220deg);opacity:1}}
+@keyframes fb-call-pick{0%,16%{transform:none;opacity:1}39%{transform:translate(56px,-26px)}62%{transform:translate(103px,0);opacity:1}63%,100%{transform:translate(103px,0);opacity:0}}
+@keyframes fb-call-secure{0%,57%{transform:none}67%,100%{transform:translateX(13px)}}
+@keyframes fb-call-try-run{0%{transform:translateX(-26px)}74%,100%{transform:translateX(48px)}}
+@keyframes fb-call-try-pass{0%,15%{transform:none}49%{transform:translate(40px,-23px)}70%,100%{transform:translate(58px,11px)}}
+@keyframes fb-call-return{0%,61%{transform:none}84%,100%{transform:translateX(28px)}}
+@media(prefers-reduced-motion:reduce){.football-call-scene *{animation:none!important}}
+.football-call-scene.surface-retro-holding .fb-call-flag{transform:translate(45px,49px)}
+.football-call-scene.surface-retro-holding .fb-call-flag.second{transform:translate(-44px,48px)}
+.fb-return-run{opacity:0}
+.football-score-beat.is-playing[data-football-score-kind=touchdown][data-football-score-method=return] .fb-score-runner{animation-name:fb-td-return}
+.football-score-beat.is-playing :is(.fb-return-gather,.fb-return-run){
+ animation-duration:var(--fb-score-ms);animation-timing-function:step-end;animation-fill-mode:both;animation-delay:var(--fb-score-elapsed,0ms)
+}
+.football-score-beat.is-playing .fb-return-gather{animation-name:fb-return-gather}
+.football-score-beat.is-playing .fb-return-run{animation-name:fb-return-run}
+@keyframes fb-td-return{0%,19%{opacity:1;transform:none}46%{opacity:1;transform:translateX(64px)}48%,100%{opacity:0;transform:translateX(64px)}}
+@keyframes fb-return-gather{0%{opacity:1}20%,100%{opacity:0}}
+@keyframes fb-return-run{0%{opacity:0}20%,100%{opacity:1}}
+.football-extra-beat.is-playing .fb-pat-ball{
+ animation:fb-pat-good var(--fb-score-ms) steps(8,end) both;animation-delay:var(--fb-score-elapsed,0ms)
+}
+.football-extra-beat.is-playing[data-football-score-outcome=failed] .fb-pat-ball{animation-name:fb-pat-miss}
+.football-extra-beat.is-playing[data-football-score-outcome=blocked] .fb-pat-ball{animation-name:fb-pat-block}
+@keyframes fb-pat-good{0%,14%{transform:none;opacity:1}44%{transform:translate(52px,-46px)}78%{transform:translate(103px,-31px);opacity:1}88%,100%{transform:translate(118px,-23px);opacity:0}}
+@keyframes fb-pat-miss{0%,14%{transform:none;opacity:1}43%{transform:translate(54px,-34px)}78%{transform:translate(126px,8px);opacity:1}87%,100%{transform:translate(136px,14px);opacity:0}}
+@keyframes fb-pat-block{0%,14%{transform:none;opacity:1}36%{transform:translate(33px,-13px)}48%{transform:translate(25px,-6px)}76%,100%{transform:translate(14px,21px) rotate(110deg)}}
+
+/* A planted standing silhouette gives way to a separate kneeling pose. */
+.fb-call-kneel-ready{opacity:0}
+.football-call-scene.surface-retro-running :is(.fb-call-kneel-ready,.fb-call-kneel-down){
+ animation-duration:1900ms;animation-delay:var(--surface-retro-elapsed,0ms);animation-timing-function:step-end;animation-fill-mode:both
+}
+.football-call-scene.surface-retro-running .fb-call-kneel-ready{animation-name:fb-call-kneel-ready}
+.football-call-scene.surface-retro-running .fb-call-kneel-down{animation-name:fb-call-kneel-down}
+@keyframes fb-call-kneel-ready{0%{opacity:1}28%,100%{opacity:0}}
+@keyframes fb-call-kneel-down{0%{opacity:0}28%,100%{opacity:1}}
+.football-score-beat.is-playing[data-football-score-method=finish] .fb-td-party{animation-name:fb-td-finish-party}
+@keyframes fb-td-finish-party{0%{opacity:0}14%,100%{opacity:1}}
+
+/* After the takeover, loop only the planted scorer, never the scoring play. */
+.football-td-hold.is-playing .fb-td-party{opacity:1;animation:none}
+.football-td-hold.is-playing .fb-td-cheer .retro-action-arm{animation:fb-td-hold-pump 1800ms step-end infinite}
+.football-td-hold.is-playing .fb-td-sparks{animation:fb-td-hold-spark 1800ms step-end infinite}
+@keyframes fb-td-hold-pump{0%,31%,60%,100%{transform:none}19%,47%{transform:translateY(-5px)}}
+@keyframes fb-td-hold-spark{0%,32%,61%,100%{opacity:0}19%,47%{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.football-td-hold{display:none}}
+
+/* Illustrative between-play action. The source play and clock never change. */
+.hockey-goal-cheering .hockey-rink-plane :is(.surface-retro-layer,.reported-hockey-event){visibility:hidden}
+.hockey-goal-cheer{pointer-events:none}
+.hockey-cheer-up,.hockey-cheer-reset{animation:goal-cheer-up 1460ms steps(1,end) infinite}
+.hockey-cheer-reset{animation-name:goal-cheer-reset}
+.hockey-goal-cheer>g+g :is(.hockey-cheer-up,.hockey-cheer-reset){animation-delay:-240ms}
+@keyframes goal-cheer-up{0%,76%,100%{opacity:1}62%{opacity:0}}
+@keyframes goal-cheer-reset{0%,76%,100%{opacity:0}62%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .hockey-cheer-up,.hockey-cheer-reset{animation:none}
+  .hockey-cheer-reset{opacity:0}
+}
+
+/* Keep the rink clear until a fresh play animation is running. */
+.hockey-play-ready:not(.surface-sketch-blocked):not(.hockey-goal-cheering) .hockey-rink-plane .surface-retro-layer:not(.surface-retro-running){visibility:hidden}
+.surface-retro-running .retro-shot-skate-in{animation:hockey-skate-in 320ms cubic-bezier(.2,.8,.35,1) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+@keyframes hockey-skate-in{from{transform:translate(var(--skate-x),var(--skate-y))}to{transform:none}}
+.surface-retro-running .retro-faceoff-collect{animation:hockey-faceoff-collect 1450ms linear both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running .retro-faceoff-turn{animation:hockey-faceoff-turn 1450ms steps(1,end) both;animation-delay:var(--surface-retro-elapsed,0ms)}
+.surface-retro-running [data-faceoff-finish]{animation-name:hockey-faceoff-puck;animation-duration:1450ms}
+@keyframes hockey-faceoff-collect{0%,47%{transform:none}60%{transform:translate(-8px,2px)}100%{transform:translate(-27px,9px)}}
+@keyframes hockey-faceoff-turn{0%{transform:scaleX(1)}54%,100%{transform:scaleX(-1)}}
+@keyframes hockey-faceoff-puck{0%,7%{transform:translateY(-19px);opacity:0}8%{transform:translateY(-19px);opacity:1}25%,32%{transform:none;opacity:1}47%{transform:translate(calc(var(--faceoff-x)*.28),2px)}62%{transform:translate(calc(var(--faceoff-x)*.64),5px)}100%{transform:translate(var(--faceoff-x),7px)}}
+@media(prefers-reduced-motion:reduce){
+ .surface-retro-running .retro-shot-skate-in,.surface-retro-running .retro-faceoff-collect,.surface-retro-running .retro-faceoff-turn,.surface-retro-running [data-faceoff-finish]{animation:none!important}
+}
+
+/* On a confirmed puck freeze, the puck slides just under the closing pads. */
+.goalie-cover-puck{opacity:0}
+.surface-retro-running.retro-goalie-cover .goalie-cover-puck{animation:goalie-cover-puck 720ms linear both;animation-delay:var(--surface-retro-elapsed,0ms)}
+@keyframes goalie-cover-puck{0%,32%{opacity:1;transform:none}90%{opacity:1;transform:translateX(-19px)}100%{opacity:0;transform:translateX(-19px)}}
+@media(prefers-reduced-motion:reduce){.surface-retro-running.retro-goalie-cover .goalie-cover-puck{animation:none!important;opacity:0}}
+
+/* Keep the newest player replay in charge of the field. Score beats still own the foreground. */
+.football-play-ready .football-field-plane .surface-retro-layer:not(.surface-retro-running):not(.surface-retro-holding){visibility:hidden}
+.football-field-plane:has(.football-score-beat.is-playing)>.surface-retro-layer{visibility:hidden}
+[data-field-kick-kind].surface-retro-running :is(.kick-banner-kicker,.retro-cleat,.kick-banner-ball){animation-duration:1600ms;animation-delay:var(--surface-retro-elapsed,0ms);animation-fill-mode:both}
+[data-field-kick-kind].surface-retro-running .kick-banner-kicker{animation-name:kick-banner-step;animation-timing-function:steps(3,end)}
+[data-field-kick-kind].surface-retro-running .retro-cleat{animation-name:kick-banner-leg;animation-timing-function:steps(3,end)}
+[data-field-kick-kind].surface-retro-running .kick-banner-ball{animation-name:kick-banner-flight;animation-timing-function:steps(4,end)}
+[data-field-kick-kind=punt].surface-retro-running .kick-banner-ball{animation-name:kick-banner-drop}

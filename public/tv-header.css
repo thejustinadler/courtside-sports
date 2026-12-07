@@ -1,0 +1,147 @@
+/* TV profile is opt-in via /display?layout=tv. Default broadcast rules stay intact. */
+body.tv-profile .dashboard-wall>.featured{height:360px;min-height:360px;flex:0 0 360px;position:relative;display:flex;flex-direction:column;padding:0}
+body.tv-profile .dashboard-wall .featured .feature-top{height:28px;min-height:28px;flex:0 0 28px;padding:3px 18px 0}
+body.tv-profile .dashboard-wall .featured .feature-top .league-mark{transform:none;height:28px}
+body.tv-profile .dashboard-wall .featured .feature-top .league-logo-image{max-height:28px}
+body.tv-profile .dashboard-wall .featured .matchup{display:grid;grid-template-columns:192px minmax(0,1fr) 130px minmax(0,1fr) 192px;grid-template-rows:192px 44px;gap:0 10px;align-items:start;padding:0 18px;flex:0 0 236px}
+body.tv-profile .dashboard-wall .featured .matchup>.team,
+body.tv-profile .dashboard-wall .featured .matchup .featured-team-identity,
+body.tv-profile .dashboard-wall .featured .matchup .featured-fighter-identity{display:contents}
+body.tv-profile .dashboard-wall .featured .matchup .team-mark-large,
+body.tv-profile .dashboard-wall .featured .matchup .fighter-mark{grid-column:1;grid-row:1;width:192px;height:192px;min-width:192px;align-self:start;justify-self:center;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+body.tv-profile .dashboard-wall .featured .matchup .team:last-child .team-mark-large,
+body.tv-profile .dashboard-wall .featured .matchup .team:last-child .fighter-mark{grid-column:5}
+body.tv-profile .dashboard-wall .featured .matchup .team-mark-large img,
+body.tv-profile .dashboard-wall .featured .matchup .fighter-mark img{width:100%;height:100%;object-fit:contain;object-position:center}
+body.tv-profile .dashboard-wall .featured .matchup .featured-team-standing,
+body.tv-profile .dashboard-wall .featured .matchup .featured-fighter-record{grid-column:1;grid-row:2;align-self:start;justify-self:center;max-width:192px;font-size:20px;line-height:23px;text-align:center;margin:0;white-space:normal}
+body.tv-profile .dashboard-wall .featured .matchup .team:last-child .featured-team-standing,
+body.tv-profile .dashboard-wall .featured .matchup .team:last-child .featured-fighter-record{grid-column:5}
+body.tv-profile .dashboard-wall .featured .matchup .featured-team-division{display:block;font-size:18px;line-height:20px;max-width:192px;margin:0;white-space:nowrap}
+body.tv-profile .dashboard-wall .featured .matchup .team-score-name{display:flex;flex-direction:column;grid-column:2;grid-row:1 / 3;align-self:start;min-width:0;padding-top:12px;gap:4px;text-align:left;align-items:flex-start}
+body.tv-profile .dashboard-wall .featured .matchup .team:last-child .team-score-name{grid-column:4;text-align:right;align-items:flex-end}
+body.tv-profile .dashboard-wall .featured .matchup .team h2{display:block;font-size:28px;line-height:30px;min-height:0;height:auto;max-height:90px;margin:0;align-self:stretch;overflow-wrap:anywhere}
+body.tv-profile .dashboard-wall .featured .matchup .team h2>span{display:block;max-height:none;overflow:visible;-webkit-line-clamp:unset}
+body.tv-profile .dashboard-wall .featured .matchup .big-score{font-size:92px;line-height:96px;padding:0;order:1;white-space:nowrap}
+body.tv-profile .dashboard-wall .featured .matchup .fighter-score{font-size:28px;line-height:32px;white-space:normal}
+body.tv-profile .dashboard-wall .featured .matchup .featured-moneyline{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-width:0;order:2}
+body.tv-profile .dashboard-wall .featured .matchup .team:last-child .featured-moneyline{align-items:flex-end}
+body.tv-profile .dashboard-wall .featured .matchup .moneyline-price{font-size:20px;line-height:22px;padding:2px 6px;align-self:auto}
+body.tv-profile .dashboard-wall .featured .matchup .analyst-pick-badges{display:flex;flex-wrap:wrap;gap:3px;max-height:none;overflow:visible;width:100%;flex:none}
+body.tv-profile .dashboard-wall .featured .matchup .analyst-pick-badge{font-size:14px;line-height:17px;padding:2px 4px;max-width:calc((100% - 3px)/2);min-width:0;flex:0 1 auto}
+body.tv-profile .dashboard-wall .featured .matchup>.game-clock{grid-column:3;grid-row:1 / 3;align-self:center;justify-self:stretch;display:flex;flex-direction:column;padding:0;gap:4px;min-width:0}
+body.tv-profile .dashboard-wall .featured .matchup>.game-clock>strong{font-size:20px;line-height:24px}
+body.tv-profile .dashboard-wall .featured .matchup>.game-clock>span{font-size:38px;line-height:42px;white-space:nowrap}
+body.tv-profile .dashboard-wall .featured .matchup>.game-clock>span.clock-long{font-size:28px}
+body.tv-profile .dashboard-wall .featured>.game-detail{position:absolute;top:auto;bottom:0;left:0;right:0;width:auto;height:94px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0 18px 4px;margin:0;font-size:20px;line-height:22px}
+body.tv-profile .dashboard-wall .featured .featured-detail-line{font-size:20px;line-height:22px}
+body.tv-profile .dashboard-wall .featured .featured-event-date{font-size:20px;line-height:22px;margin:0}
+body.tv-profile .dashboard-wall .featured .featured-venue{font-size:18px;line-height:20px;margin:0}
+body.tv-profile .dashboard-wall .featured .featured-broadcast{height:28px;min-height:28px;margin:0}
+body.tv-profile .dashboard-wall .featured .featured-broadcast .broadcast-badge{min-height:28px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast img{object-fit:contain;max-height:28px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast:has(img[src="/network-logos/prime-video.png"]){height:28px;min-height:28px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast img[src="/network-logos/prime-video.png"]{width:28px;height:28px;max-width:28px;max-height:28px}
+/* The center column carries league identity above the clock/VS, not a tiny masthead icon. */
+body.tv-profile .dashboard-wall .featured .feature-top .league-mark{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:120px;height:86px;max-width:120px;max-height:86px;display:flex;align-items:center;justify-content:center}
+body.tv-profile .dashboard-wall .featured .feature-top .league-logo-image{width:100%;height:86px;max-width:120px;max-height:86px;object-fit:contain}
+body.tv-profile .dashboard-wall .featured .matchup>.game-clock{transform:translateY(20px)}
+body.tv-profile .dashboard-wall .featured>.game-detail{height:96px;padding-bottom:0}
+body.tv-profile .dashboard-wall .featured .featured-broadcast{height:32px;min-height:32px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast .broadcast-badge{min-height:32px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast img{max-height:32px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast:has(img[src="/network-logos/prime-video.png"]){height:32px;min-height:32px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast img[src="/network-logos/prime-video.png"]{width:32px;height:32px;max-width:32px;max-height:32px}
+/* Keep center timing adjacent to the event details and retain legible network artwork. */
+body.tv-profile .dashboard-wall>.featured{height:368px;min-height:368px;flex-basis:368px}
+body.tv-profile .dashboard-wall .featured .matchup>.game-clock{align-self:end;transform:none;margin-bottom:20px}
+body.tv-profile .dashboard-wall .featured>.game-detail{height:108px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast{height:36px;min-height:36px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast .broadcast-badge{min-height:36px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast img{max-height:36px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast:has(img[src="/network-logos/prime-video.png"]){height:44px;min-height:44px}
+body.tv-profile .dashboard-wall .featured .featured-broadcast img[src="/network-logos/prime-video.png"]{width:44px;height:44px;max-width:44px;max-height:44px}
+/* Absolute league artwork must not let the remaining status auto-place centrally. */
+body.tv-profile .dashboard-wall .featured .feature-top .game-status{grid-column:3;justify-self:end}
+/* Final TV review: bring league identity closer to VS and inset network artwork. */
+body.tv-profile .dashboard-wall .featured .feature-top .league-mark{top:94px}
+body.tv-profile .dashboard-wall .featured>.game-detail{bottom:6px}
+/* Live team names share two natural lines; scores stay on one baseline.
+   The existing logo grid, scheduled previews and combat identity are untouched. */
+body.tv-profile .dashboard-wall .featured .matchup-live-header .team h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:60px;min-height:60px;max-height:60px;flex-shrink:0}
+
+body.tv-profile .dashboard-wall .featured .matchup-combat-live .featured-fighter-country{font-size:19px;line-height:23px;min-height:23px;max-height:46px}
+body.tv-profile .dashboard-wall .featured .matchup-combat-header .featured-fighter-picks{position:static;grid-column:1;grid-row:2;align-self:start;justify-self:center;width:192px;height:44px;margin-top:24px}
+body.tv-profile .dashboard-wall .featured .matchup-combat-header .team:last-child .featured-fighter-picks{grid-column:5}
+body.tv-profile .dashboard-wall .featured .matchup-combat-header .featured-fighter-picks .analyst-pick-badges{flex-wrap:wrap;justify-content:center;gap:2px 3px;max-height:44px;overflow:hidden}
+body.tv-profile .dashboard-wall .featured .matchup-combat-header .featured-fighter-picks .analyst-pick-badge{max-width:calc((100% - 3px)/2);min-width:0;font-size:14px;line-height:17px;padding:1px 3px;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+body.tv-profile .dashboard-wall .featured .matchup-combat-header .featured-fighter-picks .analyst-pick-badge:only-child{max-width:100%}
+
+body.tv-profile .dashboard-wall .featured .matchup-combat-live .featured-fighter-prefight{position:static;grid-column:1;grid-row:2;align-self:start;justify-self:center;width:192px;height:22px;margin-top:24px;font-size:19px;line-height:22px}
+body.tv-profile .dashboard-wall .featured .matchup-combat-live .team:last-child .featured-fighter-prefight{grid-column:5}
+body.tv-profile .dashboard-wall .featured .matchup-combat-live .featured-fighter-prefight small{font-size:13px}
+body.tv-profile .dashboard-wall .featured .matchup-combat-header .featured-fighter-picks{margin-top:46px}
+
+body.tv-profile .dashboard-wall .featured .matchup-live-header .team h2.two-line-team-name{display:block;overflow:visible}
+body.tv-profile .dashboard-wall .featured .matchup-live-header .two-line-team-name .header-name-line{display:flex;height:30px;line-height:30px;max-height:none}
+
+/* Match the UFC pregame rows without changing the existing team artwork grid. */
+body.tv-profile .dashboard-wall .featured .matchup-live-header .featured-team-pregame{position:static;grid-column:1;grid-row:2;align-self:start;justify-self:center;width:192px;height:66px;margin-top:24px}
+body.tv-profile .dashboard-wall .featured .matchup-live-header .team:last-child .featured-team-pregame{grid-column:5}
+body.tv-profile .dashboard-wall .featured .matchup-live-header:has(.featured-team-division) .featured-team-pregame{margin-top:44px}
+body.tv-profile .dashboard-wall .featured .matchup-live-header .featured-team-pregame-price{font-size:19px;line-height:22px}
+body.tv-profile .dashboard-wall .featured .matchup-live-header .featured-team-pregame-price small{font-size:13px}
+body.tv-profile .dashboard-wall .featured .matchup-live-header .featured-team-pregame .analyst-pick-badges{gap:2px 3px;max-height:44px;overflow:hidden;justify-content:center}
+body.tv-profile .dashboard-wall .featured .matchup-live-header .featured-team-pregame .analyst-pick-badge{font-size:14px;line-height:17px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Keep timeout marks below the record, ahead of the existing pregame context. */
+body.tv-profile .dashboard-wall .featured .matchup-live-header .football-timeouts{position:static;grid-column:1;grid-row:2;align-self:start;justify-self:center;width:192px;height:20px;margin-top:24px}
+body.tv-profile .dashboard-wall .featured .matchup-live-header .team:last-child .football-timeouts{grid-column:5}
+body.tv-profile .dashboard-wall .featured .matchup-live-header .featured-team-identity:has(.football-timeouts) .featured-team-pregame{margin-top:46px}
+
+/* Analyst choice: a compact amber broadcast stamp, separate from the lime odds. */
+body.tv-profile .dashboard-wall .featured .matchup a.analyst-pick-badge{
+  background:#362915;color:#ffe3a1;border-radius:3px;padding-inline:6px;
+  box-shadow:inset 0 0 0 1px #b8793b,inset 2px 0 #ffc473;
+  font-weight:800;letter-spacing:.22px;
+}
+body.tv-profile .dashboard-wall .featured .matchup a.analyst-pick-badge::before{
+  content:"";display:inline-block;width:8px;height:8px;margin-inline:1px 5px;
+  vertical-align:0;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;
+  background:radial-gradient(circle,currentColor 0 1.15px,transparent 1.45px);
+}
+body.tv-profile .dashboard-wall .featured .matchup a.analyst-pick-badge:focus-visible{
+  outline:2px solid #ffedb8;outline-offset:-2px;
+}
+@media(prefers-reduced-motion:no-preference){
+  body.tv-profile .dashboard-wall .featured .matchup a.analyst-pick-badge[data-analyst-entrance="once"]{
+    animation:analyst-stamp-in 360ms cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes analyst-stamp-in{
+    from{opacity:.25;transform:translateY(4px) scale(.96)}
+    to{opacity:1;transform:none}
+  }
+}
+/* Let one or two long analyst names use the next line instead of cutting them off. */
+body.tv-profile .dashboard-wall .featured .matchup .analyst-pick-badges:not(:has(.analyst-pick-badge:nth-child(3))) a.analyst-pick-badge{
+  max-width:100%;flex-shrink:0;
+}
+body.tv-profile .dashboard-wall .featured .matchup .analyst-pick-badges:has(.analyst-pick-badge:nth-child(3)) a.analyst-pick-badge{
+  font-size:12px;padding-inline:4px;
+}
+
+/* A single market quote needs its brand at intrinsic width, not the
+   analyst badge ellipsis treatment. Let it grow inward into the VS gutter. */
+body.tv-profile .dashboard-wall .featured :is(.matchup-preview-header,.matchup-combat-preview) .analyst-pick-badges:has(>.market-favorite-badge){
+  overflow:visible;
+}
+body.tv-profile .dashboard-wall .featured :is(.matchup-preview-header,.matchup-combat-preview) .analyst-pick-badges>.analyst-pick-badge.market-favorite-badge:only-child{
+  width:max-content;
+  max-width:none;
+  flex:none;
+  overflow:visible;
+  text-overflow:clip;
+}
+body.tv-profile .dashboard-wall .featured :is(.matchup-preview-header,.matchup-combat-preview) .market-favorite-badge>.market-favorite-source{
+  flex:none;
+}

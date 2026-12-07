@@ -1,0 +1,187 @@
+/* Standby stays in its normal two dashboard slots; the rails keep their height. */
+.dashboard-wall .standby-header{height:100%;min-height:0;display:grid;grid-template-rows:44px minmax(0,1fr) auto;gap:10px;
+  padding:18px 36px 20px;box-sizing:border-box;color:#edf6ee;background:radial-gradient(ellipse at 50% 110%,#3b58524a,transparent 76%)}
+.standby-header-rail,.standby-meta,.standby-arena-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.standby-header-rail{border-bottom:1px solid #90aa982e;padding-bottom:7px}
+.standby-eyebrow,.standby-arena-foot{display:flex;align-items:center;gap:10px;color:#bbd1c0;font:750 13px/1.2 ui-monospace,monospace;letter-spacing:.13em}
+.standby-eyebrow>span:not(.league-mark){color:#bce77a}
+.dashboard-wall .standby-header-rail .league-mark{width:46px;height:32px}
+.dashboard-wall .standby-header-rail .league-mark-fallback{font-size:12px}
+.standby-tag{white-space:nowrap;margin-left:auto}
+.standby-position{white-space:nowrap;min-inline-size:3.5em;text-align:right;color:#bbd1c0;font:750 13px/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.standby-matchup{display:grid;grid-template-columns:minmax(0,1fr) 55px minmax(0,1fr);gap:18px;align-items:center;min-height:0;text-align:center}
+.standby-team{display:grid;justify-items:center;gap:9px;min-width:0}
+.dashboard-wall .standby-team .team-mark{width:108px;height:108px;min-width:0}
+.dashboard-wall .standby-team .fighter-mark{width:94px;height:103px}
+.dashboard-wall .standby-team .mark-fallback{font-size:26px;color:#dce9df}
+.dashboard-wall .standby-team h2{margin:0;font-size:31px;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere;font-weight:850;color:#f5f9f6}
+.standby-versus{width:40px;height:40px;border:1px solid #95ad9d53;border-radius:50%;display:grid;place-items:center;justify-self:center;
+  color:#c6d7cb;font:750 13px/1 ui-monospace,monospace;letter-spacing:.10em}
+.standby-meta{color:#bdcec1;font-size:17px;line-height:1.15;white-space:normal}
+.standby-remote{font-size:14px;text-align:right;color:#a6b9ab}
+.standby-meta .broadcasts{min-width:0;gap:6px}
+.dashboard-wall .standby-header--empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.dashboard-wall .standby-header--empty h1{margin:0;font-size:48px;line-height:1.08;letter-spacing:-.04em}
+.standby-header--empty p{margin:0;color:#b6c9bc;font-size:19px}
+.dashboard-wall .standby-arena{height:100%;min-block-size:0;min-inline-size:0;width:100%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  padding:clamp(17px,3vh,35px) 35px 22px;box-sizing:border-box;gap:13px;
+  background:radial-gradient(ellipse at 50% 79%,#214238 0%,#15241f 62%,#15211c 100%);color:#eef8ee}
+.dashboard-wall .standby-arena--ice{background:radial-gradient(ellipse at 50% 83%,#274850 0%,#172b31 60%,#151f20 100%)}
+.dashboard-wall .standby-arena--octagon{background:radial-gradient(ellipse at 50% 79%,#354b47 0%,#192b29 62%,#151f1e 100%)}
+.standby-arena-copy{flex:none}
+.dashboard-wall .standby-arena h2{font-size:46px;line-height:1.04;letter-spacing:-.042em;margin:10px 0 0;color:#f1f9f2}
+.standby-arena-art{position:relative;min-height:0;flex:1 1 0;overflow:hidden}
+.standby-octagon-scene{height:100%;display:flex;align-items:center;justify-content:center;perspective:650px}
+.standby-octagon-plane{display:block;width:100%;height:100%;max-height:610px;transform:rotateX(24deg) scale(.96,1.02)}
+/* Each step keeps the support foot fixed on the mat in world coordinates. */
+.standby-fighter{--warmup-phase:0s;--warmup-cycle:15s}
+.standby-fighter.blue-corner{--warmup-phase:-5.6s;--warmup-cycle:17s}
+.standby-fighter{animation:standby-corner-pace var(--warmup-cycle) linear var(--warmup-phase) infinite}
+.standby-fighter-leg{animation:standby-corner-stride var(--warmup-cycle) linear var(--warmup-phase) infinite}
+.standby-fighter-leg-back{animation-name:standby-corner-stride-back}
+.standby-fighter-pose{animation:standby-corner-drill var(--warmup-cycle) ease-in-out var(--warmup-phase) infinite;transform-origin:0 -13px}
+.standby-fighter-arms{visibility:hidden}
+.standby-fighter-rest{visibility:visible;animation:standby-corner-rest var(--warmup-cycle) step-end var(--warmup-phase) infinite}
+.standby-fighter-overhead{animation:standby-corner-overhead var(--warmup-cycle) step-end var(--warmup-phase) infinite}
+.standby-fighter-hips{animation:standby-corner-hips var(--warmup-cycle) step-end var(--warmup-phase) infinite}
+@keyframes standby-corner-rest{0%,43%,71%{visibility:visible}9%,49%{visibility:hidden}}
+@keyframes standby-corner-overhead{0%,43%{visibility:hidden}9%{visibility:visible}}
+@keyframes standby-corner-hips{0%,71%{visibility:hidden}49%{visibility:visible}}
+@keyframes standby-corner-pace{
+ 0%{transform:translate(0px,0px)}
+ 69%{transform:translate(0px,0px)}
+ 72.65%{transform:translate(5px,-4px)}
+ 76.3%{transform:translate(11px,-9px)}
+ 79.95%{transform:translate(17px,-14px)}
+ 83.6%{transform:translate(22px,-18px)}
+ 87.25%{transform:translate(16px,-13px)}
+ 90.9%{transform:translate(10px,-8px)}
+ 94.55%{transform:translate(5px,-4px)}
+ 98.2%{transform:translate(0px,0px)}
+ 100%{transform:translate(0px,0px)}
+}
+@keyframes standby-corner-stride{
+ 0%{transform:translate(0px,0px)}
+ 69%{transform:translate(0px,0px)}
+ 69.803%{transform:translate(-1.1px,0.88px)}
+ 70.825%{transform:translate(0.1026px,-3.0821px)}
+ 71.847%{transform:translate(1.3051px,-3.0441px)}
+ 72.65%{transform:translate(2.25px,-1.8px)}
+ 73.453%{transform:translate(0.93px,-0.7px)}
+ 74.475%{transform:translate(-0.75px,0.7px)}
+ 75.497%{transform:translate(-2.43px,2.1px)}
+ 76.3%{transform:translate(-3.75px,3.2px)}
+ 77.103%{transform:translate(-5.07px,4.3px)}
+ 78.125%{transform:translate(-2.2808px,-1.0513px)}
+ 79.147%{transform:translate(0.5085px,-2.4026px)}
+ 79.95%{transform:translate(2.7px,-2.25px)}
+ 80.753%{transform:translate(1.6px,-1.37px)}
+ 81.775%{transform:translate(0.2px,-0.25px)}
+ 82.797%{transform:translate(-1.2px,0.87px)}
+ 83.6%{transform:translate(-2.3px,1.75px)}
+ 84.403%{transform:translate(-0.98px,0.65px)}
+ 85.425%{transform:translate(-1.5974px,-1.7756px)}
+ 86.447%{transform:translate(-2.2149px,-0.2013px)}
+ 87.25%{transform:translate(-2.7px,2.25px)}
+ 88.053%{transform:translate(-1.38px,1.15px)}
+ 89.075%{transform:translate(0.3px,-0.25px)}
+ 90.097%{transform:translate(1.98px,-1.65px)}
+ 90.9%{transform:translate(3.3px,-2.75px)}
+ 91.703%{transform:translate(4.4px,-3.63px)}
+ 92.725%{transform:translate(1.0256px,-3.891px)}
+ 93.747%{transform:translate(-2.3487px,-0.1521px)}
+ 94.55%{transform:translate(-5px,4px)}
+ 95.353%{transform:translate(-3.9px,3.12px)}
+ 96.375%{transform:translate(-2.5px,2px)}
+ 97.397%{transform:translate(-1.1px,0.88px)}
+ 98.2%{transform:translate(0px,0px)}
+ 100%{transform:translate(0px,0px)}
+}
+@keyframes standby-corner-stride-back{
+ 0%{transform:translate(0px,0px)}
+ 69%{transform:translate(0px,0px)}
+ 69.803%{transform:translate(-1.1px,0.88px)}
+ 70.825%{transform:translate(-2.5px,2px)}
+ 71.847%{transform:translate(-3.9px,3.12px)}
+ 72.65%{transform:translate(-5px,4px)}
+ 73.453%{transform:translate(-6.32px,5.1px)}
+ 74.475%{transform:translate(-3.0821px,-0.5385px)}
+ 75.497%{transform:translate(0.1559px,-2.1769px)}
+ 76.3%{transform:translate(2.7px,-2.25px)}
+ 77.103%{transform:translate(1.38px,-1.15px)}
+ 78.125%{transform:translate(-0.3px,0.25px)}
+ 79.147%{transform:translate(-1.98px,1.65px)}
+ 79.95%{transform:translate(-3.3px,2.75px)}
+ 80.753%{transform:translate(-4.4px,3.63px)}
+ 81.775%{transform:translate(-2.0128px,-1.3192px)}
+ 82.797%{transform:translate(0.3744px,-2.2685px)}
+ 83.6%{transform:translate(2.25px,-1.8px)}
+ 84.403%{transform:translate(3.57px,-2.9px)}
+ 85.425%{transform:translate(5.25px,-4.3px)}
+ 86.447%{transform:translate(6.93px,-5.7px)}
+ 87.25%{transform:translate(8.25px,-6.8px)}
+ 88.053%{transform:translate(9.57px,-7.9px)}
+ 89.075%{transform:translate(5.1654px,-7.2564px)}
+ 90.097%{transform:translate(0.7608px,-2.6128px)}
+ 90.9%{transform:translate(-2.7px,2.25px)}
+ 91.703%{transform:translate(-1.6px,1.37px)}
+ 92.725%{transform:translate(-0.2px,0.25px)}
+ 93.747%{transform:translate(1.2px,-0.87px)}
+ 94.55%{transform:translate(2.3px,-1.75px)}
+ 95.353%{transform:translate(3.4px,-2.63px)}
+ 96.375%{transform:translate(2.1795px,-4.6859px)}
+ 97.397%{transform:translate(0.959px,-2.7418px)}
+ 98.2%{transform:translate(0px,0px)}
+ 100%{transform:translate(0px,0px)}
+}
+@keyframes standby-corner-drill{
+ 0%,9%,43%,49%,69%,100%{transform:rotate(0)}
+ 20%{transform:rotate(-5deg)}
+ 32%{transform:rotate(5deg)}
+ 54%,62%{transform:rotate(3deg)}
+ 58%,66%{transform:rotate(-3deg)}
+ 76%,91%{transform:rotate(2deg)}
+ 83%,98%{transform:rotate(-2deg)}
+}
+.standby-arena-foot{flex:none;border-top:1px solid #99b1a739;padding-top:14px;color:#acc0b5}
+.standby-arena-foot i{display:inline-block;width:6px;height:6px;background:#bfe47d;margin-right:7px}
+/* Keep the live surface perspective, but fit it between standby's own rails. */
+.dashboard-wall .standby-arena-art .sport-surface{height:100%;min-height:0;margin:0}
+.dashboard-wall .standby-arena-art :is(.football-field-scene,.hockey-rink-scene){min-height:0;height:100%;max-height:100%;flex:1 1 0}
+.dashboard-wall .standby-arena-art :is(.football-field-plane,.hockey-rink-plane){min-height:0;width:100%;height:100%;flex:none;max-height:360px;transform:rotateX(24deg) scale(.96,1.02)}
+/* Same rink sprite, at roughly the grounds crew's walking pace. */
+.standby-zamboni .zamboni-wake{display:none}
+.standby-zamboni-pass{transform:translate(216px,170px);animation:standby-ice-pass 44s linear infinite}
+.standby-zamboni-facing{animation:standby-ice-facing 44s step-end infinite}
+.standby-ice-finish{fill:none;stroke:#f2fbff;stroke-width:21;stroke-dasharray:1;stroke-dashoffset:1;opacity:.55}
+.standby-ice-finish-near{animation:standby-ice-finish-near 44s linear infinite}
+.standby-ice-finish-far{animation:standby-ice-finish-far 44s linear infinite}
+@keyframes standby-ice-pass{
+ 0%,100%{transform:translate(216px,170px)}
+ 40%{transform:translate(471px,170px)} 43%{transform:translate(489px,162px)}
+ 46%{transform:translate(497px,137px)} 50%{transform:translate(468px,104px)}
+ 90%{transform:translate(213px,104px)} 93%{transform:translate(195px,112px)}
+ 96%{transform:translate(188px,143px)}
+}
+@keyframes standby-ice-facing{0%,100%{transform:scaleX(1)}46%,96%{transform:scaleX(-1)}97%{transform:scaleX(1)}}
+@keyframes standby-ice-finish-near{0%{stroke-dashoffset:1}40%,93%{stroke-dashoffset:0;opacity:.55}99%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes standby-ice-finish-far{0%,50%{stroke-dashoffset:1}90%,94%{stroke-dashoffset:0;opacity:.55}100%{stroke-dashoffset:0;opacity:0}}
+/* Paint follows the nozzle down an existing yard line; the small turf
+   detail stays clear of the cart and the field's markings. */
+.standby-paint-pass{animation:standby-paint-pass 13s linear infinite both}
+.standby-fresh-yardline{stroke-dasharray:1;opacity:.8;animation:standby-fresh-yardline 13s linear infinite both}
+.standby-paint-pass .standby-crew-leg-a{animation:surface-retro-stride .48s steps(2,end) infinite}
+.standby-paint-pass .standby-crew-leg-b{animation:surface-retro-stride .48s steps(2,end) infinite reverse}
+.standby-rake{animation:standby-rake 1.8s steps(5,end) infinite;transform-origin:12px -14px}
+.standby-turf-worker{animation:standby-turf-worker 3.6s steps(4,end) infinite}
+@keyframes standby-paint-pass{0%{transform:translateY(0);opacity:0}4%{transform:translateY(0);opacity:1}82%{transform:translateY(116px);opacity:1}91%,100%{transform:translateY(116px);opacity:0}}
+@keyframes standby-fresh-yardline{0%,4%{stroke-dashoffset:1;opacity:.8}82%,91%{stroke-dashoffset:0;opacity:.8}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes standby-rake{0%,100%{transform:rotate(-14deg)}45%{transform:rotate(14deg)}}
+@keyframes standby-turf-worker{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){
+ .standby-arena :is(.standby-zamboni-pass,.standby-zamboni-facing,.standby-ice-finish,.standby-paint-pass,.standby-fresh-yardline,.standby-crew-leg-a,.standby-crew-leg-b,.standby-rake,.standby-turf-worker,.standby-fighter,.standby-fighter-pose,.standby-fighter-arms,.standby-fighter-leg){animation:none!important}
+ .standby-zamboni-pass{transform:translate(343px,170px)}
+ .standby-ice-finish-near{stroke-dashoffset:.5}
+ .standby-paint-pass{transform:translateY(42px)}
+ .standby-fresh-yardline{stroke-dashoffset:.64}
+}

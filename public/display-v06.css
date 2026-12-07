@@ -1,0 +1,249 @@
+/* v0.6: one fixed portrait composition. All sizes are design-canvas pixels. */
+.dashboard-wall{padding:0 36px 30px;gap:22px;background:radial-gradient(ellipse at 100% 0%,#29412c50,transparent 42%),#0b1110;overflow:hidden}
+.dashboard-wall>.featured{height:318px;min-height:318px;flex-shrink:0;border-radius:18px}
+.dashboard-wall .feature-top{padding:19px 25px 0;align-items:flex-start;height:89px;position:relative;z-index:1}
+.dashboard-wall .eyebrow{font-size:18px}
+.game-status{display:flex;align-items:flex-end;flex-direction:column;gap:7px;max-width:65%}
+.dashboard-wall .status-pill{font-size:16px;line-height:20px;padding:7px 11px;letter-spacing:.5px}
+.featured-broadcast{height:30px;display:flex;align-items:center;justify-content:flex-end}
+.dashboard-wall .matchup{padding:10px 27px 0;grid-template-columns:minmax(0,1fr) 145px minmax(0,1fr);align-items:center;gap:8px}
+.dashboard-wall .team{min-width:0;display:flex;align-items:center;gap:18px;text-align:left}
+.dashboard-wall .team:last-child{flex-direction:row-reverse;text-align:right}
+.dashboard-wall .team .team-mark-large{width:93px;height:93px;flex-shrink:0}
+.dashboard-wall .team .team-mark-large.fighter-mark{height:107px;width:96px}
+.dashboard-wall .team-score-name{min-width:0;flex:1}
+.dashboard-wall .team h2{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:650;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dashboard-wall .big-score{font-size:100px;letter-spacing:-5px;line-height:1}
+.dashboard-wall .fighter .fighter-score{font-size:18px;letter-spacing:1px;padding:16px 0;line-height:1.3}
+.dashboard-wall .game-clock{padding:12px 0 0;gap:8px}
+.dashboard-wall .game-clock strong{font-size:18px}
+.dashboard-wall .game-clock>span{font-size:39px;font-weight:700}
+.dashboard-wall .game-clock small{font-size:9px}
+.dashboard-wall .game-detail{padding:17px 25px 13px;font-size:17px;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dashboard-wall>.support-grid{flex:1;min-height:0;display:flex;gap:0}
+.dashboard-wall .live-panel,.dashboard-wall .waiting-center{height:100%;min-height:0;width:100%;padding:27px 28px 24px;border-color:#2b3d32;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 10%,#34573c30,transparent 70%),#141e19}
+.dashboard-wall .section-heading{flex-shrink:0}
+.dashboard-wall .section-heading h3{font-size:29px;letter-spacing:-.6px;font-weight:650}
+.dashboard-wall .section-heading>span{font-size:12px;letter-spacing:1.6px}
+.dashboard-wall .sport-surface{margin:4px -18px 6px;flex:1;min-height:270px;display:flex;flex-direction:column;justify-content:center}
+.dashboard-wall .sport-surface svg{height:auto;min-height:235px;width:100%;max-height:395px;flex:1}
+.dashboard-wall .surface-caption{font-size:12px;line-height:1.4;margin:2px 24px 8px;color:#98ad9e;flex-shrink:0}
+.dashboard-wall .surface-context{padding:16px 19px;font-size:23px;flex-shrink:0;border-radius:0 7px 7px 0}
+.dashboard-wall .surface-context>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dashboard-wall .surface-context>b{font-size:29px;max-width:47%;overflow:hidden;text-overflow:ellipsis}
+.dashboard-wall .surface-context small{font-size:13px}
+.dashboard-wall .drive-note{font-size:14px;margin:7px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.dashboard-wall .player-updates{gap:22px;padding:18px 0 16px;flex-shrink:0;min-height:116px}
+.dashboard-wall .player-photo{height:92px;width:93px;border-radius:10px}
+.dashboard-wall .player-role{font-size:10px;letter-spacing:1.3px}
+.dashboard-wall .player-update h4{font-size:24px;margin:5px 0 5px;line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dashboard-wall .player-update p{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dashboard-wall .players-unavailable{min-height:94px;padding:20px 0;flex-shrink:0}
+.dashboard-wall .players-unavailable>span{font-size:12px;max-width:115px}
+.dashboard-wall .players-unavailable p{font-size:18px}
+.dashboard-wall .latest-update{padding:17px 0 15px;flex-shrink:0}
+.dashboard-wall .latest-label{font-size:12px;letter-spacing:1.2px}
+.dashboard-wall .latest-update>p{font-size:25px;line-height:1.3;-webkit-line-clamp:3;margin:10px 0 0;min-height:33px}
+.center-stats{border-top:1px solid #344638;padding:17px 0 4px;flex-shrink:0}
+.center-stats-title{display:flex;justify-content:space-between;font-size:14px;letter-spacing:1px;color:#b8c8b9}
+.center-stats-title>span{font-size:12px;color:#8d9e91}
+.center-stats-grid{display:grid;grid-template-columns:repeat(var(--stat-count,3),minmax(0,1fr));gap:20px;padding-top:13px}
+.center-stats-grid>div+div{border-left:1px solid #304334;padding-left:20px}
+.center-stats-grid>div>span{font-size:15px;color:#98ad9e;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.center-stats-grid p{display:flex;gap:15px;font-size:27px;margin:8px 0}
+.center-stats-grid p i{font-style:normal;color:#647d69}
+.center-stats-grid .unavailable{grid-column:1/-1;font-size:18px;margin:0}
+.dashboard-wall .recent-plays{padding-top:15px;margin-top:15px;flex-shrink:0;gap:25px}
+.dashboard-wall .recent-plays time{font-size:11px}
+.dashboard-wall .recent-plays p{font-size:16px;line-height:1.35;margin-top:6px;-webkit-line-clamp:2}
+.dashboard-wall .stats-only .center-stats{margin:auto 0;width:100%;border:0}
+.dashboard-wall .stats-only .center-stats-grid{grid-template-columns:1fr 1fr;gap:38px}
+.dashboard-wall .stats-only .center-stats-grid>div{border:0;border-bottom:1px solid #304334;padding:25px 0}
+.dashboard-wall .stats-only .center-stats-grid>div>span{font-size:24px}
+.dashboard-wall .stats-only .center-stats-grid p{font-size:44px}
+.center-hidden{margin:auto;text-align:center;color:#99ae9d;font-size:23px;max-width:650px;line-height:1.6}
+.center-hidden h2{font-size:48px;color:#dbe9d8}
+.dashboard-wall .waiting-center{justify-content:center;align-items:center;text-align:center;padding:40px}
+.waiting-center .eyebrow{margin-bottom:auto;color:#8fa393}
+.waiting-symbol{font-size:145px;font-weight:300;line-height:1;color:#c5f66b;display:block;margin:25px 0}
+.waiting-center h2{font-size:47px;letter-spacing:-1px;margin:20px 0}
+.waiting-center p{font-size:26px;line-height:1.5;max-width:720px;color:#a7b9a9}
+.waiting-center .pregame-start{font-size:28px;color:var(--lime)}
+.waiting-center small{font-size:17px;color:#8d9f90;margin-top:auto}
+.dashboard-wall .empty-state{padding:36px 35px}
+.dashboard-wall .empty-state h1{font-size:43px;margin:0 0 20px;letter-spacing:-1px}
+.dashboard-wall .empty-state p{font-size:24px;margin:0;line-height:1.45;max-width:860px}
+/* Continuous rails share one pixel speed; native scrolling and arrows remain available. */
+.score-rail{height:251px;min-height:251px;flex-shrink:0;overflow:hidden}
+.score-rail.upcoming-rail{height:292px;min-height:292px}
+.rail-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;height:35px}
+.rail-heading h3{font-size:28px;letter-spacing:-.6px;font-weight:650;display:flex;align-items:center;gap:12px;margin:0}
+.live-dot{width:8px;height:8px;background:var(--lime);border-radius:50%}
+.rail-navigation{display:flex;gap:10px;align-items:center}
+.rail-navigation>span{font-size:12px;letter-spacing:1.5px;color:#8eaa96;margin-right:7px}
+.rail-navigation button{font-size:20px;padding:1px 11px;border:1px solid #2b3d30;background:#18221c;border-radius:5px;line-height:1.3}
+.rail-viewport{overflow-x:auto;overflow-y:hidden;height:calc(100% - 49px);scrollbar-width:none;overscroll-behavior-x:contain;border-radius:11px;scroll-snap-type:none;overflow-anchor:none;scroll-behavior:auto}
+.rail-viewport::-webkit-scrollbar{display:none}
+/* WebView may focus the scroll container itself, not just its viewport.
+   Keep focus on the scroll viewport itself, never the static heading. */
+.game-scroll,.game-scroll .rail-viewport{-webkit-tap-highlight-color:transparent}
+.game-scroll:focus,.game-scroll .rail-viewport:focus{outline:none}
+.game-scroll .rail-viewport:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+.rail-track{display:flex;gap:16px;width:max-content;min-width:100%;height:100%}
+.rail-card{flex-shrink:0;width:335px;height:100%;padding:16px 18px 12px;border:1px solid #2c3c32;border-radius:11px;background:linear-gradient(130deg,#1b291f,#141d18);display:flex;flex-direction:column;overflow:hidden}
+.upcoming-card-tv{width:405px}
+.rail-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#9caf9e;font-size:11px;letter-spacing:1px;margin-bottom:10px}
+.rail-card-heading>span:first-child{color:var(--lime);font-weight:700}
+.rail-card-heading>span:last-child{font-size:12px}
+.rail-card-heading>.rail-stale{color:#f5b9a3!important}
+.rail-teams{display:flex;flex-direction:column;gap:8px}
+.rail-team{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+.rail-team .team-identity{min-width:0;align-items:center;gap:10px}
+.rail-team .team-name{font-size:18px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rail-team .team-mark{height:32px;width:33px;flex-shrink:0}
+.rail-team>b{font-size:27px;min-width:24px;text-align:right}
+.rail-start{font-size:14px;line-height:1.5;color:#c7dbb9;margin:10px 0 4px}
+.rail-broadcast{margin-top:auto;padding-top:7px;display:flex;align-items:center;min-height:29px}
+.rail-empty{width:100%;font-size:22px;color:#91a596;border:1px dashed #2b3d30;border-radius:11px;padding:50px 25px;display:flex;align-items:center;line-height:1.5}
+.broadcasts{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;max-width:100%}
+.broadcast-badge{display:inline-flex;align-items:center;gap:5px;border:1px solid #354538;border-radius:5px;background:#202c23;padding:4px 7px;color:#e7eee1;font-size:12px;font-weight:750;line-height:1.2;min-height:26px}
+.broadcast-badge small{font-size:9px;line-height:1.1;color:#a9bfa8;font-weight:500}
+.broadcast-logo{max-width:61px;height:19px;object-fit:contain}
+.has-broadcast-logo .broadcast-name{display:none}
+.image-missing .broadcast-name{display:inline}
+.broadcast-unknown{font-size:11px;color:#8ea292;letter-spacing:.3px}
+.broadcast-more{font-size:11px;color:#a7bda5}
+.compact-broadcasts{gap:5px;justify-content:flex-start}
+.compact-broadcasts .broadcast-badge{font-size:11px;padding:3px 6px;min-height:24px}
+.compact-broadcasts .broadcast-logo{height:16px;max-width:57px}
+/* Only exceptional source warnings survive the chrome-free screen. */
+.dashboard-wall>.data-banner{position:absolute;bottom:5px;left:36px;right:78px;z-index:6;padding:3px 12px;border-radius:4px;font-size:11px;letter-spacing:1px;line-height:1.3;text-align:left;width:max-content;max-width:calc(100% - 120px)}
+.display-menu-button{position:absolute;right:30px;bottom:4px;padding:0 10px;line-height:1;font-size:27px;color:#6e8575;border:0;background:transparent}
+.dashboard-wall .celebration{inset:32px 36px 617px;border-radius:18px}
+.dashboard-wall .celebration-card{min-height:0;height:100%;padding:60px 45px 30px}
+.dashboard-wall #celebrationContent{height:100%}
+.dashboard-wall .celebration-art{height:330px;margin:40px 0 24px}
+.dashboard-wall .large-player-photo{width:440px;height:330px;border:0;border-radius:0;background:transparent}
+.dashboard-wall .celebration h2{font-size:82px}
+.dashboard-wall .celebration-name{font-size:39px}
+.dashboard-wall .celebration-detail{font-size:26px}
+.animate-ball{animation:reported-ball-move 1.4s ease-out both}
+.new-source-update .latest-update{animation:source-callout 1.8s ease-out both}
+.new-source-update .surface-context{animation:source-context 1.8s ease-out both}
+.new-source-update .center-stats{animation:source-callout 1.8s ease-out both}
+@keyframes reported-ball-move{from{transform:translateX(var(--ball-from))}to{transform:translateX(0)}}
+@keyframes source-callout{0%{background:#344d2f;transform:translateY(8px);opacity:.65}35%{opacity:1}100%{background:transparent;transform:translateY(0)}}
+@keyframes source-context{0%{background:#63843d}100%{background:#26332b}}
+@media(prefers-reduced-motion:reduce){.animate-ball,.new-source-update .latest-update,.new-source-update .surface-context,.new-source-update .center-stats{animation:none!important}.rail-viewport{scroll-behavior:auto}}
+/* Bound long-source-content height so both rails always keep their space. */
+.dashboard-wall .sport-surface{min-height:280px;margin-top:4px;margin-bottom:4px}
+.dashboard-wall .sport-surface svg{min-height:240px}
+.dashboard-wall .surface-caption{font-size:11px;margin:0 24px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:31px}
+.dashboard-wall .surface-context{padding:13px 17px;font-size:22px}
+.dashboard-wall .surface-context>b{font-size:27px}
+.dashboard-wall .player-updates{min-height:104px;padding:12px 0}
+.dashboard-wall .player-photo{height:80px;width:83px}
+.dashboard-wall .latest-update{padding:13px 0 12px}
+.dashboard-wall .latest-update>p{-webkit-line-clamp:2;font-size:24px;line-height:1.3;margin-top:8px}
+.center-stats{padding:12px 0 3px}
+.center-stats-title{font-size:13px}
+.center-stats-grid{padding-top:10px}
+.center-stats-grid>div>span{font-size:14px}
+.center-stats-grid p{font-size:25px;margin:6px 0}
+.dashboard-wall .recent-plays{padding-top:10px;margin-top:10px}
+.dashboard-wall .recent-plays p{font-size:15px;line-height:1.3;margin-top:5px;-webkit-line-clamp:1}
+
+/* Fade featured content only; ticker rails remain mounted and continuous. */
+#featured,#support{transition:opacity 250ms ease-in-out}.redzone-wait{padding:34px 32px}.redzone-wait h1{font-size:48px;letter-spacing:-1.5px;margin:20px 0 16px}.redzone-wait p{color:var(--muted);font-size:20px;line-height:1.5;margin:0 0 16px}.redzone-wait small{color:var(--lime);font-size:13px}
+@media(prefers-reduced-motion:reduce){#featured,#support{transition:none}}
+
+.dashboard-wall .big-score.scheduled-score{font-size:18px;letter-spacing:1px;line-height:1.3;padding:10px 0;color:var(--muted)}.dashboard-wall .upcoming-card-tv .rail-card-heading>span:last-child{font-size:9px;max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Author layout rules must not override the Red Zone upcoming-rail toggle. */
+.dashboard-wall>.score-rail[hidden]{display:none}
+
+/* UFC uses the same 380×233 rail card. Event and segment context stay compact
+   so two long fighter names and the normal broadcaster footer still fit. */
+.dashboard-wall .ufc-upcoming-card{padding-top:12px;padding-bottom:10px}
+.ufc-upcoming-card .rail-card-heading{margin-bottom:5px;flex-shrink:0}
+.rail-card-title{font-size:14px;line-height:17px;font-weight:650;color:#e1ebd8;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.ufc-upcoming-card .rail-teams{gap:6px;flex-shrink:0}
+.ufc-upcoming-card .rail-team{min-height:38px}
+.ufc-upcoming-card .rail-team .team-mark{height:38px;width:38px}
+.ufc-upcoming-card .rail-team .team-mark img{object-fit:cover;object-position:center top}
+.ufc-upcoming-card .rail-team .team-name{font-size:18px;line-height:1.2}
+.rail-odds-unavailable{color:#94a799;min-width:32px;text-align:center;flex-shrink:0;font-size:16px}
+.dashboard-wall .ufc-upcoming-card .rail-start{font-size:12px;line-height:16px;margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.ufc-upcoming-card .rail-broadcast{padding-top:4px;min-height:38px}
+
+.dashboard-wall .featured-venue{display:block;font-size:13px;line-height:1.4;color:#9eb49d;letter-spacing:.3px;margin-top:5px;overflow:hidden;text-overflow:ellipsis}
+
+/* The league mark remains geometrically centered, independent of status width. */
+.dashboard-wall .feature-top{display:grid;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);align-items:center;min-height:66px;gap:12px}
+.dashboard-wall .feature-top .game-status{justify-self:end}
+.feature-mode{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted)}
+.league-mark{position:relative;display:flex;align-items:center;justify-content:center;width:100px;height:60px;flex-shrink:0;justify-self:center}
+.league-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.league-mark-fallback{font-size:20px;font-weight:800;color:var(--text);line-height:1.2}
+.league-logo-loaded .league-mark-fallback{visibility:hidden}
+.redzone-wait>.league-mark{margin:0 auto 10px}
+
+/* Featured broadcast sits below venue, distinct from compact rail badges. */
+.dashboard-wall .feature-top{height:65px;min-height:65px;padding-top:10px}
+.dashboard-wall .game-detail{padding:8px 25px 10px;line-height:1.25}
+.dashboard-wall .featured-event-date{display:block;color:#c5f66b;font-size:14px;margin-top:4px;letter-spacing:.3px}
+.dashboard-wall .featured-venue{margin-top:4px;line-height:1.25}
+.dashboard-wall .featured-broadcast{height:36px;min-height:36px;justify-content:center;margin-top:5px}
+.dashboard-wall .featured-broadcast .broadcasts{justify-content:center;gap:18px}
+.dashboard-wall .featured-broadcast .broadcast-badge{border:0;background:transparent;border-radius:0;padding:0;min-height:32px;font-size:17px}
+.dashboard-wall .featured-broadcast .broadcast-logo{height:30px;max-width:120px}
+/* Larger official league artwork; keep the featured card and side columns fixed.
+   UFC's square asset has a wide wordmark with substantial transparent padding. */
+.dashboard-wall .feature-top{grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr)}
+.dashboard-wall .feature-top .league-mark{width:180px;height:60px}
+.dashboard-wall .feature-top .league-mark img{height:86px;top:-13px;object-fit:contain}
+.dashboard-wall .feature-top .league-mark[aria-label="UFC"] img{height:130px;top:-35px}
+/* Keep enlarged league marks clear of the featured card's top rule. */
+.dashboard-wall .feature-top .league-mark img{top:-3px}
+.dashboard-wall .feature-top .league-mark[aria-label="UFC"] img{top:-25px}
+/* Source artwork floats on the screen instead of sitting in faint logo tiles. */
+.dashboard-wall .team-mark:not(.fighter-mark){background:transparent;border-radius:0}
+/* Rail networks use the same unboxed visual language as the featured network. */
+.dashboard-wall .rail-broadcast .broadcasts{gap:12px;flex-wrap:wrap;justify-content:flex-start}
+.dashboard-wall .rail-broadcast .broadcast-badge{border:0;background:transparent;border-radius:0;padding:0;min-height:30px;font-size:13px;gap:6px}
+.dashboard-wall .rail-broadcast .broadcast-logo{height:28px;max-width:96px}
+
+/* Cold buffering shows identity only; no invented score, clock or play. */
+.dashboard-wall .sync-matchup{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center;gap:20px;padding:18px 28px 0}
+.sync-matchup>div{display:flex;align-items:center;justify-content:center;gap:18px;min-width:0}
+.sync-matchup h2{font-size:24px;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.sync-matchup>span{text-align:center;font-size:17px;color:var(--muted)}
+.sync-shell-note{text-align:center;font-size:15px;color:var(--muted);margin:20px 0 0}
+
+/* Football situation is the featured secondary cue, not a larger event title. */
+.dashboard-wall .game-detail.has-down-distance{padding-top:10px;padding-bottom:8px}
+.dashboard-wall .has-down-distance .featured-detail-line{display:block;font-size:25px;line-height:1.2;font-weight:700;letter-spacing:.3px;overflow:hidden;text-overflow:ellipsis}
+/* Match rail network marks by visible height, not an arbitrary width cap.
+   Known source artwork has transparent vertical padding (measured from ESPN's
+   supplied assets); scale uniformly, never stretch or crop the actual mark. */
+.dashboard-wall .rail-broadcast .broadcast-badge{min-height:38px;max-width:100%;min-width:0}
+.dashboard-wall .rail-broadcast .broadcast-logo{height:28px;width:auto;max-width:144px;object-fit:contain;flex-shrink:0}
+.dashboard-wall .rail-broadcast .broadcast-logo[src*="/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/"]{height:37px}
+.dashboard-wall .rail-broadcast .broadcast-logo[src*="/4bab8fd8-cd13-379f-9558-c3614851bf91/logos/"]{height:34.5px}
+.dashboard-wall .rail-broadcast .broadcast-logo[src*="/1cea662c-18ca-3bbe-a88d-fb4e42bb8ecb/logos/"]{height:32.3px}
+.dashboard-wall .rail-broadcast .broadcast-badge:not(.has-broadcast-logo) .broadcast-name,
+.dashboard-wall .rail-broadcast .broadcast-badge.image-missing .broadcast-name{font-size:28px;line-height:1.1;letter-spacing:-.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+/* Official FOX vector includes transparent margins; enlarge uniformly while
+   keeping its visible wordmark in the existing broadcast row. */
+.dashboard-wall .rail-broadcast .broadcast-logo[src="/network-logos/fox.svg"]{height:49px;margin-block:-10.5px}
+.dashboard-wall .featured-broadcast .broadcast-logo[src="/network-logos/fox.svg"]{height:52.6px;margin-block:-11.3px}
+/* Header season record belongs to the displayed snapshot, beneath its logo. */
+.dashboard-wall .featured-team-identity{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 93px;min-width:0;gap:5px;text-align:center}
+.dashboard-wall .featured-team-identity .featured-team-standing{font-size:14px;line-height:1.2;font-weight:600;color:#c1cec2;letter-spacing:0;white-space:nowrap}
+
+.dashboard-wall .featured-team-identity .featured-team-division{display:block;max-width:105px;white-space:normal;font-size:12px;line-height:1.2;margin-top:3px;color:#b2c0b4}
+/* Division text adds a line below the existing logo; reclaim internal spacing
+   only in that header so its broadcast row remains inside the fixed panel. */
+.dashboard-wall .featured:has(.featured-team-division) .matchup{padding-top:4px}
+.dashboard-wall .featured:has(.featured-team-division) .game-detail.has-down-distance{padding-top:4px}

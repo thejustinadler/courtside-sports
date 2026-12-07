@@ -1,0 +1,46 @@
+/* UFC lower preview: larger UFC-only identities retain their proportional
+   portrait shape. Only the data pages change, never portrait/name anchors. */
+.dashboard-wall .ufc-matchup-preview{padding:30px 32px 24px;background:radial-gradient(ellipse at 50% 0%,#34573c50,transparent 75%),#141e19}
+.ufc-matchup-preview .preview-start{margin:10px 0 0;font-size:21px;line-height:26px}
+.ufc-preview-division{min-height:22px;margin:5px 0 0;font-size:17px;line-height:22px;color:#b1c7ae}
+.ufc-preview-stage{flex:0 0 672px;height:672px;margin-block:auto;min-width:0;width:100%}
+.ufc-preview-faceoff{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);gap:10px;align-items:start;margin:12px 0 8px}
+.ufc-preview-fighter{min-width:0;display:flex;flex-direction:column;align-items:center;--fighter-accent:#ef9b9f}
+.ufc-fighter-1{--fighter-accent:#88c9e3}
+.ufc-fighter-portrait{width:228px;height:228px;min-height:228px;position:relative;background:transparent;border:0;border-radius:0;box-shadow:none;flex:none}
+.ufc-fighter-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.ufc-fighter-portrait img[hidden]{display:none}
+.ufc-portrait-fallback{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#82988c}
+.ufc-portrait-fallback b{font-size:36px;line-height:1.1;font-weight:600;letter-spacing:1px}
+.ufc-portrait-fallback small{font-size:11px;text-align:center}
+.ufc-fighter-portrait.has-photo .ufc-portrait-fallback{display:none}
+.ufc-fighter-portrait.image-missing .ufc-portrait-fallback{display:flex}
+.ufc-fighter-identity{text-align:center;padding:10px 8px 0;min-height:93px;width:100%;box-sizing:border-box}
+.ufc-fighter-identity h4{font-size:27px;line-height:30px;min-height:30px;margin:0;color:#f0f4eb;font-weight:750;letter-spacing:-.45px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ufc-fighter-identity p{font-size:16px;color:var(--fighter-accent);margin:7px 0 0;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ufc-preview-versus{align-self:start;justify-self:center;margin-top:107px;font-size:16px;line-height:20px;font-weight:600;letter-spacing:1px;color:#a1b3a7}
+.ufc-page-rotator{grid-template-rows:auto;min-width:0}
+.ufc-page-rotator>.stat-pane{align-self:start}
+.ufc-page-title{font-size:20px;line-height:26px;color:var(--lime);text-align:center;margin:3px 0 10px;font-weight:650}
+.ufc-comparison-row{display:grid;grid-template-columns:minmax(0,1fr) 240px minmax(0,1fr);gap:16px;align-items:center;min-height:48px;border-top:1px solid #344638;text-align:center}
+.ufc-comparison-row>b{font-size:30px;line-height:36px;font-weight:750;font-variant-numeric:tabular-nums;color:#eff5e8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ufc-comparison-row>span{font-size:16px;line-height:20px;color:#afc1b3;text-transform:uppercase;letter-spacing:.6px}
+.ufc-comparison-row .ufc-value-unavailable{color:#8a9d91}
+.ufc-win-scope{text-align:center;margin:-3px 0 14px;color:#afc1b3;font-size:16px;line-height:22px}
+.ufc-win-row{display:grid;grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr);gap:18px;align-items:center;min-height:74px;border-top:1px solid #344638}
+.ufc-win-row>span{font-size:16px;line-height:20px;color:#afc1b3;text-align:center;text-transform:uppercase;letter-spacing:.6px}
+.ufc-win-side{display:flex;align-items:center;gap:15px;min-width:0}
+.ufc-win-side>b{font-size:32px;line-height:38px;font-weight:750;font-variant-numeric:tabular-nums;min-width:74px;text-align:left;color:#eff5e8}
+.ufc-win-side-1{flex-direction:row-reverse}.ufc-win-side-1>b{text-align:right}
+.ufc-win-side .ufc-win-unavailable{color:#8a9d91}
+.ufc-win-track{height:14px;border-radius:8px;background:#435047;flex:1;display:flex;overflow:hidden}
+.ufc-win-track>i{height:100%;display:block;border-radius:8px;background:#ef9b9f}
+.ufc-win-side-0 .ufc-win-track{justify-content:flex-end}
+.ufc-win-side-1 .ufc-win-track>i{background:#88c9e3}
+.ufc-preview-unavailable{text-align:center;color:#afc1b3;font-size:20px;line-height:28px;margin:24px 0}
+.ufc-preview-extras{flex:none;margin-top:8px}
+
+/* Fit a fully populated seven-row tape without moving portraits or rails. */
+.ufc-tape-seven-rows .ufc-comparison-row{min-height:41px}
+body.tv-profile .ufc-tape-seven-rows .ufc-comparison-row{min-height:36px}
+body.tv-profile .ufc-tape-seven-rows .ufc-comparison-row>b{font-size:30px;line-height:34px}

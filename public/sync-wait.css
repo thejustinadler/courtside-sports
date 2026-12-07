@@ -1,0 +1,92 @@
+.dashboard-wall .sync-studio{
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;vertical-align:middle;
+  padding:clamp(18px,4vh,48px) clamp(14px,5vw,46px);border:1px solid #34453d;
+  background:radial-gradient(ellipse at 50% 45%,#182c23 0%,#111c18 54%,#0d1513 100%);color:#f5fff8;
+}
+.sync-studio:before{position:absolute;inset:0;z-index:-1;content:"";opacity:.48;background:repeating-linear-gradient(to bottom,transparent 0 7px,#badbca09 7px 8px);pointer-events:none}
+.sync-studio__inner{width:min(100%,540px);display:grid;justify-items:center;gap:clamp(9px,1.8vh,21px);text-align:center}
+.sync-studio__brand,.sync-studio__labels,.sync-studio__monitor-foot{font:700 clamp(9px,1.8vw,14px)/1.2 ui-monospace,monospace;letter-spacing:.13em}
+.sync-studio__brand{color:#caf789;display:flex;align-items:center;gap:9px}
+.sync-studio__brand i,.sync-studio__labels i{display:inline-block;width:8px;height:8px;background:currentColor;box-shadow:0 0 12px #c5f66b55}
+.dashboard-wall .sync-studio h2{font-size:clamp(30px,8.3vw,66px);letter-spacing:-.055em;line-height:1;margin:0;color:#f2f8f4;font-weight:900}
+.sync-studio h2 span{color:#c5f66b}
+.dashboard-wall .sync-studio p{font-size:clamp(13px,2.9vw,22px);line-height:1.35;color:#b8c9bf;margin:0;max-width:28em}
+.sync-studio__monitor{width:min(100%,480px);border:1px solid #476050;border-radius:11px;background:#0a1613;box-shadow:inset 0 0 0 4px #172a21,0 15px 34px #0006;padding:clamp(12px,2.5vw,22px)}
+.sync-studio__labels,.sync-studio__monitor-foot{display:flex;justify-content:space-between;gap:7px}
+.sync-studio__labels span{display:flex;align-items:center;gap:7px;color:#caf789}
+.sync-studio__labels span+span{color:#91e6ff}
+.sync-studio__monitor svg{display:block;width:100%;height:auto;max-height:30vh;margin:4px auto}
+.sync-studio__monitor-foot{color:#a9bfb1;border-top:1px solid #2f443a;padding-top:9px;letter-spacing:.06em}
+.sync-studio__foot{font-size:clamp(12px,2.6vw,18px);color:#acbcb3}
+
+/* One restrained discharge every 3.8 seconds; no flashing of status or text. */
+.flux-pulse,.flux-core,.flux-halo,.flux-ripple,.flux-spark,.flux-return,.flux-vents{animation-duration:3.8s;animation-iteration-count:infinite}
+.flux-pulse{animation-name:flux-charge;animation-timing-function:steps(11,end);filter:drop-shadow(0 0 7px #ffc455)}
+.flux-arm--1 .flux-pulse{animation-delay:-.14s}
+.flux-arm--2 .flux-pulse{animation-delay:-.28s}
+.flux-core,.flux-halo{animation-name:flux-centre;animation-timing-function:ease-in-out}
+.flux-core{filter:drop-shadow(0 0 6px #ffe3aa)}
+.flux-ripple{transform-origin:200px 143px;animation-name:flux-ripple}
+.flux-spark{animation-name:flux-spark;filter:drop-shadow(0 0 4px #ffc66a)}
+.flux-return{stroke-dasharray:.24 1;stroke-dashoffset:.24;animation-name:flux-return;filter:drop-shadow(0 0 6px #ffd373)}
+.flux-vents{animation-name:flux-vents}
+@keyframes flux-charge{0%,8%{transform:translateY(0);opacity:.05}13%{opacity:.9}48%{transform:translateY(78px);opacity:1}54%{transform:translateY(84px);opacity:0}100%{transform:translateY(84px);opacity:0}}
+@keyframes flux-centre{0%,32%,100%{opacity:.2}49%{opacity:.58}57%{opacity:1}70%{opacity:.53}88%{opacity:.24}}
+@keyframes flux-spark{0%,50%,74%,100%{opacity:0}56%{opacity:.95}63%{opacity:.28}}
+@keyframes flux-ripple{0%,51%{transform:scale(.55);opacity:0}55%{opacity:.67}77%,100%{transform:scale(2.25);opacity:0}}
+@keyframes flux-return{0%,54%{stroke-dashoffset:.25;opacity:0}58%{opacity:.94}77%{stroke-dashoffset:-1;opacity:.79}81%,100%{stroke-dashoffset:-1;opacity:0}}
+@keyframes flux-vents{0%,47%,100%{opacity:.18}61%{opacity:.92}82%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.flux-pulse,.flux-core,.flux-halo,.flux-ripple,.flux-spark,.flux-return,.flux-vents{animation:none}.flux-halo{opacity:.29}.flux-ripple,.flux-spark,.flux-return{display:none}.flux-vents{opacity:.25}}
+.tv-profile .sync-studio__inner{width:min(100%,936px);gap:20px}
+.tv-profile .sync-studio__monitor{width:min(100%,860px);padding:22px 25px}
+.tv-profile .sync-studio__monitor svg{width:100%;max-width:798px;max-height:none;margin:8px auto 6px}
+.tv-profile .sync-studio h2{font-size:clamp(36px,10vw,82px)}
+.tv-profile .sync-studio p{font-size:clamp(16px,3.6vw,29px)}
+.tv-profile .sync-studio__foot{font-size:clamp(14px,3vw,22px)}
+
+/* A buffering header never borrows the live-score header's oversized logo 
+   treatment. League, matchup and note each have a separate vertical slot. */
+.dashboard-wall .sync-header{width:100%;height:100%;min-height:0;display:grid;grid-template-rows:48px minmax(0,1fr) auto;gap:10px;
+  padding:16px 34px 19px;box-sizing:border-box;text-align:center;
+  background:radial-gradient(ellipse 58% 99% at 50% 100%,#39534355,transparent 80%)}
+.dashboard-wall .sync-header__rail{display:flex;justify-content:space-between;align-items:center;min-width:0;
+  border-bottom:1px solid #91b09c28;padding-bottom:8px}
+.sync-header__channel{display:flex;align-items:center;gap:13px;color:#c9d9cf;font:750 13px/1.15 ui-monospace,monospace;letter-spacing:.15em}
+.dashboard-wall .sync-header__channel .league-mark{position:relative;width:58px;height:35px;flex:none;overflow:hidden}
+.dashboard-wall .sync-header__channel .league-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.dashboard-wall .sync-header__channel .league-mark-fallback{font-size:12px;letter-spacing:.01em}
+.sync-header__pill{flex:none}
+.sync-header__matchup{display:grid;grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr);align-items:center;gap:18px;min-height:0;min-width:0}
+.sync-header__team{display:grid;justify-items:center;align-items:center;min-width:0;gap:6px}
+.dashboard-wall .sync-header__team .team-mark{width:101px;height:101px;min-width:0}
+.dashboard-wall .sync-header__team .mark-fallback{color:#e1eae2;font-size:29px;letter-spacing:.04em}
+.dashboard-wall .sync-header__team h2{font-size:28px;line-height:1.13;font-weight:850;letter-spacing:-.025em;color:#f2f8f4;
+  margin:0;max-width:100%;overflow-wrap:anywhere}
+.sync-header__vs{display:grid;place-items:center;justify-self:center;width:44px;height:44px;border:1px solid #8eaa9666;border-radius:50%;
+  color:#b7cbbd;font:750 14px/1 ui-monospace,monospace;letter-spacing:.10em}
+.sync-header__note{font-size:17px;line-height:1.27;color:#b8c9bf;letter-spacing:.015em;margin:0}
+.sync-header__empty{display:grid;place-content:center;padding:0 14px}
+.dashboard-wall .sync-header__empty h1{color:#f2f8f4;font-size:42px;line-height:1.09;letter-spacing:-.035em;margin:0}
+.tv-profile .dashboard-wall .sync-header{padding:20px 45px 23px;gap:12px}
+.tv-profile .dashboard-wall .sync-header__team .team-mark{width:124px;height:124px}
+.tv-profile .dashboard-wall .sync-header__team h2{font-size:36px}
+.tv-profile .sync-header__note{font-size:20px}
+
+/* Live rails can reduce Game Center height substantially. Fit the artwork to
+   that panel, not to the physical screen's viewport. */
+.tv-profile .dashboard-wall .sync-studio{padding-block:18px}
+.tv-profile .dashboard-wall.has-game-scroll.has-playlist-ticker .sync-studio__inner{gap:10px}
+.tv-profile .dashboard-wall.has-game-scroll.has-playlist-ticker .sync-studio__monitor{padding-block:12px}
+.tv-profile .dashboard-wall.has-game-scroll.has-playlist-ticker .sync-studio__monitor svg{max-height:445px;margin:5px auto}
+@supports (height: 1cqh){
+  .tv-profile .dashboard-wall .sync-studio{container-type:size}
+  .tv-profile .sync-studio__monitor svg{width:min(100%,798px,max(128px,calc((100cqh - 372px) * 1.2932)))}
+  @container (max-height: 945px){
+    .tv-profile .dashboard-wall .sync-studio__inner{gap:10px}
+    .tv-profile .dashboard-wall .sync-studio__monitor{width:min(100%,755px);padding:12px 23px}
+    .tv-profile .dashboard-wall .sync-studio__monitor svg{width:min(100%,max(128px,calc((100cqh - 246px) * 1.2932)));max-height:none;margin:5px auto}
+    .tv-profile .dashboard-wall .sync-studio h2{font-size:64px}
+    .tv-profile .dashboard-wall .sync-studio p{font-size:25px}
+    .tv-profile .dashboard-wall .sync-studio__foot{font-size:18px}
+  }
+}

@@ -1,0 +1,55 @@
+.analyst-picks{flex-shrink:0;border-top:1px solid #3b5140;margin-top:10px;padding:8px 0 2px}.analyst-picks>.section-heading{margin:0 0 5px;gap:15px}.analyst-picks h4{margin:0;font-size:15px;line-height:1.3;color:#d9e7d1;letter-spacing:.5px}.dashboard-wall .analyst-picks>.section-heading>span{font-size:9px;letter-spacing:1px;color:#8fa58f}.analyst-note,.analyst-consensus{font-size:11px;line-height:1.4;color:#97ac9b;margin:5px 0}.analyst-source-links{font-size:10px;line-height:1.5}.analyst-pick{padding:6px 0;border-top:1px solid #293d30;font-size:12px;line-height:1.3}.analyst-pick>div{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:baseline}.analyst-pick>div>span{color:#91a58f;font-size:10px}.analyst-pick strong{color:#d5edb9}.analyst-pick>small{display:block;font-size:9px;line-height:1.35;color:#829d88;margin-top:3px}.analyst-picks a{color:#b6d88e;text-decoration:underline;text-underline-offset:2px}.ufc-matchup-stats .analyst-picks{margin-top:5px;padding-top:6px}.ufc-matchup-stats .analyst-note{margin:4px 0}.analyst-consensus{color:#b4cba7}
+.analyst-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.analyst-grid .analyst-pick{min-width:0;font-size:11px;overflow-wrap:anywhere}.analyst-grid .analyst-pick+ .analyst-pick{border-left:1px solid #293d30;padding-left:12px}.analyst-grid .analyst-pick>small{font-size:8px;line-height:1.35}.analyst-grid .analyst-pick>div{gap:3px 5px}.analyst-grid .analyst-pick strong{display:block;width:100%}
+.preview-moneyline .preview-row{align-items:start;padding-top:10px;padding-bottom:10px}
+.preview-moneyline .preview-row>span{padding-top:4px}
+.preview-moneyline-side{min-width:0;display:flex;flex-direction:column;align-items:center;gap:0}
+.preview-moneyline-side>b{font-size:19px;line-height:1.4;font-weight:650;color:#ebf2df}
+.preview-moneyline-side .analyst-pick-badges{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:8px;max-width:100%}
+.preview-moneyline-side .analyst-pick-badge{display:block;max-width:100%;padding:5px 9px;background:#2e402a;color:#d7edc2;font-size:12px;line-height:1.25;font-weight:750;text-align:center;overflow-wrap:anywhere;text-decoration:none;border-radius:4px;letter-spacing:.3px}
+.preview-moneyline-side .analyst-pick-badge:hover{text-decoration:underline;background:#3b5035}
+.preview-moneyline-side .analyst-pick-badge:focus-visible{outline:3px solid #c5f66b;outline-offset:3px}
+.preview-moneyline-side .analyst-pick-badge:active{transform:scale(.98)}
+.ufc-matchup-stats .preview-moneyline .preview-row{grid-template-columns:minmax(0,1fr) minmax(110px,.6fr) minmax(0,1fr);min-height:52px}
+.ufc-matchup-stats .preview-moneyline-source{font-size:11px}
+.featured-moneyline{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.team:last-child .featured-moneyline{align-items:flex-end}
+.featured-moneyline .analyst-pick-badges{display:flex;flex-wrap:wrap;gap:4px;min-width:0;max-width:100%;align-items:center}
+.featured-moneyline .analyst-pick-badge{display:block;min-width:0;max-width:100%;padding:4px 6px;background:#2e402a;color:#d7edc2;font-size:12px;line-height:1.25;font-weight:750;text-align:center;text-decoration:none;border-radius:4px;letter-spacing:.3px;white-space:normal;overflow-wrap:anywhere}
+.featured-moneyline .analyst-pick-badge:hover{text-decoration:underline;background:#3b5035}
+.featured-moneyline .analyst-pick-badge:focus-visible{outline:3px solid #c5f66b;outline-offset:3px}
+.featured-moneyline-unavailable{font-size:12px;color:#aebfb0;line-height:1.25}
+.dashboard-wall .team-score-name:has(.analyst-pick-badges) .scheduled-score{padding:4px 0}
+.dashboard-wall .team-score-name:has(.analyst-pick-badges) .fighter-score{padding:4px 0}
+.dashboard-wall .matchup:has(.analyst-pick-badges){padding-top:4px}
+.dashboard-wall>.featured:has(.analyst-pick-badges){height:auto}
+.analyst-pick-badge.market-favorite-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;cursor:default;border:1px solid #86a4ff;border-radius:5px;background:#2e5cff;color:#fff;letter-spacing:normal;line-height:1.15}.market-favorite-badge strong,.market-favorite-source{white-space:nowrap}.market-favorite-badge strong{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}.market-favorite-source{font-size:13px;font-weight:700}.market-favorite-source::before{content:"";display:inline-block;width:12px;height:12px;margin-right:3px;vertical-align:-1px;background:center/contain no-repeat linear-gradient(135deg,transparent 24%,currentColor 25% 37%,transparent 38% 48%,currentColor 49% 61%,transparent 62%)}
+body.tv-profile .dashboard-wall .featured .matchup-combat-header .featured-fighter-picks .analyst-pick-badge.market-favorite-badge{padding:4px 8px;line-height:1.2}
+body.tv-profile .dashboard-wall .featured .market-favorite-badge strong{font-size:23px}
+body.tv-profile .dashboard-wall .featured .market-favorite-source{font-size:15px}
+.dashboard-wall .game-scroll .rail-team .rail-market-price{color:#c6d4ff;background:#243a75;border:1px solid #5c82ff}
+.featured-live-market{position:absolute;top:100%;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:132px;max-width:100%;height:40px;box-sizing:border-box;padding:4px 5px;border:1px solid #425a90;border-top:2px solid #4d74d7;border-radius:6px;background:linear-gradient(#172648,#12203a);color:#f5f8ff;line-height:1;white-space:nowrap}
+.featured-live-market[data-market-state=favorite]{border-color:#709aff;border-top-color:#719eff}
+.featured-live-market[data-market-state=held]{border-color:#43526d;border-top-color:#535f78;background:linear-gradient(#1b2637,#17202e);color:#d6dfed}
+.featured-live-market strong{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.featured-live-market-source{align-self:center;justify-content:center;display:flex;align-items:center;gap:9px;color:#bacaf0;white-space:nowrap;line-height:22px;pointer-events:none}
+.featured-live-market-source .market-favorite-source{color:#dce5fa;font-size:15px;font-weight:730}
+.featured-live-market-source .market-favorite-source::before{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
+.featured-live-market-source small{border-left:1px solid #506087;padding-left:9px;font-size:15px}
+.featured-live-market-source[data-market-state=held],.featured-live-market-source[data-market-state=held] .market-favorite-source{color:#a9b7ce}
+.featured-live-market-source[data-market-state=held] .market-favorite-source::before{opacity:.72}
+.featured-live-market[hidden],.featured-live-market-source[hidden]{display:none}
+body.tv-profile .dashboard-wall .featured>.featured-live-market-source:not([hidden]){position:absolute;top:253px;left:50%;transform:translateX(-50%);z-index:1}
+body:not(.tv-profile) .matchup-live-header .featured-team-identity:has(.featured-live-market:not([hidden])) :is(.football-timeouts,.featured-team-pregame),body:not(.tv-profile) .matchup-combat-live .featured-fighter-identity:has(.featured-live-market:not([hidden])) .featured-fighter-prefight{top:calc(100% + 42px)}
+body:not(.tv-profile) .matchup-live-header .featured-team-identity:has(.featured-live-market:not([hidden])):has(.football-timeouts) .featured-team-pregame,body:not(.tv-profile) .matchup-combat-live .featured-fighter-identity:has(.featured-live-market:not([hidden])) .featured-fighter-picks{top:calc(100% + 64px)}
+body.tv-profile .dashboard-wall .featured .matchup .featured-live-market:not([hidden]){position:static;transform:none;grid-column:1;grid-row:2;align-self:start;justify-self:center;width:184px;height:44px;max-width:100%;margin-top:26px;padding-inline:7px;gap:7px;z-index:1}
+body.tv-profile .dashboard-wall .featured .matchup .team:last-child .featured-live-market:not([hidden]){grid-column:5}
+body.tv-profile .dashboard-wall .featured .featured-live-market strong{font-size:36px}
+body.tv-profile .dashboard-wall .featured .matchup-live-header .featured-team-identity:has(.featured-live-market:not([hidden])) :is(.football-timeouts,.featured-team-pregame),body.tv-profile .dashboard-wall .featured .matchup-combat-live .featured-fighter-identity:has(.featured-live-market:not([hidden])) .featured-fighter-prefight{margin-top:72px}
+body.tv-profile .dashboard-wall .featured .matchup-live-header .featured-team-identity:has(.featured-live-market:not([hidden])):has(.football-timeouts) .featured-team-pregame,body.tv-profile .dashboard-wall .featured .matchup-combat-live .featured-fighter-identity:has(.featured-live-market:not([hidden])) .featured-fighter-picks{margin-top:94px}
+body.tv-profile .dashboard-wall .featured:has(.matchup-combat-live)>.featured-live-market-source:not([hidden])+.game-detail{display:grid;align-content:end;justify-content:center;grid-template-columns:auto auto;column-gap:8px}
+body.tv-profile .dashboard-wall .featured:has(.matchup-combat-live)>.featured-live-market-source:not([hidden])+.game-detail :is(.featured-detail-line,.featured-broadcast){grid-column:1/-1;justify-self:center}
+body.tv-profile .dashboard-wall .featured:has(.matchup-combat-live)>.featured-live-market-source:not([hidden])+.game-detail .featured-event-date:has(+.featured-venue:not(:empty)){justify-self:end}
+body.tv-profile .dashboard-wall .featured:has(.matchup-combat-live)>.featured-live-market-source:not([hidden])+.game-detail .featured-venue{justify-self:start;align-self:center;color:#aebfb0}
+body.tv-profile .dashboard-wall .featured:has(.matchup-combat-live)>.featured-live-market-source:not([hidden])+.game-detail .featured-venue:before{content:"·";margin-right:8px}
+body.tv-profile .dashboard-wall .featured:has(.matchup-combat-live)>.featured-live-market-source:not([hidden])+.game-detail .featured-event-date:not(:has(+.featured-venue:not(:empty))){grid-column:1/-1;justify-self:center}
+body.tv-profile .dashboard-wall .featured>.featured-live-market-source:has(+.has-down-distance){top:247px;line-height:19px}

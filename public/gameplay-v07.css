@@ -1,0 +1,210 @@
+/* Source-reported event locations and the separate pregame comparison. */
+.surface-brand-frame{width:100%;height:100%}
+.surface-brand-image{display:block;width:100%;height:100%;object-fit:contain;opacity:0}
+.surface-logo-loaded .surface-brand-image{opacity:.82}
+.surface-logo-loaded .surface-brand-fallback{display:none}
+.surface-brand-fallback{letter-spacing:1px}
+.ice-brand .surface-brand-image{opacity:0}
+.ice-brand.surface-logo-loaded .surface-brand-image{opacity:.65}
+.reported-hockey-event{pointer-events:none}
+.animate-hockey-event .hockey-event-ring{transform-box:fill-box;transform-origin:center;animation:reported-hockey-pulse 1.6s ease-out both}
+@keyframes reported-hockey-pulse{0%{opacity:1;transform:scale(.35)}70%{opacity:.8;transform:scale(1.3)}100%{opacity:.65;transform:scale(1)}}
+.dashboard-wall .matchup-preview{width:100%;height:100%;min-height:0;overflow:hidden;padding:30px 32px 24px;display:flex;flex-direction:column;border:1px solid #2b3d32;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#34573c50,transparent 75%),#141e19}
+.preview-start{font-size:21px;color:#c5f66b;margin:20px 0 0}
+.preview-season{margin:13px 0 20px;font-size:17px;color:#b1c7ae;letter-spacing:.7px}
+.preview-team-headings{display:flex;justify-content:space-between;gap:80px;min-height:155px;margin:12px 0 16px}
+.preview-team-headings>div{display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;width:45%;min-width:0}
+.preview-team-headings strong{font-size:26px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.preview-team-headings .player-photo{height:88px;width:88px;min-height:88px;background:#21372b}
+.preview-team-logo{width:88px;height:88px;display:grid;place-items:center;position:relative}
+.preview-team-logo img{position:absolute;width:100%;height:100%;object-fit:contain;background:#192820}
+.preview-team-logo span{font-size:24px;color:#bdd1b4}
+.preview-rows{margin:auto 0;display:flex;flex-direction:column;gap:0}
+.preview-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1.2fr) minmax(0,1fr);align-items:center;gap:15px;min-height:82px;border-top:1px solid #314637;text-align:center}
+.preview-row:last-child{border-bottom:1px solid #314637}
+.preview-row>b{font-size:29px;font-weight:650;color:#ebf2df;overflow:hidden;text-overflow:ellipsis}
+.preview-row>span{font-size:18px;color:#9eb49d;line-height:1.3}
+.preview-note{font-size:14px;line-height:1.5;color:#91a78f;margin:24px 0 8px}
+.preview-venue{font-size:13px;color:#78927d;margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.animate-hockey-event .hockey-event-ring{animation:none!important}}
+
+/* Team preview moneylines stay aligned with the two comparison columns. */
+.preview-moneyline{flex-shrink:0;margin-top:8px}
+.preview-moneyline .preview-row{min-height:58px}
+.preview-moneyline .preview-row>b{font-size:19px}
+.preview-moneyline .moneyline-price{font-size:24px;padding:3px 12px}
+.preview-moneyline-source{font-size:11px;line-height:1.4;color:var(--muted);text-align:center;margin:6px 0 0}
+
+/* Fit the 910px portrait center, including prices and optional analyst cards. */
+.team-matchup-preview .preview-start{margin-top:12px}
+.team-matchup-preview .preview-season{margin:8px 0 10px}
+.team-matchup-preview .preview-team-headings{min-height:124px;margin:8px 0 10px;gap:60px}
+.team-matchup-preview .preview-team-headings>div{gap:10px}
+.team-matchup-preview .preview-team-headings strong{font-size:24px}
+.team-matchup-preview .preview-team-logo,.team-matchup-preview .preview-player-headings .player-photo{width:72px;height:72px;min-height:72px;flex-shrink:0}
+.team-matchup-preview .preview-rows .preview-row{min-height:64px}
+.team-matchup-preview .preview-note{font-size:12px;margin:12px 0 6px}
+.team-preview-compact .preview-team-headings{min-height:105px;margin:5px 0 8px}
+.team-preview-compact .preview-team-headings>div{gap:7px}
+.team-preview-compact .preview-team-logo,.team-preview-compact .preview-player-headings .player-photo{width:60px;height:60px;min-height:60px}
+.team-preview-compact .preview-team-headings strong{font-size:22px}
+.team-preview-compact .preview-rows .preview-row{min-height:45px}
+.team-preview-compact .preview-rows .preview-row>b{font-size:24px}
+.team-preview-compact .preview-rows .preview-row>span{font-size:15px}
+.team-preview-compact .preview-moneyline{margin-top:6px}
+.team-preview-compact .preview-moneyline .preview-row{min-height:49px}
+
+/* A compact comparison, with team identity taking priority over empty space. */
+.dashboard-wall .team-matchup-preview .preview-rows{margin:16px 0 0;flex:none}
+.dashboard-wall .team-matchup-preview .preview-team-headings{min-height:190px;margin:12px 0 8px;gap:60px;flex-shrink:0}
+.dashboard-wall .team-matchup-preview .preview-team-logo,.dashboard-wall .team-matchup-preview .preview-player-headings .player-photo{width:132px;height:132px;min-height:132px}
+.dashboard-wall .team-matchup-preview .preview-team-logo img{background:transparent}
+.dashboard-wall .team-matchup-preview .preview-team-headings strong{font-size:27px}
+.dashboard-wall .team-matchup-preview .preview-rows .preview-row{min-height:59px}
+.dashboard-wall .team-matchup-preview .preview-rows .preview-row:nth-child(even){background:#ffffff04}
+.dashboard-wall .team-matchup-preview .preview-moneyline{margin-top:8px}
+.dashboard-wall .team-preview-compact .preview-team-headings{min-height:168px}
+.dashboard-wall .team-preview-compact .preview-team-logo,.dashboard-wall .team-preview-compact .preview-player-headings .player-photo{width:112px;height:112px;min-height:112px}
+.dashboard-wall .team-preview-compact .preview-rows .preview-row{min-height:45px}
+
+/* Source values remain exact; bars show relative share, never a winner. */
+.stat-comparison-row{padding:9px 0;border-top:1px solid #314637;min-width:0}
+.stat-comparison-values{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,1.2fr) minmax(0,1fr);gap:14px;align-items:center}
+.stat-comparison-values>b{font-size:25px;line-height:1.2;font-weight:650;font-variant-numeric:tabular-nums;color:#ebf2df;overflow-wrap:anywhere}
+.stat-comparison-values>b:last-child{text-align:right}
+.stat-comparison-values>span{text-align:center;font-size:16px;line-height:1.2;color:#aebfb0}
+.stat-share-bar{display:flex;height:4px;overflow:hidden;margin-top:7px;background:#314637;border-radius:2px}
+.stat-share-bar>i{display:block;height:100%;flex-shrink:0}
+.stat-share-bar>i+i{box-shadow:inset 1px 0 #121b18}
+.dashboard-wall .center-stats-grid,.dashboard-wall .stats-only .center-stats-grid{display:flex;flex-direction:column;gap:0;padding-top:8px}
+.dashboard-wall .center-stats-grid>.stat-comparison-row{border-left:0;border-bottom:0;padding:6px 0}
+.dashboard-wall .center-stats-grid .stat-comparison-values>b{font-size:23px}
+.dashboard-wall .center-stats-grid .stat-comparison-values>span{font-size:14px}
+.dashboard-wall .center-stats{padding-top:12px}
+.dashboard-wall .stats-only .center-stats-grid>.stat-comparison-row{padding:18px 0}
+.dashboard-wall .stats-only .stat-comparison-values>b{font-size:35px}
+.dashboard-wall .stats-only .stat-comparison-values>span{font-size:21px}
+.dashboard-wall .team-matchup-preview .preview-rows .stat-comparison-row{padding:9px 0}
+.dashboard-wall .team-preview-compact .preview-rows .stat-comparison-row{padding:6px 0}
+.dashboard-wall .team-preview-compact .stat-comparison-values>b{font-size:24px}
+.dashboard-wall .team-preview-compact .stat-comparison-values>span{font-size:15px}
+
+.stat-share-bar{outline:1px solid #73827580;outline-offset:0}
+.dashboard-wall .live-panel:not(.stats-only) .center-stats-grid>.stat-comparison-row{padding:3px 0}
+.dashboard-wall .live-panel:not(.stats-only) .stat-comparison-values>b{font-size:22px;line-height:1.15}
+.dashboard-wall .live-panel:not(.stats-only) .stat-share-bar{margin-top:4px}
+
+/* One shared perspective plane keeps source endpoints, replay paths, markers,
+   yard lines and branding in the same coordinate system. No tracking invented. */
+.dashboard-wall .football-surface .football-field-scene{position:relative;display:flex;align-items:center;justify-content:center;min-height:280px;flex:1;perspective:650px;perspective-origin:50% 35%;isolation:isolate}
+.dashboard-wall .football-surface .football-field-plane{display:block;width:100%;height:auto;min-height:0;max-height:350px;flex:none;overflow:visible;transform:rotateX(42deg) scale(.86);transform-origin:50% 55%;backface-visibility:hidden}
+
+.football-surface .football-field-scene .field-redzone-badge{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:2;background:#b4232c;color:#fff;padding:8px 17px;border-radius:5px;font-size:18px;line-height:1.2;font-weight:850;letter-spacing:1px;white-space:nowrap}
+
+/* Only the comparison/leader content rotates. Moneylines and analyst badges
+   stay in normal flow beneath it, without an expanding blank moneyline area. */
+.stat-rotator{display:grid;min-width:0;flex:none}
+.stat-rotator>.stat-pane{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 200ms cubic-bezier(.23,1,.32,1),visibility 200ms}
+.stat-rotator>.stat-pane-active{opacity:1;visibility:visible;pointer-events:auto}
+.season-leader-pane{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:10px 0}
+.season-leader-pane h4{font-size:18px;font-weight:650;color:#c5f66b;margin:0;text-align:center;line-height:1.25}
+.season-leader-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.season-leader{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.season-leader>div{min-width:0}
+.season-leader span{display:block;font-size:13px;color:#aebfb0;line-height:1.2}
+.season-leader strong{display:block;font-size:27px;line-height:1.2;font-weight:650;margin-top:5px;overflow-wrap:anywhere}
+.season-leader>b{font-size:32px;font-weight:650;font-variant-numeric:tabular-nums;flex:none;color:#ebf2df}
+.season-leader-pane>p{font-size:12px;line-height:1.3;color:#aebfb0;margin:0;text-align:center}
+.center-stats .season-leader-pane{gap:5px;padding:4px 0}
+.center-stats .season-leader-pane h4{font-size:16px}
+.center-stats .season-leader-pair{gap:24px}
+.center-stats .season-leader strong{font-size:20px;margin-top:2px}
+.center-stats .season-leader>b{font-size:25px}
+.center-stats .season-leader-pane>p{font-size:11px}
+.dashboard-wall .team-matchup-preview{height:auto;min-height:0;align-self:flex-start;padding-bottom:18px}
+.dashboard-wall .team-matchup-preview .preview-moneyline{margin-top:8px}
+.dashboard-wall .team-matchup-preview .preview-moneyline .preview-row{min-height:0;padding-top:8px;padding-bottom:8px}
+.dashboard-wall .team-matchup-preview .preview-moneyline-source{margin-top:4px}
+@media(prefers-reduced-motion:reduce){.stat-rotator>.stat-pane{transition:none}}
+
+.dashboard-wall>.support-grid.has-team-preview{flex:0 0 auto}
+
+/* Eight verified comparisons fit in the space freed by the duplicate market.
+   Keep the approved type and logos; tighten only row padding. */
+.dashboard-wall .team-matchup-preview.extended-comparison .preview-rows .stat-comparison-row{padding:6px 0}
+.dashboard-wall .team-matchup-preview.extended-comparison .stat-comparison-values>b{font-size:25px}
+.dashboard-wall .team-matchup-preview.extended-comparison .stat-comparison-values>span{font-size:16px}
+
+/* Position-matched season comparisons reuse the established team colours and
+   stat bars. A missing portrait keeps the player's initials in the same frame. */
+.position-season-pane{justify-content:flex-start;gap:7px;padding:8px 0}
+.season-player-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.season-player{display:flex;align-items:center;gap:14px;min-width:0}
+.season-player:last-child{flex-direction:row-reverse;text-align:right}
+.season-player>div{min-width:0;flex:1}
+.season-player span:not(.player-photo):not(.player-initials){display:block;font-size:14px;line-height:1.2;color:#aebfb0}
+.season-player strong{display:block;font-size:27px;line-height:1.15;font-weight:650;margin-top:5px;overflow-wrap:anywhere}
+.dashboard-wall .season-player .player-photo{width:98px;height:82px;border:0;border-radius:6px;background:#23352b}
+.season-player .player-initials{font-size:24px}
+.season-player-stats{min-width:0}
+.position-season-pane .stat-comparison-row{padding:6px 0}
+.position-season-pane>p{font-size:12px;line-height:1.3;margin:0;text-align:center}
+.position-season-pane .season-player-source{color:#98ad9e}
+.dashboard-wall .center-stats .position-season-pane{gap:4px;padding:3px 0}
+.center-stats .season-player-pair{gap:24px}
+.center-stats .season-player{gap:10px}
+.dashboard-wall .center-stats .season-player .player-photo{width:66px;height:54px}
+.center-stats .season-player strong{font-size:21px;margin-top:2px}
+.center-stats .season-player span:not(.player-photo):not(.player-initials){font-size:12px}
+.dashboard-wall .live-panel:not(.stats-only) .season-player-stats .stat-comparison-row{padding:2px 0}
+.dashboard-wall .live-panel:not(.stats-only) .season-player-stats .stat-comparison-values>b{font-size:20px;line-height:1.1}
+.dashboard-wall .live-panel:not(.stats-only) .season-player-stats .stat-comparison-values>span{font-size:13px;line-height:1.15}
+.dashboard-wall .live-panel:not(.stats-only) .season-player-stats .stat-share-bar{height:3px;margin-top:3px}
+.center-stats .position-season-pane>p{font-size:11px}
+.dashboard-wall .stats-only .season-player .player-photo{width:132px;height:110px}
+.dashboard-wall .stats-only .season-player strong{font-size:31px}
+.dashboard-wall .stats-only .position-season-pane{gap:14px}
+.dashboard-wall .stats-only .position-season-pane .stat-comparison-row{padding:12px 0}
+.dashboard-wall .stats-only .position-season-pane .stat-comparison-values>b{font-size:32px}
+.dashboard-wall .stats-only .position-season-pane .stat-comparison-values>span{font-size:19px}
+
+/* In the live game center, group metrics in two columns so the extra season
+   context does not displace the playing field or the recent play history. */
+.dashboard-wall .live-panel:not(.stats-only) .season-player-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.dashboard-wall .live-panel:not(.stats-only) .season-player-stats .stat-comparison-values{grid-template-columns:minmax(0,1fr) minmax(130px,1.3fr) minmax(0,1fr);gap:8px}
+.dashboard-wall .live-panel:not(.stats-only) .season-player-stats .stat-comparison-row:last-child:nth-child(odd){grid-column:1/-1}
+
+.dashboard-wall.has-playlist-ticker .live-panel:not(.stats-only) .season-player-stats{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}
+.dashboard-wall.has-playlist-ticker .live-panel:not(.stats-only) .season-player-stats .stat-comparison-values{grid-template-columns:minmax(0,1fr) minmax(100px,1.3fr) minmax(0,1fr);gap:5px}
+.dashboard-wall.has-playlist-ticker .live-panel:not(.stats-only) .season-player-stats .stat-comparison-row:last-child:nth-child(odd){grid-column:auto}
+
+/* Identity occupies the same large preview slots on every page. */
+.preview-team-logo.has-logo>span{visibility:hidden}
+.preview-team-logo.has-logo.image-missing>span{visibility:visible}
+.team-matchup-preview .position-season-pane{padding:0;gap:7px}
+/* ESPN's landscape headshot canvas has transparent side padding. Fill the
+   shared square by height instead of shrinking the entire canvas to its width.
+   Top alignment preserves the head; only the side/shoulder framing is cropped.
+   Scope this to scheduled player comparisons, never UFC or live thumbnails. */
+.team-matchup-preview .preview-player-headings .player-photo{background:transparent;border:0;border-radius:0;box-shadow:none}
+.team-matchup-preview .preview-player-headings .player-photo img{object-fit:cover;object-position:center top}
+.team-matchup-preview .preview-player-headings strong,.team-matchup-preview .preview-player-headings small{max-width:100%;overflow-wrap:anywhere}
+.team-matchup-preview .preview-player-headings small{color:#d4e2d8;font-size:16px;line-height:1.2}
+/* Names inherit the same typography and image-to-name gap as team headings. */
+
+/* Broadcast-style preview metrics stay in one vertical stack. The existing
+   two values frame a single rounded team-colour bar, with its label above.
+   Numeric colour is neutral: a larger value is not always a better result. */
+.team-matchup-preview .season-player-stats{display:block}
+.dashboard-wall .team-matchup-preview .stat-comparison-row{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr) minmax(96px,auto);grid-template-rows:auto auto;column-gap:18px;row-gap:5px;align-items:center;padding:6px 0;border-top-color:#93a99124}
+.dashboard-wall .team-matchup-preview .stat-comparison-values{display:contents}
+.dashboard-wall .team-matchup-preview .stat-comparison-row .stat-comparison-values>b{grid-row:1 / 3;align-self:end;font-size:30px;line-height:1.1;font-weight:800;font-style:italic;color:#ebf2df;font-variant-numeric:tabular-nums;white-space:nowrap;overflow-wrap:normal}
+.dashboard-wall .team-matchup-preview .stat-comparison-values>b:first-child{grid-column:1;text-align:left}
+.dashboard-wall .team-matchup-preview .stat-comparison-values>b:last-child{grid-column:3;text-align:right}
+.dashboard-wall .team-matchup-preview .stat-comparison-values>span{grid-column:2;grid-row:1;align-self:end;font-size:16px;line-height:1.2;font-weight:650;letter-spacing:.65px;text-transform:uppercase;color:#b4c4ba}
+.dashboard-wall .team-matchup-preview .stat-share-bar{grid-column:2;grid-row:2;height:16px;margin:0;border-radius:999px;background:#28382e;outline:1px solid #afc3b02e;outline-offset:0;box-shadow:inset 0 1px 0 #ffffff1a}
+.dashboard-wall .team-matchup-preview .stat-share-bar>i{box-shadow:inset 0 1px 0 #ffffff26}
+.dashboard-wall .team-matchup-preview .stat-share-bar>i+i{box-shadow:inset 2px 0 #141e1970,inset 0 1px 0 #ffffff26}
+
+/* Recolour only the Rams end-zone artwork, retaining the loaded image mask. */
+.endzone-rams-yellow .surface-brand-image{filter:brightness(0) saturate(100%) invert(85%) sepia(95%) saturate(2375%) hue-rotate(354deg) brightness(102%) contrast(106%)}

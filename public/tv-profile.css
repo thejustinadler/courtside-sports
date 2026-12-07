@@ -1,0 +1,128 @@
+/* Explicit television layout. No rule applies to the default browser display. */
+body.tv-profile .dashboard-wall{padding:0 24px 24px;gap:16px}
+body.tv-profile .dashboard-wall .live-panel,
+body.tv-profile .dashboard-wall .matchup-preview{padding:22px 24px}
+body.tv-profile .dashboard-wall .section-heading h3{font-size:32px;line-height:36px}
+body.tv-profile .dashboard-wall .section-heading>span{font-size:14px;letter-spacing:1px}
+body.tv-profile .dashboard-wall .preview-start{font-size:23px;line-height:28px}
+body.tv-profile .dashboard-wall .team-matchup-preview .preview-team-headings{min-height:230px;gap:36px;margin:8px 0}
+body.tv-profile .dashboard-wall .team-matchup-preview .preview-team-logo,
+body.tv-profile .dashboard-wall .team-matchup-preview .preview-player-headings .player-photo{width:168px;height:168px;min-height:168px}
+body.tv-profile .dashboard-wall .team-matchup-preview .preview-team-headings strong{font-size:30px;line-height:33px}
+body.tv-profile .dashboard-wall .team-matchup-preview .preview-player-headings small{font-size:19px;line-height:23px}
+body.tv-profile .dashboard-wall .team-matchup-preview .stat-comparison-values>b{font-size:36px;line-height:40px}
+body.tv-profile .dashboard-wall .team-matchup-preview .stat-comparison-values>span{font-size:20px;line-height:24px}
+body.tv-profile .dashboard-wall .team-matchup-preview .stat-comparison-row{padding:7px 0}
+body.tv-profile .dashboard-wall .team-matchup-preview .position-season-pane>p{font-size:15px;line-height:19px}
+body.tv-profile .dashboard-wall .team-matchup-preview .preview-note{font-size:16px;line-height:20px}
+/* Keep the same maximum-height stage for complete, sparse and expired data. */
+body.tv-profile .ufc-preview-stage{height:640px;flex-basis:640px}
+body.tv-profile .ufc-preview-division{font-size:19px;line-height:22px}
+body.tv-profile .ufc-fighter-portrait{width:228px;height:228px;min-height:228px}
+body.tv-profile .ufc-fighter-identity{padding-top:8px;min-height:96px}
+body.tv-profile .ufc-fighter-identity h4{font-size:30px;line-height:32px;min-height:32px}
+body.tv-profile .ufc-fighter-identity p{font-size:18px;line-height:22px;margin-top:6px}
+body.tv-profile .ufc-preview-versus{margin-top:107px;font-size:19px}
+body.tv-profile .ufc-page-title{font-size:24px;line-height:28px;margin:3px 0 8px}
+body.tv-profile .ufc-comparison-row{min-height:42px}
+body.tv-profile .ufc-comparison-row>b{font-size:34px;line-height:38px}
+body.tv-profile .ufc-comparison-row>span{font-size:20px;line-height:24px}
+body.tv-profile .ufc-win-scope{font-size:19px;line-height:23px}
+body.tv-profile .ufc-win-row{min-height:72px}
+body.tv-profile .ufc-win-row>span{font-size:20px;line-height:24px}
+body.tv-profile .ufc-win-side>b{font-size:38px;line-height:42px;min-width:88px}
+/* Increase readable information, not the global canvas scale. */
+body.tv-profile .dashboard-wall .live-panel .center-stats-grid .stat-comparison-values>b{font-size:34px;line-height:38px}
+body.tv-profile .dashboard-wall .live-panel .center-stats-grid .stat-comparison-values>span{font-size:19px;line-height:23px}
+body.tv-profile .dashboard-wall .surface-context{font-size:23px}
+body.tv-profile .dashboard-wall .surface-context>b{font-size:28px}
+body.tv-profile .dashboard-wall .rail-heading h3{font-size:30px}
+body.tv-profile .dashboard-wall .rail-card{padding-inline:14px}
+body.tv-profile .dashboard-wall .rail-team .team-name{font-size:25px}
+body.tv-profile .dashboard-wall .rail-team .team-mark{height:54px;width:54px;flex-basis:54px}
+body.tv-profile .dashboard-wall .rail-start,
+body.tv-profile .dashboard-wall .game-scroll .rail-card-footer .rail-start{font-size:16px;line-height:20px}
+body.tv-profile .content-cards .league-card h4{font-size:28px}
+body.tv-profile .content-cards .league-card-name strong{font-size:23px}
+body.tv-profile .content-cards .league-card-row>b{font-size:26px}
+body.tv-profile .content-cards .league-card-name small,
+body.tv-profile .content-cards .league-card footer span{font-size:13px;line-height:16px}
+body.tv-profile .content-cards .has-six-rows .league-card-name strong{font-size:22px}
+body.tv-profile .content-cards .has-six-rows .league-card-row>b{font-size:24px}
+/* Eight verified team rows need less inter-row air, not omitted statistics. */
+body.tv-profile .dashboard-wall .team-matchup-preview.extended-comparison .preview-rows .stat-comparison-row{padding:1px 0}
+body.tv-profile .dashboard-wall .team-matchup-preview .position-season-pane .stat-comparison-row{padding:5px 0}
+
+/* Only the changing stats dissolve; faces and arena are siblings and stay still. */
+@media(prefers-reduced-motion:no-preference){
+  body.tv-profile #featured,body.tv-profile #support{transition:opacity 150ms ease-in-out}
+  body.tv-profile .ufc-page-rotator>.stat-pane{transition:opacity 160ms ease-out,visibility 160ms}
+}
+body.tv-profile .matchup-combat-preview .ufc-image-pending img,
+body.tv-profile .ufc-matchup-preview .ufc-image-pending img{visibility:hidden}
+body.tv-profile .matchup-combat-preview .ufc-image-pending .mark-fallback,
+body.tv-profile .ufc-matchup-preview .ufc-image-pending .ufc-portrait-fallback{display:flex}
+
+/* Broadcast identity belongs to the masthead; lime remains a live signal.
+   Use fixed tint tokens so older Fire OS WebViews need no color-mix support. */
+body.tv-profile .dashboard-wall>.featured[data-broadcast-league]{--broadcast-accent:#9cbce9;--broadcast-glow:#9cbce92b;border-top-color:var(--broadcast-accent);border-bottom-color:#293942;background:radial-gradient(ellipse at 50% 32%,var(--broadcast-glow),transparent 54%),linear-gradient(180deg,#172128,#141c21 84%)}
+body.tv-profile .dashboard-wall>.featured[data-broadcast-league="nhl"]{--broadcast-accent:#70cbe6;--broadcast-glow:#70cbe630}
+body.tv-profile .dashboard-wall>.featured[data-broadcast-league="ufc"]{--broadcast-accent:#f07c80;--broadcast-glow:#f07c8030}
+body.tv-profile .featured[data-broadcast-league] .feature-mode{color:var(--broadcast-accent);font-weight:760;letter-spacing:.10em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0}
+body.tv-profile .featured[data-broadcast-league]:not([data-broadcast-phase="inprogress"]) .status-pill{color:#c7d7e4;background:#253440}
+body.tv-profile .featured[data-broadcast-league]:not([data-broadcast-phase="inprogress"]) .game-clock{color:#b8c7d0}
+body.tv-profile .dashboard-wall>.featured[data-broadcast-phase="scheduled"]>.game-detail{bottom:10px;pointer-events:none;padding:0}
+body.tv-profile .tv-preview-meta{display:flex;flex-direction:column;align-items:center;gap:5px;max-width:calc(100% - 36px)}
+body.tv-profile .tv-preview-start{color:#f3f7fa;font-variant-numeric:tabular-nums;font-size:29px;font-weight:820;letter-spacing:-.025em;line-height:1.08}
+body.tv-profile .tv-preview-context{color:#a8bac7;font-size:15px;font-weight:700;line-height:1.15;letter-spacing:.05em;text-transform:uppercase}
+body.tv-profile .dashboard-wall .featured[data-broadcast-phase="scheduled"] .featured-broadcast{height:auto;min-height:0;margin:0}
+body.tv-profile .dashboard-wall .featured[data-broadcast-phase="scheduled"] .featured-broadcast .broadcast-badge{min-height:0}
+body.tv-profile .dashboard-wall .featured[data-broadcast-phase="scheduled"] .featured-broadcast img{max-height:24px}
+body.tv-profile .dashboard-wall .support-grid>.tv-broadcast-preview{--preview-accent:#9cbce9;border-top-color:#293942;background:#151f25;color:#edf6ff}
+body.tv-profile .dashboard-wall>.featured[data-broadcast-league="nhl"]+.support-grid>.tv-broadcast-preview{--preview-accent:#70cbe6}
+body.tv-profile .dashboard-wall .support-grid>.ufc-matchup-preview.tv-broadcast-preview{--preview-accent:#f07c80}
+body.tv-profile .tv-broadcast-preview .section-heading{padding-bottom:8px}
+body.tv-profile .tv-broadcast-preview .section-heading h3,
+body.tv-profile .tv-broadcast-preview .preview-team-headings strong{color:#f3f7fa}
+body.tv-profile .tv-broadcast-preview .section-heading>span,
+body.tv-profile .tv-broadcast-preview .ufc-page-title{color:var(--preview-accent);font-weight:750}
+body.tv-profile .dashboard-wall .team-matchup-preview.tv-broadcast-preview .stat-comparison-row .stat-comparison-values>b,
+body.tv-profile .tv-broadcast-preview .ufc-comparison-row>b:not(.ufc-value-unavailable),
+body.tv-profile .tv-broadcast-preview .ufc-win-side>b:not(.ufc-win-unavailable){color:#f3f7fa;font-variant-numeric:tabular-nums;font-style:normal}
+body.tv-profile .dashboard-wall .team-matchup-preview.tv-broadcast-preview .stat-comparison-row .stat-comparison-values>span,
+body.tv-profile .tv-broadcast-preview .ufc-comparison-row>span,
+body.tv-profile .tv-broadcast-preview .ufc-win-row>span,
+body.tv-profile .tv-broadcast-preview .ufc-win-scope{color:#9eb3c1}
+body.tv-profile .tv-broadcast-preview .ufc-comparison-row,
+body.tv-profile .tv-broadcast-preview .ufc-win-row{border-color:#34444c}
+
+/* Horizontal full bleed: backgrounds reach the physical canvas edges while
+   content retains a safe inset. Bottom clearance and all scaling stay intact. */
+body.tv-profile .dashboard-wall{padding-inline:0}
+body.tv-profile .dashboard-wall>.featured,
+body.tv-profile .dashboard-wall .support-grid>.panel{border-radius:0;border-left-width:0;border-right-width:0}
+body.tv-profile .dashboard-wall .featured .feature-top{padding-inline:24px}
+body.tv-profile .dashboard-wall .featured .matchup{padding-inline:24px}
+body.tv-profile .dashboard-wall .rail-heading{padding-inline:24px}
+body.tv-profile .dashboard-wall .rail-card{border-radius:0;padding-inline:24px}
+body.tv-profile .dashboard-wall .league-card-slot:first-child>.league-card{border-top-left-radius:0;border-bottom-left-radius:0;border-left-width:0;padding-left:24px}
+body.tv-profile .dashboard-wall .league-card-slot:last-child>.league-card{border-top-right-radius:0;border-bottom-right-radius:0;border-right-width:0;padding-right:24px}
+body.tv-profile .dashboard-wall .rail-viewport{border-radius:0}
+
+/* Only the leaderboard background uses the TV's 24px bottom clearance.
+   Cancel out the extra height in flex layout so every section above stays put. */
+body.tv-profile .dashboard-wall>.content-ticker.content-cards{
+  height:424px;min-height:424px;flex-basis:424px;margin-bottom:-24px;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card{
+  border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:39px;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card.has-six-rows{padding-bottom:37px}
+
+/* Keep the TV masthead uncluttered. Upcoming metadata is centered below the matchup. */
+body.tv-profile .dashboard-wall>.featured[data-broadcast-league] .feature-top .game-status{display:none}
+body.tv-profile .dashboard-wall>.featured[data-broadcast-phase="scheduled"] .feature-top .league-mark{top:96px}
+body.tv-profile .dashboard-wall>.featured[data-broadcast-phase="scheduled"][data-broadcast-league="ufc"] .feature-top .league-mark{top:118px}
+body.tv-profile .dashboard-wall>.featured[data-broadcast-phase="scheduled"] .matchup>.game-clock{margin-bottom:46px}
+body.tv-profile .dashboard-wall>.featured[data-broadcast-phase="scheduled"]>.game-detail{bottom:31px}
+body.tv-profile .dashboard-wall>.featured[data-broadcast-phase="scheduled"] .tv-preview-meta{gap:8px}

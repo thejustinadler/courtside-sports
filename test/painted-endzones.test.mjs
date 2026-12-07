@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {renderSurface} from '../lib/live-view.mjs';
+import {normalizeScoreboard} from '../lib/espn.mjs';
+const team=(id,location,name,abbreviation,color,alternateColor,logo)=>({id,location,name,displayName:location+' '+name,abbreviation,color,alternateColor,logo});
+const pit=team('23','Pittsburgh','Steelers','PIT','000000','FFB612','https://a.espncdn.com/i/teamlogos/nfl/500/pit.png');
+const hou=team('34','Houston','Texans','HOU','03202F','A71930',null);
+const nyg=team('19','New York','Giants','NYG','0B2265','A71930',null);
+const nyj=team('20','New York','Jets','NYJ','125740','FFFFFF',null);
+const den=team('7','Denver','Broncos','DEN','FB4F14','002244',null);
+const army=team('349','Army','Black Knights','ARMY','000000','D4BF91',null);
+const navy=team('2426','Navy','Midshipmen','NAVY','00205B','C5B783',null);
+const texas=team('251','Texas','Longhorns','TEX','BF5700','FFFFFF',null);
+const boise=team('68','Boise State','Broncos','BSU','0033A0','D64309',null);
+const g=(id,away,home,league='NFL',neutralSite,venue='MetLife Stadium',title='Fixture')=>normalizeScoreboard({events:[{id,name:title,competitions:[{id,date:'2026-12-07T00:00Z',neutralSite,venue:{fullName:venue},status:{type:{state:'in'}},competitors:[{homeAway:'home',id:home.id,team:home,score:'0'},{homeAway:'away',id:away.id,team:away,score:'0'}]}]}]},league,'2026-12-07T00:04Z').at(0);
+const ids=html=>[...html.matchAll(/data-endzone-team="([^"]*)"/g)].map(m=>m[1]);
+test('Pittsburgh follows the approved painted field with compact logos and larger lettering',()=>{
+ const html=renderSurface(g('1',hou,pit));
+ assert.deepEqual(ids(html),['23','23']);
+ assert.equal((html.match(/class="surface-brand-image"/g)||[]).length,2);
+ assert.equal((html.match(/fill="#20242a"/g)||[]).length,2);
+ assert.equal((html.match(/stroke="#efb844"/g)||[]).length,2);
+ assert.equal((html.match(/>STEELERS<\/text>/g)||[]).length,2);
+ assert.doesNotMatch(html,/>PITTSBURGH STEELERS<\/text>/);
+ assert.match(html,/viewBox="30 20 740 250"/);
+ assert.match(html,/M40 28V254|M100 28V254/);
+});
+test('same venue succession uses the competition, never venue or inferred playoff neutrality',()=>{
+ const cases=[g('2',hou,nyg),g('3',army,navy,'NCAAF',true),g('4',den,nyj),g('5',boise,texas,'NCAAF',false,'DKR','College Football Playoff')];
+ assert.deepEqual(cases.map(x=>ids(renderSurface(x))),[['19','19'],['349','2426'],['20','20'],['251','251']]);
+ assert.match(renderSurface(cases[1]),/>ARMY<\/text>.*>NAVY<\/text>/);
+ assert.match(renderSurface(cases[3]),/>TEXAS<\/text>/);
+ assert.deepEqual(ids(renderSurface(g('6',army,navy,'NCAAF','true'))),['2426','2426']);
+});
+test('wordmark-only fallback stays centered and field overlays are unmoved',()=>{
+ const game=g('7',hou,{...pit,logo:'https://unsafe.invalid/fake.png'});
+ game.liveDetails={fieldState:{gameId:game.id,spot:{teamId:'23',x:12},down:1,distance:10,phase:'scrimmage'}};
+ const html=renderSurface(game);
+ assert.doesNotMatch(html,/unsafe\.invalid|class="surface-brand-image"/);
+ assert.match(html,/class="endzone-wordmark" x="0"/);
+ assert.match(html,/class="reported-ball persistent-football-ball"[^>]*translate\(172 142\)/);
+ assert.match(html,/class="line-of-scrimmage" d="M172 34V248"/);
+});

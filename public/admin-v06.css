@@ -1,0 +1,96 @@
+/* v0.6 controller: compact tabbed remote, independent of TV layout. */
+.admin-main{padding-top:28px;align-items:start;gap:64px}.admin-header{padding-top:23px;padding-bottom:23px}.controller{min-width:0}.controller-tabs{display:flex;gap:5px;padding:5px;background:#131b17;border:1px solid var(--line);border-radius:11px;margin-bottom:20px}.controller-tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:650;min-height:44px}.controller-tabs button[aria-selected="true"]{background:#30432a;color:var(--lime)}.controller-tabs button:focus-visible{outline:2px solid var(--lime);outline-offset:1px}.controller-panel{min-width:0}.controller-panel:focus-visible{outline:1px solid var(--lime);outline-offset:5px}.controller-panel .control-card{margin-top:12px}.controller-panel .control-card:first-child{margin-top:0}.controller-panel h2{font-size:20px;letter-spacing:-.4px}.picker-intro{margin-top:0}.selected-game{background:#25351e;border:1px solid #536e36;border-radius:9px;padding:15px;margin:18px 0 23px;line-height:1.5}.selected-game .eyebrow{font-size:9px;display:block;margin-bottom:7px}.selected-game b{font-size:15px;display:block}.selected-game small{font-size:11px;color:var(--muted);display:block;margin-top:5px}.picker-filters{display:flex;gap:20px;align-items:center;margin-top:14px}.picker-filters .field-label{flex:1;margin:0;font-size:11px}.picker-filters select{display:block;width:100%;padding:11px;margin-top:7px;background:#0e1510;border:1px solid #3d4a3d;color:var(--white);border-radius:7px;font-size:12px}.picker-favorite{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--muted);padding-top:17px}.picker-favorite input{accent-color:var(--lime);width:18px;height:18px}.controller-panel .section-heading{margin:22px 0 13px}.controller-panel .section-heading>span{font-size:10px;color:var(--muted)}.game-option{justify-content:space-between}.game-option.is-selected,.upcoming-card.is-selected{border-color:#91b55b;background:#25351e}.game-option .game-choice{cursor:default}.game-option .select-upcoming{flex-shrink:0}.select-upcoming[aria-pressed="true"]{background:var(--lime);color:#18220b;border-color:var(--lime)}.controller-panel .upcoming-admin{margin-top:22px;padding-top:0}.controller-diagnostics>h2{margin:28px 0 16px}.controller-diagnostics .admin-notice{margin-bottom:16px}.controller-diagnostics .feed-explainer{margin-top:18px}.controller-panel .setup-card{margin-top:24px}.preview-column{position:sticky;top:24px}.preview-caption{margin-bottom:0}.controller-panel .league-filter{flex-wrap:wrap}.controller-panel .league-chip{min-width:65px}.save-bar{backdrop-filter:blur(12px)}
+@media(min-width:721px){.controller-panel{max-height:calc(100vh - 295px);min-height:360px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#435536 transparent;padding:4px 9px 4px 1px;scrollbar-gutter:stable}.save-bar{position:relative}.preview-column{padding-top:6px}}
+@media(max-width:950px){.admin-main{gap:28px}}
+@media(max-width:720px){.admin-main{padding-top:20px}.controller-tabs{position:sticky;top:0;z-index:3;background:#131b17}.controller-tabs button{font-size:14px}.preview-column{position:static}.picker-filters{gap:10px}.picker-filters select{font-size:14px;min-height:44px}.picker-favorite{font-size:11px}.game-option{flex-wrap:wrap}.game-option .game-choice{flex-basis:65%}.game-option .select-upcoming{font-size:10px}.controller-panel .control-card{padding:17px 13px}.controller-panel .section-heading h2{font-size:20px}}
+
+/* The title belongs inside the card; native legends straddle the border. */
+.game-picker .picker-title{margin:0 0 10px;line-height:1.25;font-size:22px}.game-picker .picker-intro{margin:0 0 18px}.rotation-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.rotation-controls .field-label{margin:0;min-width:0;font-size:11px}.rotation-controls select,.rotation-controls input{display:block;width:100%;min-height:44px;min-width:0;margin-top:8px;padding:10px;background:#0e1510;border:1px solid #3d4a3d;border-radius:7px;color:var(--white);font-size:14px}.saved-pick{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #536e3666}.saved-pick>span{flex:1;min-width:0}.saved-pick b{overflow-wrap:anywhere}.saved-pick button{font-size:11px;min-height:44px;padding:8px 10px;flex-shrink:0}.selected-game{max-height:340px;overflow-y:auto}.game-picker>legend.sr-only{padding:0;margin:0;border:0}.rotation-controls+ .help{line-height:1.6}
+@media(max-width:400px){.rotation-controls select{font-size:13px}.game-picker .picker-title{font-size:21px}}
+
+/* Favorite teams: full identities, removable selections and a touch/keyboard list. */
+.favorite-picker{margin-top:24px}.favorite-label{display:flex;align-items:center;justify-content:space-between;gap:10px}.favorite-label .field-label{margin:0}.favorite-label small{color:var(--muted);font-size:11px}.favorite-selections{list-style:none;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px}.favorite-chip{display:flex;align-items:center;gap:8px;max-width:100%;border:1px solid #536e36;background:#25351e;border-radius:9px;padding-left:11px}.favorite-chip>span{min-width:0}.favorite-chip b,.favorite-option b{display:block;font-size:13px;line-height:1.4;overflow-wrap:anywhere}.favorite-chip small,.favorite-option small{display:block;color:var(--muted);font-size:10px;line-height:1.5}.favorite-chip button{min-width:44px;min-height:44px;padding:8px;border:0;background:transparent;font-size:21px;flex-shrink:0}.favorite-chip.legacy-favorite{background:#28271e;border-color:#6c6848}.favorite-picker input{font-size:16px;min-height:46px}.favorite-results{list-style:none;padding:4px;margin:7px 0 0;max-height:290px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #536e36;border-radius:9px;background:#101a12;scrollbar-width:thin}.favorite-results[hidden]{display:none}.favorite-option{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:8px 10px;cursor:pointer;border-radius:5px}.favorite-option>span:first-child{min-width:0}.favorite-option:hover,.favorite-option.is-active{background:#30432a;outline:1px solid #91b55b;outline-offset:-1px}.favorite-option.is-picked>span:last-child{color:var(--lime)}.favorite-picker .help{font-size:11px;line-height:1.6}.favorite-picker .legacy-help{color:#d3c89b}
+
+/* Equal, independently adjustable TV sync controls. Save remains explicit. */
+.sync-delay-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px}
+.sync-delay-group{min-width:0}
+.sync-delay-group>.field-label{display:block;margin:0 0 8px}
+.sync-delay-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}
+.sync-delay-stepper>button{width:44px;min-height:46px;padding:0;font-size:24px;line-height:1;border-radius:8px}
+.sync-delay-value{display:flex;align-items:center;gap:6px;min-width:0;border:1px solid #405541;border-radius:8px;padding:0 10px;background:#101a12}
+.sync-delay-value input{width:100%;min-width:0;max-width:64px;min-height:44px;border:0;background:transparent;padding:8px 0;text-align:right;font-variant-numeric:tabular-nums;font-size:16px;appearance:textfield;-moz-appearance:textfield}
+.sync-delay-value input::-webkit-inner-spin-button,.sync-delay-value input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sync-delay-value>span{font-size:12px;color:var(--muted);white-space:nowrap}
+.sync-delay-value:focus-within{outline:2px solid var(--lime);outline-offset:2px}
+#tvSyncDelay .help{margin-bottom:0;line-height:1.5}
+@media(max-width:560px){.sync-delay-groups{grid-template-columns:minmax(0,1fr);gap:18px}.sync-delay-value input{max-width:none}}
+/* Game Scroll behavior uses the same touch target and contrast as game controls. */
+#panel-scroll .field-label{display:block;min-width:0}#gameScrollMode{display:block;width:100%;min-width:0;min-height:46px;margin-top:8px;padding:10px;background:#0e1510;border:1px solid #3d4a3d;border-radius:7px;color:var(--white);font-size:14px}#gameScrollMode:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+/* Games-only batch controls. Keep unavailable counts explicit and selectable
+   so a refresh cannot silently change the user's one-time sports choices. */
+.bulk-today{margin:20px 0;padding:16px;border:1px solid var(--line,#35463a);border-radius:12px;background:#101a13}
+.bulk-today h2{margin:0 0 8px;font-size:17px}
+.bulk-today-sports{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.bulk-sport{display:flex;align-items:center;gap:10px;flex:1;min-width:105px;min-height:54px;padding:10px;border:1px solid #46604c;border-radius:8px;cursor:pointer}
+.bulk-sport input{width:20px;height:20px;flex:none;accent-color:var(--green,#b5f296)}
+.bulk-sport span{display:grid;gap:4px}.bulk-sport small{font-size:12px;color:#c4d0c6}
+.bulk-sport.is-unavailable{border-style:dashed}.bulk-sport.is-unavailable small{color:#efc587}
+#addTodayGames,.remove-all-games{min-height:44px;padding:10px 14px}.remove-all-games{margin-bottom:12px}
+#bulkTodayAvailability:empty{display:none}
+
+/* Games is the remote: lineup summary, filters and actions precede options. */
+.admin-body{--remote-accent:#a2efd8;--remote-quiet:#abc2c9;--remote-border:#304b54}
+.admin-header>.text-link{color:var(--remote-accent);border:1px solid var(--remote-border);border-radius:8px;padding:8px 10px;text-decoration:none}
+#panel-game .game-picker{background:#101a20;border-color:#2a4049;padding:14px}
+#panel-game .lineup-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:#172930;border:1px solid #35525c;border-radius:11px;margin-bottom:12px}
+.lineup-card>div{min-width:0}.lineup-card .eyebrow{display:block;color:var(--remote-accent);font-size:10px;margin-bottom:4px}.lineup-card strong{font-size:15px;display:block;overflow-wrap:anywhere}.lineup-card .help{display:block;margin-top:3px;color:var(--remote-quiet);font-size:11px}
+.lineup-card button{border:1px solid #486570;min-height:40px;padding:6px 10px;font-size:12px;white-space:nowrap;background:transparent;color:#d6e6ea}
+#panel-game .selected-game{margin:0 0 12px}
+#panel-game #upcomingSearch{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--remote-border);border-radius:9px;background:#0d171d;color:#edf7f7;font-size:16px}
+#panel-game .picker-filters{margin-top:9px}
+.picker-sports{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.picker-sports button{padding:4px 9px;min-height:34px;border:1px solid var(--remote-border);border-radius:18px;font-size:11px;color:var(--remote-quiet);background:transparent}
+.picker-sports button[aria-pressed=true]{color:#142923;background:var(--remote-accent);border-color:var(--remote-accent);font-weight:750}
+#panel-game .section-heading{margin:15px 0 4px;gap:10px}#panel-game .section-heading h2{margin:0;font-size:16px}#panel-game .section-heading>span{color:var(--remote-quiet);font-size:11px;text-align:right}
+#panel-game .games-list{display:block}#panel-game .upcoming-admin{margin-top:12px}
+#panel-game .compact-game{display:flex;align-items:center;gap:9px;min-height:56px;padding:6px 0;margin:0;border:0;border-radius:0;background:transparent;border-bottom:1px solid #293d46;flex-wrap:nowrap}
+#panel-game .compact-upcoming{background:transparent;border:0;padding:0;margin:0;border-radius:0}
+.compact-game-league{background:#1e3a46;color:#d0edf4;min-width:35px;font-weight:800;font-size:9px;border-radius:6px;flex:none;padding:7px 5px;text-align:center}
+.compact-game-league[data-league=NFL]{background:#263b56}.compact-game-league[data-league=UFC]{background:#352e49;color:#e6d0f5}
+.compact-game-copy{flex:1;min-width:0}.compact-game-copy>b{font-size:13px;line-height:1.25;display:block;overflow-wrap:anywhere}.compact-game-copy>small{display:block;color:var(--remote-quiet);font-size:11px;margin-top:3px;line-height:1.25}
+#panel-game .select-upcoming{padding:6px 8px;border-radius:8px;min-width:56px;min-height:44px;font-size:11px;white-space:nowrap;background:var(--remote-accent);color:#142923;border:1px solid transparent;flex-shrink:0}
+#panel-game .select-upcoming[aria-pressed=true]{background:transparent;color:var(--remote-accent);border-color:#315851}
+#panel-game .select-upcoming.is-queued{background:#493c24;color:#ffdc96;border-color:#7a663f}
+#panel-game .compact-empty{margin:8px 0;color:var(--remote-quiet);font-size:12px}
+#panel-game .compact-game-details:empty{display:none}
+#panel-game .compact-game-details{font-size:11px;margin:0 0 4px;padding-inline-start:44px}
+#panel-game .compact-game-details .bout-list{margin:3px 0 7px}
+#panel-game .recent-games>summary,#panel-game .lineup-more>summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;color:var(--remote-quiet);font-size:12px;font-weight:700}
+#panel-game .lineup-more{margin-top:8px;border-top:1px solid #30444b}
+#panel-game .lineup-more[open]>summary{margin-bottom:8px}
+#panel-game #moreUpcoming{margin-top:8px}
+#save{background:var(--remote-accent);color:#142923}
+.refresh-control{font-size:11px}
+@media(max-width:720px){
+ .admin-header{padding-top:13px;padding-bottom:13px}
+ .admin-main{padding-top:9px}.controller-tabs{margin-bottom:8px}
+ .controller-tabs button{font-size:clamp(10px,3.1vw,13px);padding-inline:4px}
+ #panel-game .game-picker{padding:11px}
+ .admin-main .preview-column{display:none}
+ .save-actions{gap:6px}.save-actions button{padding-inline:7px;font-size:11px}.save-actions .refresh-control{padding-inline:7px;font-size:10px}
+}
+
+/* Frequently used settings first; diagnostics and orientation remain available. */
+.settings-utilities{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:9px}
+#panel-settings .settings-utilities>.section-heading{margin:0 0 7px}
+#panel-settings .settings-utilities>.section-heading h2{font-size:15px}
+.settings-utilities #sourceStatus{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;gap:8px;padding:7px 9px;font-size:12px}
+.settings-utilities #sourceStatus>span{color:var(--muted)}
+.settings-utilities>.text-link{display:inline-block;margin-top:6px;font-size:12px}
+.controller-troubleshooting>summary{cursor:pointer;min-height:40px;align-content:center;font-size:13px;font-weight:720}
+.controller-troubleshooting #favoriteDirectoryStatus{font-size:11px}
+
+#fantasyConnections details{margin-top:12px;padding:10px 12px;border:1px solid #34483e;border-radius:8px}#fantasyConnections summary{cursor:pointer;font-size:15px;font-weight:720}#fantasyConnections summary span{color:#a8beaf;font-size:12px}#fantasyConnections button{margin-top:7px}
+
+#fantasyConnections[hidden], label:has(#bottomPanel)[hidden]{display:none!important}

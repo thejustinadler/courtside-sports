@@ -1,0 +1,7 @@
+# Data and artwork
+
+`DATA_PROVIDER=sample` is the default. It uses illustrative events and no provider credentials. `espn` uses unofficial runtime sports feeds and is best-effort; it can miss games or fields and may break without notice. A legacy `thesportsdb` schedule adapter is not equivalent to the live ESPN mode. The installed code and its license don't grant use of those services. Review provider terms before enabling a live feed or distributing any output.
+
+Some optional runtime integrations use the relevant provider directly: ESPN, TheSportsDB, UFC, Matchroom, TBRB, Polymarket, Sleeper and Yahoo. Coverage and terms differ. Market data is informational; no trades or bets are placed. Boxing doesn't offer verified automatic round-by-round tracking. The release does not bundle captured league rankings, athlete/boxer photos, broadcaster and promotion logos, venue photography, or personal-use licensed image packs. Where the display supports it, unavailable art falls back to labels, placeholders or rendered surfaces. Source-supplied media URLs are not redistributed image files and may have separate usage and privacy implications.
+
+The small team directory contains normalized identifiers and names used by the picker, not provider score or commentary payloads. Names identify their subject and do not denote endorsement. Don't publish a cache, a private settings directory, or a screenshot taken from a connected account.

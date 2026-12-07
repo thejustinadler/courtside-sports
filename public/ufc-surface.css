@@ -1,0 +1,54 @@
+/* Source-derived totals, approximate regions, no invented strike trajectory. */
+.ufc-strike-surface{background:#101714;margin:16px 0 8px;padding:18px 14px 12px;overflow:hidden}
+.ufc-strike-surface .ufc-fighter-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.9fr) minmax(0,1fr);gap:10px;align-items:center}
+.ufc-strike-surface .ufc-fighter{min-width:0;margin:0;text-align:center}
+.ufc-strike-surface .ufc-figure{position:relative;width:100%;height:292px}
+.ufc-strike-surface .ufc-stance,.ufc-strike-surface .ufc-silhouette{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.ufc-strike-surface .ufc-silhouette{fill:#53655b}
+.ufc-strike-surface .has-stance .ufc-silhouette{opacity:0}
+.ufc-strike-surface .image-missing .ufc-silhouette{opacity:1}
+.ufc-strike-surface .ufc-stance-fallback{position:absolute;bottom:8px;left:0;right:0;font-size:13px;color:#d9e1d9;background:#101714d9;padding:4px}
+.ufc-strike-surface .has-stance:not(.image-missing) .ufc-stance-fallback{display:none}
+.ufc-strike-surface .ufc-fighter figcaption{font-size:19px;line-height:1.25;font-weight:650;margin-top:10px;min-height:44px;overflow-wrap:anywhere}
+.ufc-strike-surface .ufc-strike-totals{text-align:center;align-self:center;font-variant-numeric:tabular-nums}
+.ufc-strike-surface .ufc-strike-totals h4{font-size:20px;line-height:1.15;margin:0;color:#edf2e9}
+.ufc-strike-surface .ufc-strike-totals>p{font-size:13px;color:#b7c2b8;margin:8px 0 20px}
+.ufc-strike-surface .ufc-region-row{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;padding:11px 0;gap:5px}
+.ufc-strike-surface .ufc-region-row:nth-of-type(2){background:#19231c}
+.ufc-strike-surface .ufc-region-row b{font-size:27px;font-weight:700;color:#edf2e9}
+.ufc-strike-surface .ufc-region-row span{font-size:15px;color:#bdcabe}
+.ufc-strike-surface .ufc-strike-totals>small{display:block;font-size:13px;color:#a0afa3;margin-top:17px}
+.ufc-strike-surface .ufc-strike-note{margin:13px 0 0;text-align:center;font-size:13px;line-height:1.45;color:#b2c0b5}
+.ufc-strike-surface .ufc-hit-region{position:absolute;pointer-events:none;left:50%;border-radius:50%;background:#e8b96980;transform:translateX(-50%);animation:ufc-region-flash 1200ms cubic-bezier(.23,1,.32,1) both}
+.ufc-strike-surface .ufc-hit-head{top:2%;width:32%;height:20%}
+.ufc-strike-surface .ufc-hit-body{top:25%;width:45%;height:29%}
+.ufc-strike-surface .ufc-hit-leg{top:58%;width:53%;height:37%}
+.ufc-strike-surface .ufc-hit-region>span{position:absolute;right:-12px;top:5px;background:#e8b969;color:#1b211b;font-size:18px;font-weight:800;padding:3px 6px;border-radius:4px}
+@keyframes ufc-region-flash{0%{opacity:0}15%,45%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ufc-strike-surface .ufc-hit-region{animation:none;display:none}}
+
+/* Live-only cumulative portrait tint; verified artwork masks, no hit flashes. */
+.ufc-live-surface{padding-top:12px;padding-bottom:10px}
+.ufc-live-surface .ufc-fighter-grid{grid-template-columns:minmax(0,1fr) minmax(170px,.72fr) minmax(0,1fr)}
+.ufc-live-surface .ufc-fighter{position:relative}
+.ufc-live-surface .ufc-figure{height:332px}
+.ufc-live-surface .ufc-fighter figcaption{font-size:24px;line-height:1.2;min-height:58px;margin-top:6px}
+.ufc-live-surface .ufc-strike-totals h4{font-size:21px}
+.ufc-live-surface .ufc-strike-totals>p{margin:9px 0 14px}
+.ufc-live-surface .ufc-portrait-heat{position:absolute;inset:0;pointer-events:none;display:none}
+.ufc-live-surface .ufc-portrait-heat[data-verified="true"]{display:block}
+.ufc-live-surface .image-missing .ufc-portrait-heat{display:none}
+.ufc-live-surface .ufc-heat-region{position:absolute;inset:0;pointer-events:none}
+.ufc-live-surface .ufc-portrait-heat .ufc-heat-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.ufc-live-surface [data-ufc-heat],.ufc-live-surface [data-ufc-heat-tone="red"]{transition:opacity 220ms cubic-bezier(.23,1,.32,1)}
+@media(prefers-reduced-motion:reduce){.ufc-live-surface [data-ufc-heat],.ufc-live-surface [data-ufc-heat-tone="red"]{transition:none}}
+.ufc-live-surface .ufc-taken-caption{display:block;font-size:13px;line-height:18px;font-weight:500;color:#c8d2ca;white-space:nowrap}
+.ufc-live-surface .ufc-taken-caption b{font-weight:650;font-variant-numeric:tabular-nums}
+
+/* Live landed table: use the existing gutters, never move either fighter. */
+.ufc-live-surface .ufc-strike-totals{width:calc(100% + 16px);margin-inline:-8px;min-width:0}
+.ufc-live-surface .ufc-strike-totals h4{font-size:28px;line-height:1.15}
+.ufc-live-surface .ufc-strike-totals>p{font-size:15px;line-height:20px;margin:9px 0 14px}
+.ufc-live-surface .ufc-region-row{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:5px;padding:11px 0}
+.ufc-live-surface .ufc-region-row b{font-size:36px;line-height:44px;min-width:0;white-space:nowrap}
+.ufc-live-surface .ufc-region-row span{font-size:20px;line-height:24px;overflow-wrap:anywhere}

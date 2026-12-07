@@ -1,0 +1,40 @@
+/* Honest, short illustrative replays; resting state always shows source results. */
+.dashboard-wall .sport-surface{min-height:300px}
+.dashboard-wall .sport-surface svg{min-height:210px;max-height:350px}
+.endzone-wordmark{letter-spacing:1.2px}
+.endzone-lockup .surface-logo-loaded .surface-brand-image{opacity:.95}
+.illustrative-route{stroke-dasharray:.025 .018;filter:drop-shadow(0 1px 2px #0009)}
+.hockey-illustrative-trail{opacity:.7;stroke-dasharray:.08 .08}
+.hockey-trail-tip{opacity:0}
+.replay-running .hockey-trail-tip{opacity:1}
+.reported-ball{filter:drop-shadow(0 2px 3px #0008)}
+.replay-callout{min-height:52px;margin:0 24px 7px;padding:8px 12px;display:flex;align-items:center;gap:15px;border-left:3px solid var(--replay-color);border-radius:0 7px 7px 0;background:#0c1713bd;flex-shrink:0;overflow:hidden}
+.replay-type{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;max-width:36%;color:#d5e8ce;flex-shrink:0}
+.replay-identity{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.replay-person{display:flex;flex-direction:column;min-width:0;gap:2px}
+.replay-person small{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#91a995;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.replay-identity strong{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e4efdf}
+.dashboard-wall .replay-identity .player-photo{width:34px;min-width:34px;height:34px;border-radius:50%;border:0}
+.replay-identity .player-initials{font-size:13px}
+.replay-gain{display:flex;align-items:baseline;gap:5px;color:#d3f794;flex-shrink:0}
+.replay-gain b{font-size:28px;font-variant-numeric:tabular-nums;line-height:1}
+.replay-gain small{font-size:10px;letter-spacing:1px}
+.replay-callout-enter{animation:replay-callout .65s ease-out both}
+.animate-hockey-event .hockey-event-ring{animation:rink-event-ring 1.6s ease-out both}
+.animate-hockey-event .hockey-event-inner{animation:rink-event-ring 1.6s .12s ease-out both;transform-box:fill-box;transform-origin:center}
+.confirmed-score-surface{animation:surface-score-glow 2.4s ease-out both}
+@keyframes replay-callout{from{transform:translateY(6px);opacity:.25;background:#375438}to{transform:translateY(0);opacity:1;background:#0c1713bd}}
+@keyframes rink-event-ring{0%{transform:scale(.3);opacity:.1}25%{opacity:1}65%{transform:scale(1.8);opacity:.7}100%{transform:scale(1);opacity:1}}
+@keyframes surface-score-glow{0%,100%{filter:none}40%{filter:drop-shadow(0 0 18px #b4ed5555)}}
+/* Both ticker strips use the same card geometry, including their height. */
+.score-rail,.score-rail.upcoming-rail{height:282px;min-height:282px}
+.rail-card,.upcoming-card-tv{width:380px}
+.rail-start{font-size:13px;margin:7px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.replay-callout-enter,.animate-hockey-event .hockey-event-ring,.animate-hockey-event .hockey-event-inner,.confirmed-score-surface{animation:none!important}.hockey-trail-tip{display:none}}
+/* Keep the scoring takeover separated from the now-equal rows. */
+.dashboard-wall .celebration{bottom:638px}
+/* Long source network names truncate inside their own badge, never a card edge. */
+.rail-broadcast .broadcasts{width:100%;min-width:0}
+.rail-broadcast .broadcast-badge{min-width:0;max-width:100%}
+.rail-broadcast .broadcast-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail-broadcast .broadcast-badge small,.rail-broadcast .broadcast-logo,.rail-broadcast .broadcast-more{flex-shrink:0}

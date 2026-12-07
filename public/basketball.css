@@ -1,0 +1,14 @@
+.court-surface{background:radial-gradient(ellipse at 50% 65%,#344047,#141f2a 72%,#111a23);overflow:hidden}
+.court-surface svg{display:block;width:100%;height:auto;max-height:31vh}
+.court-surface .court-ball-trail{filter:drop-shadow(0 0 2px #583215)}
+@media(prefers-reduced-motion:reduce){.court-surface .court-story{display:none}.court-surface .court-settled{opacity:1!important}}
+.basketball-live-panel{background:radial-gradient(ellipse at 40% 20%,#253743,#141e29 70%)!important}
+.basketball-live-panel .latest-play-banner{background:#1b2b3b}
+.basketball-rank{font-size:.64em;color:#a9d1ff}
+body.tv-profile .dashboard-wall .basketball-preview-panel .stat-pane{align-content:start}
+body.tv-profile .team-final-reveal h2{max-width:100%}
+
+/* Use the shared television Game Center height without letterboxing the court. */
+body.tv-profile .dashboard-wall .surface-game-center .court-surface-tv{height:414px;background:none}
+body.tv-profile .dashboard-wall .surface-game-center .court-surface-tv>svg{width:96%;height:100%;max-height:none;margin:auto}
+body.tv-profile .dashboard-wall.has-playlist-ticker.has-game-scroll .surface-game-center .court-surface-tv{height:290px}

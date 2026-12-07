@@ -1,0 +1,369 @@
+/* League content occupies the full featured canvas, with a separate compact rail. */
+.dashboard-wall>.playlist-featured{flex:1;min-height:0;border:1px solid #334b3a;border-radius:18px;padding:42px 34px 30px;background:radial-gradient(ellipse at 100% 0%,#3d613337,transparent 60%),#141e19;display:flex;flex-direction:column;overflow:hidden;transition:opacity 250ms cubic-bezier(.23,1,.32,1)}
+.dashboard-wall>#featured[hidden],.dashboard-wall>#support[hidden],.dashboard-wall>.playlist-featured[hidden],.dashboard-wall>.content-ticker[hidden]{display:none}
+.content-heading{display:grid;grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr);gap:20px;align-items:center;min-height:80px;flex-shrink:0}
+.content-heading .league-mark{width:180px;height:80px;justify-self:center}
+.content-heading .league-logo-image{object-fit:contain}
+.content-status{color:#a8bda9;font-size:13px;letter-spacing:1px;white-space:nowrap;justify-self:end}
+.content-status.is-held{color:#ebc486}
+.playlist-featured h1{font-size:62px;line-height:1.1;letter-spacing:-1.7px;margin:18px 0 12px;color:#f1f5ed}
+.content-season{font-size:23px;color:#a8bda9;margin:0 0 24px}
+.content-order-note{font-size:14px;color:#a8bda9;line-height:1.3;margin:0 0 12px}
+.content-table{flex:1;min-height:0}
+.content-table-heading,.content-row{display:grid;grid-template-columns:30px 57px minmax(0,1fr) repeat(4,68px);align-items:center;column-gap:12px}
+.content-nhl .content-table-heading,.content-nhl .content-row{grid-template-columns:30px 57px minmax(0,1fr) repeat(5,59px)}
+.content-leaders .content-table-heading,.content-leaders .content-row{grid-template-columns:36px 76px minmax(0,1fr) 140px}
+.content-table-heading{min-height:57px;border-bottom:1px solid #405240;padding-bottom:16px;margin-bottom:4px}
+.content-table-heading h2{grid-column:1/4;font-size:23px;letter-spacing:0;margin:0;font-weight:600;color:#c4d5bc}
+.content-table-heading>span{font-size:15px;text-align:right;color:#8fa893;letter-spacing:1px}
+.content-row{min-height:112px;border-bottom:1px solid #2b3d30;padding:17px 0}
+.content-rank{font-size:22px;color:#88a18d;text-align:center;font-variant-numeric:tabular-nums}
+.content-team-mark{position:relative;width:54px;height:54px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;background:transparent;border-radius:0}
+.content-team-mark img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;z-index:1;background:transparent;border-radius:0}
+.content-team-mark>span{font-size:13px;font-weight:750;color:#a8b99a;letter-spacing:.5px}
+.content-team-mark.has-image>span{visibility:hidden}
+.content-team-mark.image-missing>span{visibility:visible}
+.content-identity{min-width:0;display:flex;flex-direction:column;gap:10px}
+.content-identity strong{font-size:27px;line-height:1.18;font-weight:650;color:#f0f4e9;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.content-identity small{font-size:13px;color:#94ae98;line-height:1.3;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.content-stat{font-size:29px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.6px;color:#e7eddc}
+.content-stat:last-child{color:var(--lime)}
+.content-favorite{background:linear-gradient(90deg,#b4ed5512,transparent 85%)}
+.content-favorite .content-identity strong,.content-favorite-star{color:var(--lime)}
+.content-leaders .content-row{min-height:148px}
+.content-leaders .content-team-mark{width:70px;height:70px}
+.content-leaders .content-identity strong{font-size:36px}
+.content-leaders .content-identity small{font-size:19px}
+.content-leader-value{font-size:51px;letter-spacing:-1px;text-align:right;color:var(--lime);font-variant-numeric:tabular-nums}
+.content-footer{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-top:auto;padding-top:25px}
+.content-footer>div{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:8px;min-width:0}
+.content-footer b,.content-footer>div>span{font-size:15px;color:#a8bda9;font-weight:500}
+.content-footer small{grid-column:1/-1;font-size:14px;line-height:1.45;color:#8fa893;max-width:780px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.content-page{font-size:22px;color:#b4c6ad;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dashboard-wall>.content-ticker{height:142px;min-height:142px;flex-shrink:0;overflow:hidden}
+.content-ticker .rail-heading{height:26px;margin-bottom:10px}
+.content-ticker .rail-heading h3{font-size:21px}
+.content-ticker .rail-navigation>span{font-size:10px}
+.content-ticker .rail-navigation button{font-size:15px;padding:3px 9px}
+.content-ticker .rail-viewport{height:106px}
+.content-ticker .rail-card.content-ticker-card{width:480px;height:106px;padding:10px 15px 9px;border-radius:9px;gap:6px}
+.content-ticker-title{font-size:11px;color:#a5b69b;letter-spacing:.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.content-ticker-card>div{display:flex;align-items:center;gap:10px;min-width:0}
+.content-ticker-card .content-team-mark{height:32px;width:32px}
+.content-ticker-card .content-team-mark>span{font-size:9px}
+.content-ticker-card strong{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.content-ticker-card b{font-size:23px;font-variant-numeric:tabular-nums;color:var(--lime);white-space:nowrap}
+.content-ticker-card>small{font-size:10px;color:#8da18a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Only when the extra rail is shown, use the surface's existing flexible space. */
+.dashboard-wall.has-playlist-ticker{gap:18px}
+.dashboard-wall.has-playlist-ticker .sport-surface{min-height:230px}
+.dashboard-wall.has-playlist-ticker .sport-surface svg{min-height:0;max-height:290px}
+.dashboard-wall.has-playlist-ticker .recent-plays{padding-top:8px;margin-top:8px}
+.dashboard-wall.has-playlist-ticker .celebration{bottom:773px}
+@media(prefers-reduced-motion:reduce){.dashboard-wall>.playlist-featured{transition:none}}
+/* Keep every visible row and source footer inside the canvas with the extra rail. */
+.content-standings .content-row{min-height:104px;padding:10px 0}
+.content-standings .content-identity{gap:5px}
+.content-standings .content-identity strong{font-size:24px}
+.content-leaders .content-row{min-height:130px;padding:12px 0}
+/* The extra rail leaves a shorter UFC canvas. Let the portraits use the
+   remaining space while keeping fighter names, totals and the source note whole. */
+.dashboard-wall.has-playlist-ticker .ufc-strike-surface{display:flex;flex:1;flex-direction:column;min-height:300px}
+.dashboard-wall.has-playlist-ticker .ufc-strike-surface .ufc-fighter-grid{flex:1;min-height:0;align-items:stretch}
+.dashboard-wall.has-playlist-ticker .ufc-strike-surface .ufc-fighter{display:flex;flex-direction:column;min-height:0}
+.dashboard-wall.has-playlist-ticker .ufc-strike-surface .ufc-figure{height:auto;flex:1;min-height:164px}
+.dashboard-wall.has-playlist-ticker .ufc-strike-surface .ufc-fighter figcaption,.dashboard-wall.has-playlist-ticker .ufc-strike-surface .ufc-strike-note{flex-shrink:0}
+.dashboard-wall.has-playlist-ticker .ufc-strike-surface .ufc-region-row{padding-top:8px;padding-bottom:8px}
+.dashboard-wall.has-playlist-ticker .ufc-strike-surface .ufc-strike-totals>p{margin-bottom:14px}
+.dashboard-wall.has-playlist-ticker .ufc-strike-surface .ufc-strike-totals>small{margin-top:11px}
+
+/* Keep the field prominent with all three rails. The lower Game Center rows
+   share the horizontal space; source text, players, values and plays stay visible. */
+.dashboard-wall.has-playlist-ticker .surface-game-center .sport-surface{flex:1 0 auto;min-height:0}
+.dashboard-wall.has-playlist-ticker .surface-game-center .football-field-scene{height:240px;min-height:240px;flex:1 0 240px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .rink-surface>svg{height:240px;min-height:240px;flex:1 0 240px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .replay-callout{min-height:44px;padding:4px 12px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .surface-context{padding:8px 14px;font-size:20px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .surface-context>b{font-size:24px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .drive-note{margin-top:4px;font-size:13px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .player-updates{min-height:72px;padding:8px 0;gap:24px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .player-update{gap:10px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .player-update>.player-photo{width:56px;height:56px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .player-role{font-size:11px;letter-spacing:.7px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .player-update h4{font-size:20px;line-height:1.15;margin:3px 0;-webkit-line-clamp:3}
+.dashboard-wall.has-playlist-ticker .surface-game-center .player-update p{font-size:13px;line-height:1.3}
+.dashboard-wall.has-playlist-ticker .surface-game-center .players-unavailable{min-height:64px;padding:10px 0}
+.dashboard-wall.has-playlist-ticker .surface-game-center .latest-update{padding:8px 0}
+.dashboard-wall.has-playlist-ticker .surface-game-center .latest-update>p{font-size:20px;line-height:1.3;min-height:26px;margin-top:5px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .center-stats{padding:8px 0 3px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .center-stats-grid{display:flex;flex-direction:column;gap:0;padding-top:7px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .stat-comparison-values{grid-template-columns:minmax(0,1fr) minmax(180px,1.2fr) minmax(0,1fr);gap:14px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .stat-comparison-values>b{font-size:25px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .stat-comparison-values>span{font-size:16px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .recent-plays{padding-top:7px;margin-top:10px;gap:24px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .recent-plays p{font-size:14px;line-height:1.3;margin-top:4px}
+/* Situation and player details share one row. Their source order remains
+   situation, drive, players; the current play and all stats follow full-width. */
+.dashboard-wall.has-playlist-ticker .surface-game-center{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);grid-template-rows:auto minmax(min-content,1fr) auto auto auto auto auto;column-gap:24px}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.section-heading{grid-column:1/-1;grid-row:1}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.sport-surface{grid-column:1/-1;grid-row:2}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.surface-context{grid-column:1;grid-row:3;flex-direction:column;align-items:flex-start;gap:2px}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.surface-context>b{max-width:100%}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.drive-note{grid-column:1;grid-row:4}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.player-updates,.dashboard-wall.has-playlist-ticker .surface-game-center>.players-unavailable{grid-column:2;grid-row:3/5;align-self:center}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.latest-update{grid-column:1/-1;grid-row:5}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.center-stats{grid-column:1/-1;grid-row:6}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.recent-plays{grid-column:1/-1;grid-row:7}
+
+/* Reviewable fallback for viewports with no external top margin to reclaim:
+   retain the restored type size and every metric in two comparison columns. */
+.dashboard-wall.has-playlist-ticker.compact-stat-rows .surface-game-center .center-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:0}
+.dashboard-wall.has-playlist-ticker.compact-stat-rows .surface-game-center .stat-comparison-row:last-child:nth-child(odd){grid-column:1/-1}
+.dashboard-wall.has-playlist-ticker.compact-stat-rows .surface-game-center .player-updates{padding-top:0;padding-bottom:0}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.surface-context>b{white-space:normal;overflow-wrap:break-word}
+.dashboard-wall.has-playlist-ticker .surface-game-center>.drive-note{line-height:1.3;min-height:17px}
+.dashboard-wall.has-playlist-ticker.compact-stat-rows .surface-game-center .football-field-scene{height:230px;min-height:230px;flex-basis:230px}
+
+/* An empty live rail contributes neither height nor a flex gap. The next
+   eligible delayed game restores the same mounted ticker automatically. */
+.dashboard-wall>.score-rail[hidden]{display:none}
+/* Tighten only spare preview spacing when a third rail is selected. Preserve
+   the established 25px/16px comparison typography and all source values. */
+.dashboard-wall.has-playlist-ticker .team-matchup-preview{padding-top:22px;padding-bottom:16px}
+.dashboard-wall.has-playlist-ticker .team-matchup-preview .preview-start{margin-top:8px}
+.dashboard-wall.has-playlist-ticker .team-matchup-preview .preview-team-headings{min-height:166px;margin-top:4px;margin-bottom:4px;gap:40px}
+.dashboard-wall.has-playlist-ticker .team-matchup-preview .preview-rows{margin-top:8px}
+
+/* TV overview: only two small tables are mounted, never a cloned league slate. */
+.dashboard-wall>.content-ticker.content-cards{height:230px;min-height:230px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.dashboard-wall>.content-ticker.content-cards[hidden]{display:none}
+.content-cards>.rail-heading{height:26px;min-height:26px;margin:0}
+.content-cards .league-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;min-height:0}
+.content-cards .league-card-slot{min-width:0;min-height:0}
+.league-card{height:100%;min-height:0;border:1px solid #334b3a;border-radius:12px;padding:10px 14px;background:linear-gradient(130deg,#1b291f,#141d18);display:flex;flex-direction:column;overflow:hidden}
+.league-card header{flex-shrink:0;min-width:0}
+.league-card header>span{color:#b5c5a8;font-size:10px;letter-spacing:.7px;display:block;white-space:nowrap}
+.league-card h4{font-size:23px;font-weight:650;line-height:1.1;letter-spacing:-.4px;margin:4px 0;color:#eff5e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.league-card header p{margin:0 0 3px;font-size:12px;line-height:1.2;color:#a7b99c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.league-card-order{font-size:10px;color:#a7b99c;line-height:1.1;margin:1px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.league-card-rows{min-height:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.league-card-row{display:grid;grid-template-columns:18px 30px minmax(0,1fr) auto;gap:7px;align-items:center;min-height:40px;border-top:1px solid #344638;padding:3px 0}
+.league-card-rank{font-size:15px;color:#98ae98;text-align:center;font-variant-numeric:tabular-nums}
+.league-card .content-team-mark{width:30px;height:30px}
+.league-card .content-team-mark>span{font-size:9px}
+.league-card-name{min-width:0;display:flex;flex-direction:column;gap:2px}
+.league-card-name strong{font-size:20px;line-height:1.1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.league-card-name small{font-size:10px;color:#a0b49b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.league-card-row>b{font-size:22px;line-height:1.05;color:var(--lime);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.league-card-row>b small{font-size:11px;display:block;color:#b9cbaa;margin-top:3px}
+.league-card footer{display:flex;flex-direction:column;gap:2px;margin-top:4px;flex-shrink:0;min-width:0}
+.league-card footer span{font-size:10px;line-height:1.15;color:#a0b49b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.league-card-empty{justify-content:center}
+.league-card-empty h4{font-size:21px;white-space:normal}
+.league-card-empty>p{font-size:16px;line-height:1.4;color:#a7b99c;margin:12px 0;max-width:330px}
+/* Fill the available lower area when either game rail is hidden. */
+.dashboard-wall>.content-cards.league-cards-expanded{height:481px;min-height:481px;flex-grow:1}
+.league-cards-expanded .league-card{padding:18px}
+.league-cards-expanded .league-card h4{font-size:28px;margin:8px 0}
+.league-cards-expanded .league-card header>span{font-size:12px}
+.league-cards-expanded .league-card header p{font-size:15px;margin-bottom:10px}
+.league-cards-expanded .league-card-order{font-size:12px;white-space:normal;line-height:1.25;margin-bottom:7px}
+.league-cards-expanded .league-card-row{min-height:55px;flex:1;max-height:64px}
+.league-cards-expanded .league-card-name strong{font-size:22px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.league-cards-expanded .league-card-name small{font-size:12px}
+.league-cards-expanded .league-card footer{gap:5px;margin-top:12px}
+.league-cards-expanded .league-card footer span{font-size:12px}
+@keyframes league-card-arrive{from{opacity:.65}to{opacity:1}}
+.league-card{animation:league-card-arrive 180ms ease-out}
+@media(prefers-reduced-motion:reduce){.league-card{animation:none}}
+
+/* With both game rows hidden, use the whole card instead of leaving a large
+   blank band around a small centered table. Source row counts stay unchanged. */
+.league-cards-roomy .league-card-row{max-height:none;min-height:70px;grid-template-columns:22px 40px minmax(0,1fr) auto;gap:10px}
+.league-cards-roomy .content-team-mark{width:40px;height:40px}
+.league-cards-roomy .league-card-name strong{font-size:26px}
+.league-cards-roomy .league-card-row>b{font-size:30px}
+
+/* Three independent areas. The single scroll is always 282px; cards are
+   400px including their heading. Only the game center takes the remaining
+   height, so live/upcoming transitions never move the area boundaries. */
+.dashboard-wall>.content-ticker.content-cards{height:400px;min-height:400px;flex:0 0 400px;gap:10px}
+.content-cards>.rail-heading{height:28px;min-height:28px}
+.stats-cards-caption{font-size:11px;letter-spacing:1.5px;color:#a0b49b}
+.content-cards .league-card{padding:14px 16px;background:#17221b}
+.content-cards .league-card h4{font-size:26px;margin:6px 0}
+.content-cards .league-card header>span{font-size:11px}
+.content-cards .league-card header p{font-size:14px;margin-bottom:7px}
+.content-cards .league-card-order{font-size:11px;line-height:1.25;white-space:normal;margin-bottom:5px}
+.content-cards .league-card-row{min-height:43px;max-height:52px;flex:1;grid-template-columns:18px 32px minmax(0,1fr) auto;gap:8px}
+.content-cards .content-team-mark{width:32px;height:32px}
+.content-cards .league-card-name strong{font-size:21px}
+.content-cards .league-card-name small{font-size:11px}
+.content-cards .league-card-row>b{font-size:24px}
+.content-cards .league-card footer{gap:4px;margin-top:8px}
+.content-cards .league-card footer span{font-size:11px;line-height:1.25}
+.dashboard-wall.has-playlist-ticker .celebration{bottom:770px}
+.dashboard-wall.has-playlist-ticker:not(.has-game-scroll) .celebration{bottom:466px}
+.dashboard-wall:not(.has-playlist-ticker):not(.has-game-scroll) .celebration{bottom:36px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .football-field-scene{height:270px;min-height:250px;flex-basis:270px}
+.dashboard-wall.has-playlist-ticker .surface-game-center .rink-surface>svg{height:270px;min-height:250px;flex-basis:270px}
+.dashboard-wall>.support-grid.has-team-preview{flex:1;min-height:0}
+.dashboard-wall .team-matchup-preview{height:100%;align-self:stretch;width:100%}
+.dashboard-wall .team-matchup-preview .preview-rows{flex:1;display:flex;flex-direction:column;justify-content:center}
+
+/* Source-supplied fighter portraits occupy the same mark position as teams. */
+.content-fighter-mark{background:#ffffff08;border-radius:5px}
+.content-fighter-mark img{object-fit:cover;object-position:center 15%}
+.content-team-mark img[hidden]{display:none}
+
+/* Reclaimed date/season/footer space supports a sixth row without shrinking the
+   main display areas. Five-row sources use their existing larger typography. */
+.content-cards .league-card.has-six-rows{padding:12px 14px}
+.content-cards .has-six-rows header>span{font-size:10px}
+.content-cards .has-six-rows h4{font-size:24px;margin:4px 0}
+.content-cards .has-six-rows header p{font-size:12px;margin-bottom:4px}
+.content-cards .has-six-rows .league-card-order{font-size:10px;margin-bottom:3px}
+.content-cards .has-six-rows .league-card-row{min-height:40px;max-height:44px;padding:2px 0;gap:7px}
+.content-cards .has-six-rows .league-card-name{gap:1px}
+.content-cards .has-six-rows .league-card-name strong{font-size:20px}
+.content-cards .has-six-rows .league-card-name small{font-size:10px}
+.content-cards .has-six-rows .league-card-row>b{font-size:22px}
+.content-cards .has-six-rows .league-card-row>b small{font-size:10px;margin-top:1px}
+.content-cards .has-six-rows footer{margin-top:4px;gap:2px}
+.content-cards .has-six-rows footer span{font-size:10px}
+
+/* A single remaining page is still part of its sport block. */
+.content-cards.leaderboard-single .league-card-grid{grid-template-columns:minmax(0,1fr)}
+.content-cards .league-card-slot[hidden]{display:none}
+body.tv-profile .dashboard-wall .leaderboard-single .league-card-slot>.league-card{border-inline:0;border-radius:0;padding-inline:24px}
+
+/* League colors identify the broadcast block. The table remains neutral. */
+body.tv-profile .dashboard-wall .content-cards{background:#0d151d}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league]{
+ --accent:102,167,255;--accent-ink:#acd0ff;--card-top:#152433;--card-base:#101b27;
+ border-top:4px solid rgba(var(--accent),.88);border-inline-color:rgba(var(--accent),.18);
+ background:radial-gradient(132% 80% at 7% -12%,rgba(var(--accent),.24),transparent 77%),linear-gradient(180deg,var(--card-top),var(--card-base) 68%);
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league="NHL"]{--accent:119,207,231;--accent-ink:#beeef7;--card-top:#142731;--card-base:#10212b}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league="NCAAF"]{--accent:231,177,103;--accent-ink:#ffd5a0;--card-top:#2d261d;--card-base:#201d1a}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league="UFC"],body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league="BOXING"]{--accent:230,85,81;--accent-ink:#ffb6ab;--card-top:#2a1c25;--card-base:#1c1921}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league] h4{color:#f4f7fc;font-weight:800;letter-spacing:-.55px}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league] header p{color:var(--accent-ink)}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league] .league-card-row{border-top-color:rgba(var(--accent),.21)}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league] .league-card-row>b{color:#f2f7fe}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league] .league-card-name small{color:#bdcbd6}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league] .league-card-rank{color:var(--accent-ink);font-weight:720}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league] .league-card-leader>b{font-size:29px;font-weight:850}
+
+/* Portrait-first Leaderboard: three/four spacious rows, five only when it
+   fits a single complete list. Genuinely short tables start under the header. */
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout] .league-card-rows{justify-content:flex-start;margin-top:8px}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout] header{position:relative}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout] header:has(.leaderboard-page-count) h4{padding-right:54px}
+body.tv-profile .dashboard-wall .content-cards .league-card header>.leaderboard-page-count{position:absolute;right:0;top:4px;color:var(--accent-ink,#dae9ef);border:1px solid #ffffff38;border-radius:5px;padding:3px 6px;font-size:15px;font-weight:750;letter-spacing:0}
+body.tv-profile .dashboard-wall .content-cards .league-card:is([data-leaderboard-layout=fighters],[data-leaderboard-layout=players]){
+ --portrait-size:54px;--portrait-row:62px;--name-size:28px;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card:is([data-leaderboard-layout=fighters],[data-leaderboard-layout=players])[data-row-count="5"]{
+ --portrait-size:44px;--portrait-row:49px;--name-size:25px;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card:is([data-leaderboard-layout=fighters],[data-leaderboard-layout=players]) .league-card-row{
+ grid-template-columns:31px var(--portrait-size) minmax(0,1fr) auto;flex:0 0 auto;min-height:var(--portrait-row);max-height:none;gap:9px;padding-block:3px
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=fighters] .league-card-row{grid-template-columns:31px var(--portrait-size) minmax(0,1fr)}
+body.tv-profile .dashboard-wall .content-cards .league-card:is([data-leaderboard-layout=fighters],[data-leaderboard-layout=players]) .content-team-mark{
+ width:var(--portrait-size);height:var(--portrait-size);border-radius:6px
+}
+body.tv-profile .dashboard-wall .content-cards .league-card:is([data-leaderboard-layout=fighters],[data-leaderboard-layout=players]) .league-card-name strong{
+ font-size:var(--name-size);line-height:1.06;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere
+}
+body.tv-profile .dashboard-wall .content-cards .league-card:is([data-leaderboard-layout=fighters],[data-leaderboard-layout=players]) .league-card-rank{
+ font-size:21px;background:#ffffff12;border-radius:5px;padding:4px 0;text-align:center;line-height:1;font-weight:800;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=fighters] .league-card-champion .league-card-rank,
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league] .league-card-leader .league-card-rank{
+ background:var(--leader-rank-fill,#ffc982);color:#261914;border-radius:5px;padding:4px 0;text-align:center;line-height:1;font-weight:800;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-content-league] .league-card-leader .league-card-rank{--leader-rank-fill:#d9b66a}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=fighters] .league-card-champion .league-card-name small{color:#ffcf9b;font-size:15px}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=players] .league-card-row>b{font-size:28px}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=players] .league-card-leader>b{font-size:32px}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=table] .content-team-mark{width:38px;height:38px}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=table] .league-card-row{
+ grid-template-columns:24px 38px minmax(0,1fr) auto;flex:0 0 auto
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=table] .league-card-rank{font-size:18px}
+.content-player-mark{background:#ffffff0c}
+.content-player-mark img.leaderboard-player-photo{object-fit:cover;object-position:center 12%}
+.content-player-mark img.leaderboard-team-badge{left:auto;top:auto;right:0;bottom:0;width:37%;height:37%;padding:2px;border-radius:4px;border:1px solid #6b7d8b;background:#162630;z-index:2}
+.content-player-mark img.leaderboard-player-photo[hidden]~img.leaderboard-team-badge{inset:0;width:100%;height:100%;padding:4px;border:0;background:transparent}
+.content-player-mark:has(img:not([hidden]))>span{visibility:hidden}
+
+/* The same four-row rhythm as the UFC card, with a reserved stat column. */
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=standings]{
+ --standing-logo:52px;--standing-row:62px;--standing-name:28px;--standing-record:27px;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=standings][data-row-count="5"]{
+ --standing-logo:42px;--standing-row:49px;--standing-name:25px;--standing-record:25px;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=standings] .league-card-row{
+ grid-template-columns:26px var(--standing-logo) minmax(0,1fr) auto;
+ flex:0 0 auto;min-height:var(--standing-row);max-height:none;gap:9px;padding-block:3px;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=standings] .content-team-mark{
+ width:var(--standing-logo);height:var(--standing-logo)
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=standings] .league-card-name strong{
+ font-size:var(--standing-name);line-height:1.06;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=standings] .league-card-rank{
+ font-size:20px;font-weight:790;line-height:1;border-radius:5px;background:#ffffff12;padding-block:4px;
+}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=standings] .league-card-rank:empty{background:none}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=standings] .league-card-row>b{font-size:var(--standing-record)}
+body.tv-profile .dashboard-wall .content-cards .league-card[data-leaderboard-layout=standings] .league-card-row>b small{font-size:17px}
+
+
+.dashboard-wall>.content-ticker.fantasy-active{position:relative;padding:0;margin-inline:-36px;display:block;height:424px;min-height:424px;flex:0 0 424px;overflow:hidden}
+body.tv-profile .dashboard-wall>.content-ticker.fantasy-active{margin-inline:0}
+.fantasy-board{--fantasy-accent:#c9abff;--fantasy-other:#f2bf73;--fantasy-axis:68px;--fantasy-center:clamp(114px,20vw,204px);--fantasy-score:clamp(76px,11vw,120px);display:grid;grid-template-rows:72px 32px minmax(0,1fr);height:100%;min-height:0;border-top:3px solid var(--fantasy-accent);background:#0e1720;color:#f1f6fa;padding:0;font-variant-numeric:tabular-nums}
+.fantasy-board.fantasy-previous{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fantasy-projection-muted span{grid-column:1/-1}
+.fantasy-sleeper{--fantasy-accent:#93deff}
+.fantasy-empty header{display:grid;place-items:center;text-transform:uppercase;font-size:16px;letter-spacing:.075em}
+.fantasy-pair,.fantasy-row,.fantasy-projection{display:grid;align-items:center;min-height:0}
+.fantasy-pair{grid-template-columns:minmax(0,1fr) var(--fantasy-score) var(--fantasy-center) var(--fantasy-score) minmax(0,1fr);background:linear-gradient(95deg,#25434f,#14222d 46%,#242a2e 67%,#3e342a);border:1px solid #40515c;border-inline:0}
+.fantasy-yahoo .fantasy-pair{background:linear-gradient(95deg,#38334e,#14222d 46%,#242a2e 67%,#3e342a)}
+.fantasy-identity{display:flex;align-items:center;gap:10px;padding-inline:16px;min-width:0}
+.fantasy-identity:last-child{flex-direction:row-reverse;text-align:right}
+.fantasy-identity strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0;overflow-wrap:anywhere;font-size:26px;line-height:1.05;letter-spacing:-.035em}
+.fantasy-logo{flex:0 0 57px;height:57px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:50%;background:#263745;color:var(--fantasy-accent);font-weight:800}
+.fantasy-identity:last-child .fantasy-logo{color:var(--fantasy-other)}
+.fantasy-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#263745}
+.fantasy-logo.image-missing img{display:none}
+.fantasy-total{text-align:center;min-width:0}.fantasy-total strong{display:block;font-size:clamp(34px,4.8vw,52px);line-height:1;letter-spacing:-.055em;white-space:nowrap}
+.fantasy-total-wide strong{font-size:clamp(26px,3.9vw,42px)}
+.fantasy-lead{min-width:0;display:grid;gap:2px;justify-items:center;text-align:center;color:#bccdda;text-transform:uppercase;font-size:13px;padding:0 4px}
+.fantasy-lead.has-leader b{color:#f5d8a5}
+.fantasy-lead small{font-weight:760;letter-spacing:.11em;font-size:10px}
+.fantasy-lead small.fantasy-attribution{font-size:9px;letter-spacing:normal;text-transform:none;font-weight:600}
+.fantasy-lead b{max-width:100%;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.fantasy-projection{grid-template-columns:1fr var(--fantasy-center) 1fr;border-bottom:1px solid #344654;background:#15232f;text-align:center}
+.fantasy-projection span{font-size:12px;font-weight:760;color:#bfd1de;text-transform:uppercase;line-height:1.05}
+.fantasy-projection strong{font-size:23px;padding:0 10px;text-align:right}.fantasy-projection strong:last-child{text-align:left}
+.fantasy-rows{min-height:0;display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));border-top:1px solid #3d4753}
+.fantasy-row{grid-template-columns:minmax(0,1fr) var(--fantasy-axis) minmax(0,1fr);border-bottom:1px solid #2c3b47;background:#121e29}
+.fantasy-row:nth-child(even){background:#16232d}
+.fantasy-position{align-self:stretch;display:flex;justify-content:center;align-items:center;gap:2px;min-height:0}
+.fantasy-player{align-self:stretch;display:flex;justify-content:space-between;gap:7px;align-items:center;padding:0 12px;min-height:0;min-width:0}
+.fantasy-player:last-child{flex-direction:row-reverse;text-align:right}
+.fantasy-player:last-child .fantasy-player-name,.fantasy-player:last-child .fantasy-player-values{flex-direction:row-reverse}
+.fantasy-player-values{display:flex;flex:0 0 auto;gap:6px;align-items:baseline;white-space:nowrap}
+.fantasy-player.live .fantasy-player-status{color:#a8f9ca}.fantasy-player.live .fantasy-player-status:before{content:'● ';font-size:9px}.fantasy-player.live{background:#19382e}.fantasy-player.scored{background:#223440}
+.fantasy-player-name{display:flex;align-items:baseline;gap:5px;min-width:0;font-size:22px;letter-spacing:-.03em}.fantasy-player-name b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fantasy-player-name small{color:#b4c1ce;font-size:12px;white-space:nowrap}
+.fantasy-slot{background:#b6cad8;color:#142735;border-radius:3px;text-align:center;min-width:25px;font-size:13px;font-weight:850;padding:2px 4px;white-space:nowrap}.fantasy-slot[data-slot=QB]{background:#f2a7c4;color:#291024}.fantasy-slot[data-slot=RB]{background:#9be8cd;color:#122c24}.fantasy-slot[data-slot=WR]{background:#9ed9f5;color:#142b40}.fantasy-slot[data-slot=TE]{background:#cdb5ef;color:#291940}.fantasy-slot[data-slot=FLEX],.fantasy-slot[data-slot=SFLEX]{background:#f1cf8d;color:#322110}
+.fantasy-player-status{text-transform:uppercase;font-size:12px;font-weight:750;color:#afc7d5}.fantasy-player-values strong{font-size:21px;white-space:nowrap}.fantasy-no-player{color:#8494a5}
+.fantasy-compact .fantasy-player-name,.fantasy-compact .fantasy-player-values strong{font-size:16px}.fantasy-dense .fantasy-player-name,.fantasy-dense .fantasy-player-values strong{font-size:13px}.fantasy-dense .fantasy-player-status,.fantasy-dense .fantasy-player-name small,.fantasy-dense .fantasy-slot{font-size:10px}.fantasy-dense .fantasy-slot{padding-block:0}
+.fantasy-board.fantasy-empty{grid-template-rows:36px 1fr}.fantasy-empty p{margin:auto;color:#c6d4df;font-size:22px}
+@media(max-width:800px){.fantasy-board{--fantasy-axis:52px}.fantasy-identity{gap:7px;padding-inline:9px}.fantasy-identity strong{font-size:20px}.fantasy-logo{flex-basis:43px;height:43px}.fantasy-lead{font-size:11px}.fantasy-player{gap:4px;padding-inline:7px}.fantasy-player-values{gap:3px}.fantasy-player-name,.fantasy-player-values strong{font-size:18px}.fantasy-player-name small,.fantasy-player-status{font-size:11px}}
+@media(max-width:500px){.fantasy-board{--fantasy-axis:40px;--fantasy-center:86px;--fantasy-score:47px}.fantasy-identity{gap:4px;padding-inline:4px}.fantasy-identity strong{font-size:12px}.fantasy-logo{flex-basis:23px;height:23px}.fantasy-total strong{font-size:20px}.fantasy-total-wide strong{font-size:16px}.fantasy-lead,.fantasy-lead small,.fantasy-projection span{font-size:9px}.fantasy-player-name,.fantasy-player-values strong{font-size:12px}.fantasy-player-name small{display:none}.fantasy-player-status{font-size:8px}.fantasy-player{padding-inline:4px}}
