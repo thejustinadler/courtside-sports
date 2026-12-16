@@ -554,6 +554,7 @@ if(fresh&&game?.league==='NHL'&&goal&&config.showPlays&&!document.hidden&&!menu.
 const goalCandidate=celebrationQueue[0];
 const goalPlayId=fresh&&game?.league==='NHL'&&game.status==='inprogress'&&config.showPlays&&!reducedMotion()&&!transitionTimer&&!activeCelebration&&!hatTrickSurface.active&&!teamFinalSurface.active&&goalCandidate?.game.id===game.id&&goalCandidate.event.kind==='goal'&&validCelebration(goalCandidate)?goalCandidate.event.play?.id:soloHockeyGoal?.playId??null;
 const hockeyGoalPlan=goalPlayId?surfacePlay(game,{confirmedGoal:true,confirmedGoalPlayId:goalPlayId}):null;
+const resumePlayer=fresh&&config.showPlays&&!document.hidden&&!menu.open&&!activeCelebration&&!transitionTimer&&!reducedMotion()?surfacePlayPlayer.resumePlan(game):null;
 const goalSketch=hockeyGoalPlan?.kind==='goal'&&hockeyGoalPlan.shotScene;
 if(fresh&&config.showPlays&&config.showCelebrations!==false&&!document.hidden&&!menu.open&&!activeCelebration)for(const event of events)if(event.hatTrick){
 const view=finalViewKey();
@@ -587,7 +588,7 @@ $('#support').classList.toggle('stoppage-motion',Boolean(motionAllowed));
 const ownPendingGoal=Boolean(goalSketch);
 const sketchBlocked=Boolean(activeCelebration)||(!ownPendingGoal&&(Boolean(celebrationTimer)||celebrationQueue.length>0))||Boolean(hatTrickSurface.active)||Boolean(teamFinalSurface.active);
 $('#support').classList.toggle('surface-sketch-blocked',sketchBlocked);
-surfacePlayPlayer.sync($('#support'),game,{fresh,enabled:config.showPlays,visible:!document.hidden&&!menu.open&&!transitionTimer,reducedMotion:reducedMotion(),blocked:sketchBlocked,confirmedGoal:Boolean(goalSketch),confirmedGoalPlayId:goalSketch?goalPlayId:null});
+surfacePlayPlayer.sync($('#support'),game,{fresh,enabled:config.showPlays,visible:!document.hidden&&!menu.open&&!transitionTimer,reducedMotion:reducedMotion(),blocked:sketchBlocked,confirmedGoal:Boolean(goalSketch),confirmedGoalPlayId:goalSketch?goalPlayId:null,resumePlayer});
 $('#support').classList.toggle('hockey-play-ready',Boolean(motionAllowed&&game.league==='NHL'&&!transitionTimer&&!document.hidden&&!menu.open));
 footballKickPlayer.sync($('#support'),game,{fresh,enabled:config.showPlays,visible:!document.hidden&&!menu.open&&!transitionTimer,reducedMotion:reducedMotion(),blocked:sketchBlocked});
 syncHockeyGoal(game,{fresh,allowed:motionAllowed&&!transitionTimer&&!sketchBlocked&&!replayRunning&&config.showCelebrations!==false});
@@ -624,7 +625,7 @@ const emptyManual=!game&&!feed.delayBuffering&&config.mode!=='redzone'&&!manualI
 if(!emptyManual)standbyRotation.reset();
 const standby=emptyManual?standbySpotlight(feed,config,Date.now(),{failed,rotation:standbyRotation,paused:document.hidden||menu.open}):null;
 const standbyHtml=standby?standbyHeader(standby,config,{teamMark,leagueMark,broadcastBadges,tvProfile}):null;
-const signature=JSON.stringify({standbyHtml,standbyTheme:standby?.theme,game,footballState,hockeyGoal:hockeyGoalPlan?.key??null,ufcHeaderRanks:game?.league==='UFC'?game.teams.map(t=>featuredUfcRank(game,t)):null,seasonLeadersAvailable:Boolean(seasonLeaders),showStats:config.showStats,showPlays:config.showPlays,oddsVisible:Boolean(displayOdds(game)),timeZone:config.timeZone,selectedId:config.selectedId,mode:config.mode,waiting:feed.rotation?.waiting,delayBuffering:feed.delayBuffering,delayShell:bufferingShell(feed,config),sourceUnavailable:failed||Boolean(feed.stale)});if(signature===lastSignature){syncSurfaceBreak();syncFootballCue();return;}lastSignature=signature;
+const signature=JSON.stringify({standbyHtml,standbyTheme:standby?.theme,game,footballState,hockeyGoal:hockeyGoalPlan?.key??null,ufcHeaderRanks:game?.league==='UFC'?game.teams.map(t=>featuredUfcRank(game,t)):null,seasonLeadersAvailable:Boolean(seasonLeaders),showStats:config.showStats,showPlays:config.showPlays,oddsVisible:Boolean(displayOdds(game)),timeZone:config.timeZone,selectedId:config.selectedId,mode:config.mode,waiting:feed.rotation?.waiting,delayBuffering:feed.delayBuffering,delayShell:bufferingShell(feed,config),sourceUnavailable:failed||Boolean(feed.stale)});if(signature===lastSignature&&!resumePlayer){syncSurfaceBreak();syncFootballCue();return;}lastSignature=signature;
 if(tvProfile){
 const hero=$('#featured');
 if(game&&(['NHL','NFL','NCAAF','UFC','NBA','NCAAB'].includes(game.league)||game.league==='BOXING'&&game.status==='scheduled')){
@@ -681,11 +682,11 @@ syncLiveMarketSlots($('#featured'),game);
 if(ufc&&game.status==='scheduled')prepareUfcPortraits($('#featured'));
 const ufcPreviewHtml=(ufc||boxingPreview)&&game.status==='scheduled'?renderMatchupPreview(game,{startLabel,timeZone:config.timeZone,tvPreview}):null;
 const supportSignature=ufcPreviewHtml!==null?JSON.stringify([game.id,'ufc-preview',ufcPreviewHtml]):JSON.stringify({id:game.id,league:game.league,status:game.status,scheduleStatus:game.scheduleStatus,statusLabel:game.statusLabel,detail:game.detail,period:game.period,teams:game.teams,preview:game.preview,projectedLineup:game.projectedLineup?.expiresAt>Date.now()?game.projectedLineup.pages:null,seasonLeaders,analystPicks:game.analystPicks,marketFavorite:game.marketFavorite,odds:game.odds,oddsVisible:Boolean(displayOdds(game)),liveDetails:game.liveDetails,footballState,ufcStrikeRegions:game.ufcStrikeRegions,stats:game.stats,plays:game.plays,statsNote:game.statsNote,playsNote:game.playsNote,statsStale:game.statsStale,sample:game.sample,fresh,hockeyGoal:hockeyGoalPlan?[hockeyGoalPlan.key,hockeyGoalPlan.signature]:null,showStats:config.showStats,showPlays:config.showPlays,startLabel:game.status==='scheduled'?formatStart(game,config):''});
-if(supportSignature!==lastSupportSignature){
+if(supportSignature!==lastSupportSignature||(resumePlayer&&$('#support [data-surface-retro]')?.dataset.surfaceRetro!==resumePlayer.key)){
 const surfaceGeneration=++replaySurfaceGeneration;
 lastSupportSignature=supportSignature;stopReplay();
 if(game.status==='scheduled'){const html=ufcPreviewHtml??renderMatchupPreview(game,{startLabel,timeZone:config.timeZone,tvPreview});if(!(ufc&&ufcPreviewImages.replace($('#support'),html,'support'))&&!(boxStage&&boxingPreviewImages.replace($('#support'),html,'support')))$('#support').innerHTML=html;}
-else{const html=renderLivePanel(game,{animate:ufc&&game.status==='inprogress'?false:animate,strikeHighlights,confirmedScore:events.some(e=>e.kind==='touchdown'),hockeyGoalPlan:goalSketch?hockeyGoalPlan:null,showStats:config.showStats,showPlays:config.showPlays,footballState,tvProfile});if(!(ufc&&game.status==='inprogress'&&patchUfcLivePanel($('#support'),lastUfcLiveHtml,html))&&!(['NBA','NCAAB','NHL'].includes(game.league)&&keepLiveSurface($('#support'),html,{hockey:game.league==='NHL'})))$('#support').innerHTML=html;lastUfcLiveHtml=ufc&&game.status==='inprogress'?html:'';}
+else{const html=renderLivePanel(game,{animate:ufc&&game.status==='inprogress'?false:animate,strikeHighlights,confirmedScore:events.some(e=>e.kind==='touchdown'),hockeyGoalPlan:goalSketch?hockeyGoalPlan:null,showStats:config.showStats,showPlays:config.showPlays,footballState,resumePlayer,tvProfile});if(!(ufc&&game.status==='inprogress'&&patchUfcLivePanel($('#support'),lastUfcLiveHtml,html))&&!(['NBA','NCAAB','NHL'].includes(game.league)&&keepLiveSurface($('#support'),html,{hockey:game.league==='NHL'})))$('#support').innerHTML=html;lastUfcLiveHtml=ufc&&game.status==='inprogress'?html:'';}
 if(ufc&&game.status==='scheduled')prepareUfcPortraits($('#support'));
 if(ufc&&game.status==='inprogress')prepareUfcPortraitHeat($('#support'));
 statRotation.sync($('#support .stat-rotator'),{cycle:game?.status==='scheduled'&&config.mode!=='redzone',paused:previewPlaybackPaused()});

@@ -48,6 +48,7 @@ The default demo covers NFL, NCAAF, NHL, and UFC. To follow supported real-world
 - **Follow the play:** Watch animated fields, rinks, and courts with play-by-play calls, team stat comparisons, and scoring or win celebrations on supported feeds.
 - **Preview what's next:** See schedules, available broadcasts, projected lineups, player comparisons, or a Tale of the Tape. Win chances and odds, when available, are informational only.
 - **Keep the rest of the slate visible:** Add a live or upcoming ticker and fill two leaderboard cards with standings, stat leaders, or fighter rankings.
+- **New in 1.0.1:** NBA and men’s college basketball use the new pixel-player animations. When switching between live football or hockey games, Courtside can resume the current game’s last verified playable action during an ordinary stoppage.
 - **Swap in Fantasy Football:** Replace the leaderboards with scores, starters, and projected finishes for one Sleeper and one Yahoo matchup. If both are ready, they rotate full-width. Fantasy is read-only and off by default. [Setup and provider requirements](docs/FANTASY.md).
 
 | Phone controller | Optional Fantasy panel |

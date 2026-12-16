@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {surfacePlay} from '../lib/surface-retro.mjs';
+import {surfacePlay,surfaceRotationLoop} from '../lib/surface-retro.mjs';
 import {SurfacePlayPlayer,HOCKEY_REPLAY_BREATH_MS} from '../public/surface-retro.js';
 import {takeoverFixture} from './fixtures/scoring-takeover.mjs';
 import {normalizeLiveDetails} from '../lib/live-data.mjs';
@@ -63,3 +63,23 @@ for(const league of ['NFL','NCAAF']){
   h.sync({...g,scheduleStatus:'STATUS_HALFTIME'});assert.equal(h.timers.size,0);
  });
 }
+
+test('rotation resumes only a same-game, ordered player scene behind a timeout',()=>{
+ const g=game(1,'Rush','Fictional rush.');
+ g.period='Q1';
+ const older={...g.plays[0],time:'Q1 · 5:10',sourceSequence:1};
+ const timeout={id:'p2',type:'Official Timeout',text:'Official Timeout at 4:11.',time:'Q1 · 4:11',sourceSequence:2};
+ function set(plays){g.plays=g.liveDetails.plays=plays;}
+ set([timeout,older]);
+ const plan=surfaceRotationLoop(g);
+ assert.equal(plan?.playId,older.id);
+ assert.equal(new SurfacePlayPlayer().resumePlan(g)?.key,plan.key);
+ const next={...g,id:'other-fixture-game'};
+ assert.notEqual(surfaceRotationLoop(next)?.key,plan.key);
+ set([timeout,{...older,time:'Q2 · 5:10'}]);
+ assert.equal(surfaceRotationLoop(g),null);
+ set([timeout,{...older,sourceSequence:3}]);
+ assert.equal(surfaceRotationLoop(g),null);
+ set([timeout,older]);
+ assert.equal(surfaceRotationLoop({...g,statsStale:true}),null);
+});

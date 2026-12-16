@@ -1,6 +1,6 @@
 {
   "name": "courtside",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Self-hosted sports display and optional fantasy matchups. Fictional demo by default.",
   "type": "module",

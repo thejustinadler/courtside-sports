@@ -1,11 +1,9 @@
-import {surfacePlay,surfacePlayContext} from '../lib/surface-retro.mjs';
+import {loopingSurfacePlay,surfacePlay,surfacePlayContext,surfaceRotationLoop} from '../lib/surface-retro.mjs';
 import {surfaceBreak} from '../lib/surface-breaks.mjs';
 const stamp=p=>typeof p?.sourceTimestamp==='number'&&Number.isFinite(p.sourceTimestamp)?p.sourceTimestamp:Date.parse(p?.sourceTimestamp||'');
 const advances=(a,b)=>Number.isSafeInteger(a?.sourceSequence)&&Number.isSafeInteger(b?.sourceSequence)?b.sourceSequence>a.sourceSequence:Number.isFinite(stamp(a))&&Number.isFinite(stamp(b))&&stamp(b)>stamp(a);
 const replayable=plan=>Boolean(plan&&!plan.play.scoringType&&!plan.play.scoringPlay&&!plan.play.footballCallScoring);
 export const HOCKEY_REPLAY_BREATH_MS=700;
-const hockeyLoop=plan=>Boolean(plan&&!plan.football&&replayable(plan)&&plan.kind!=='goal'&&plan.kind!=='shootout'&&(plan.kind!=='stoppage'||plan.goalieCover));
-const footballLoop=plan=>Boolean(plan?.football&&replayable(plan)&&plan.kind!=='football-timeout'&&!plan.call?.signal&&!plan.call?.periodBreak&&!['extra-point','field-goal'].includes(plan.kind)&&!/^try-/.test(plan.call?.branch??''));
 const footballBreak=g=>/HALFTIME|END_PERIOD|END_OF_PERIOD|SUSPENDED|DELAYED/i.test(g.scheduleStatus||'')||
  /^(?:halftime|end of (?:quarter|period|half)|suspended|delayed)/i.test(g.statusLabel||'');
 const matches=(node,plan)=>node?.dataset.surfaceRetro===plan?.key&&node?.dataset.surfaceRetroSignature===plan?.signature;
@@ -31,8 +29,12 @@ export class SurfacePlayPlayer{
  }
  cancel(){this.clearWake();this.clearNode();if(this.node?.hasAttribute?.('data-retained-player-scene'))this.node.remove();this.node=null;this.active=null;}
  stop(){this.cancel();this.last=null;}
- sync(root,g,{fresh=false,enabled=true,visible=true,reducedMotion=false,blocked=false,confirmedGoal=false,confirmedGoalPlayId=null}={}){
-  const now=this.now(),context=surfacePlayContext(g),plays=g?.liveDetails?.plays??g?.plays??[],p=plays[0],plan=surfacePlay(g,{confirmedGoal,confirmedGoalPlayId}),previous=this.last,high=this.watermarks.get(context);
+ resumePlan(g){
+  const context=surfacePlayContext(g);
+  return !this.active&&(!this.last?.allowed||this.last.context!==context)?surfaceRotationLoop(g):null;
+ }
+ sync(root,g,{fresh=false,enabled=true,visible=true,reducedMotion=false,blocked=false,confirmedGoal=false,confirmedGoalPlayId=null,resumePlayer=null}={}){
+  const now=this.now(),context=surfacePlayContext(g),plays=g?.liveDetails?.plays??g?.plays??[],p=plays[0],plan=(confirmedGoal?surfacePlay(g,{confirmedGoal,confirmedGoalPlayId}):null)||resumePlayer||surfacePlay(g),previous=this.last,high=this.watermarks.get(context);
   const allowed=Boolean(context&&fresh&&enabled&&visible&&!reducedMotion&&!blocked&&!g?.statsStale&&!g?.scoreboardStale&&!g?.displayFrozen&&g?.status==='inprogress'&&(g.league!=='NHL'||!surfaceBreak(g)));
   const continuous=previous?.context===context&&previous.allowed&&now>=previous.at&&now-previous.at<=15000;
   const unseen=plan&&!this.seen.has(plan.key);
@@ -56,7 +58,7 @@ export class SurfacePlayPlayer{
   const football=['NFL','NCAAF'].includes(g?.league);
   const onBreak=football?footballBreak(g):Boolean(surfaceBreak(g));
   const canPlay=allowed&&plan&&(plan.kind!=='kick'||Boolean(this.wake));
-  const loop=Boolean(this.wake&&!onBreak&&(football?footballLoop(plan):hockeyLoop(plan)));
+  const loop=Boolean(this.wake&&!onBreak&&loopingSurfacePlay(plan));
   const different=this.active?.key!==plan?.key||this.active?.signature!==plan?.signature;
   const current=this.active;
   // Keep an already-mounted player scene when a newer report has no player
